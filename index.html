@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Crect%20width=%22100%22%20height=%22100%22%20rx=%2222%22%20fill=%22%230f172a%22/%3E%3Cg%20stroke=%22%2338bdf8%22%20stroke-width=%225%22%20fill=%22none%22%20stroke-linecap=%22round%22%3E%3Cpath%20d=%22M26%2050H44M44%2050C58%2050%2056%2028%2070%2028M44%2050C58%2050%2056%2072%2070%2072%22/%3E%3C/g%3E%3Crect%20x=%2212%22%20y=%2240%22%20width=%2220%22%20height=%2220%22%20rx=%225%22%20fill=%22%2338bdf8%22/%3E%3Crect%20x=%2266%22%20y=%2219%22%20width=%2222%22%20height=%2218%22%20rx=%225%22%20fill=%22%23fff%22/%3E%3Crect%20x=%2266%22%20y=%2263%22%20width=%2222%22%20height=%2218%22%20rx=%225%22%20fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAP CheatSheet</title>
+<style>
+/* Siempre en modo oscuro */
+:root{color-scheme:dark;--bg:#090909;--fg:#e8eaed;--mut:#98a2ae;--card:#13161b;--bd:#262b33;--sb:#394049;--mm:#fbbf24;--sd:#4ade80;--fi:#60a5fa;--aa:#f87171;--co:#22d3ee;--pp:#a78bfa;--pm:#f472b6;--qm:#a3e635;--it:#5fb4d1;--grc:#2dd4bf;--hr:#818cf8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1632px;background:var(--bg);color:var(--fg);font:15px/1.4 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:12px 24px;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
+h1{font-size:18px;margin:0}
+.sep{width:4px;height:4px;border-radius:50%;background:var(--fg);opacity:1;margin:0 6px;align-self:center;flex:none}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.bar{display:flex;flex:1 1 360px;flex-wrap:wrap;gap:8px}
+.frame{position:relative;flex:1;min-height:0;display:flex;background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.sw{position:relative;flex:1 1 200px}.srch{position:relative;display:block}
+.srch>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--mut);pointer-events:none}
+#qx{display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;padding:0;align-items:center;justify-content:center}
+#qx:hover{background:var(--bd);color:var(--fg)}
+#qx svg{width:14px;height:14px}
+/* Texto de ejemplo con la tecla "/" como botón (visible con la búsqueda vacía) y nota "Esc para borrar" mientras hay texto */
+#ph{position:absolute;left:35px;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srch input:not(:placeholder-shown)~#ph{display:none}.srch input:focus~#ph{opacity:.45}#ph{transition:opacity .15s}
+.kh{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;font-size:11px;color:var(--mut);white-space:nowrap}
+.srch kbd{display:inline-block;min-width:18px;text-align:center;border:1px solid var(--bd);border-bottom-width:2px;border-radius:5px;padding:0 5px;font:inherit;font-size:11px;line-height:16px;background:var(--bg);color:var(--mut)}
+#ke{right:38px;display:none}
+.srch input:not(:placeholder-shown)~#ke{display:block}.srch input:not(:placeholder-shown){padding-right:150px}
+input{width:100%;padding:8px 34px 8px 34px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+button.chip{padding:6px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+button.chip.on{background:var(--fg);color:var(--bg)}
+button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):hover{background:color-mix(in srgb,var(--fg) 8%,var(--card));border-color:var(--sb)}.map{flex:1;min-width:0;overflow:auto;display:flex;flex-direction:column;padding:var(--py,0px) calc(340px + var(--px,0px)) 0 var(--px,0px);scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+.map::-webkit-scrollbar,#det::-webkit-scrollbar{width:10px;height:10px}
+.map::-webkit-scrollbar-track,#det::-webkit-scrollbar-track,.map::-webkit-scrollbar-corner{background:transparent}
+.map::-webkit-scrollbar-thumb,#det::-webkit-scrollbar-thumb{background:var(--sb);border-radius:999px;border:3px solid transparent;background-clip:content-box}
+.map::-webkit-scrollbar-thumb:hover,#det::-webkit-scrollbar-thumb:hover{background:var(--mut);background-clip:content-box}
+#s{flex:none;display:block;margin:auto;width:762px;max-width:none;height:auto}
+#s{touch-action:pan-x pan-y}#s.panning{cursor:grabbing}
+#zc{display:flex;align-items:center;gap:5px;opacity:.4;transition:opacity .15s}
+#zc:hover,#zc:focus-within,#zc.act{opacity:1}
+#zc button{border:1px solid var(--bd);background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12);color:var(--fg);font:inherit;font-size:12px;line-height:1;cursor:pointer;height:18px;min-width:18px;padding:0 6px;border-radius:999px}
+#zc button:hover{background:var(--bg)}
+#zo,#zi{width:18px;padding:0!important}
+#zc button:disabled{opacity:.35;cursor:default;background:var(--card)}
+#zr{min-width:46px;font-size:12px;font-variant-numeric:tabular-nums}
+.map::after{content:"";flex:none;order:1;height:var(--py,0px)}
+.legal{flex:none;display:block;position:sticky;left:calc(var(--px,0px)*-1);order:2;margin:0 0 0 calc(var(--px,0px)*-1);padding:28px 0 12px 16px;font-size:12px;color:var(--mut)}
+.n{cursor:grab;transition:opacity .15s;user-select:none;-webkit-user-select:none}
+#s.dragging,#s.dragging .n{cursor:grabbing}
+.n rect{fill:var(--card)}
+.n text{fill:var(--fg);text-anchor:middle}
+.n .t{font-weight:700;font-size:13px}
+.n text{font-family:inherit}
+.n .d{fill:var(--mut);font-size:9px}
+.n.sel rect{fill:var(--bd)}
+/* Fondo de nodos: tinte suave del módulo; más intenso al pasar el mouse o seleccionar */
+.n rect{transition:fill .12s}
+.n.c rect{fill:color-mix(in srgb,var(--c) 7%,var(--card))}.n.c:hover rect{fill:color-mix(in srgb,var(--c) 20%,var(--card))}.n.c.sel rect{fill:color-mix(in srgb,var(--c) 28%,var(--card))}
+.e{fill:none;stroke:var(--bd);stroke-width:1.5}
+.e.hi{stroke:var(--fg);stroke-width:2.5}
+.e.x{stroke:var(--fg);stroke-width:2;stroke-dasharray:5 4}
+.e.sq{stroke:var(--mut);stroke-width:1.8;transition:opacity .15s}
+#det{visibility:hidden;position:absolute;top:0;bottom:0;right:12px;width:340px;overflow:auto;background:var(--card);border-left:1px solid var(--bd);padding:16px 18px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+/* Barra del detalle (copiar código / link), botones de copiar y aviso "Copiado" */
+#dt{display:flex;flex-wrap:wrap;gap:6px;margin:0 26px 10px 0}#dt:empty{display:none}
+.tb{border:1px solid var(--bd);background:var(--bg);color:var(--mut);font:inherit;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;cursor:pointer}.tb:hover{color:var(--fg);border-color:var(--mut)}
+.cp{border:0;background:none;color:var(--mut);font-size:13px;line-height:1;padding:0 3px;cursor:pointer;vertical-align:baseline}.cp:hover{color:var(--fg)}
+#det .k{cursor:copy}#det .k:hover{border-color:var(--mut)}#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,8px);background:var(--fg);color:var(--bg);font-size:13px;padding:6px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#print{display:none}
+/* Resultados de la búsqueda en todas las vistas (lista debajo de la búsqueda) */
+#res{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:7;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.55);max-height:min(60vh,460px);overflow:auto;padding:4px 0 6px;font-size:13px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+#res.on{display:block}body.res-on #nores{visibility:hidden}
+.rg{display:flex;justify-content:space-between;padding:10px 14px 4px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.ri{display:flex;gap:10px;align-items:baseline;padding:6px 14px;cursor:pointer}
+.ri.act,.ri:hover{background:var(--bg)}
+.ri b{flex:none;min-width:84px;font-weight:600}.ri .rd{flex:1;min-width:0;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ri .rc{flex:none;max-width:45%;color:var(--mut);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ri.more b{min-width:0;font-weight:400;color:var(--mut)}
+.re{padding:2px 14px 6px;color:var(--mut);font-size:12px;opacity:.7}
+/* Ruta de navegación del detalle */
+#bc{font-size:12px;color:var(--mut);margin:0 26px 8px 0;line-height:1.5}#bc:empty{display:none}#bc a.l{font-weight:400}#bc b{color:var(--fg)}
+/* Vista previa al pasar el mouse: se iluminan el camino a la raíz y las relaciones del nodo */
+.n.c.pv:not(:hover):not(.sel) rect{fill:color-mix(in srgb,var(--c) 15%,var(--card))}
+.e.pv:not(.hi){stroke:var(--mut);stroke-width:2}
+/* Flechas del proceso seleccionado: el trazo avanza en el sentido del flujo unos segundos (3 vueltas) y queda quieto */
+.e.sq.run{stroke:var(--fg);stroke-dasharray:6 5;animation:flow 1s linear 1.5}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@media (prefers-reduced-motion:reduce){.e.sq.run{animation:none}}
+/* Hoja impresa de un proceso: fondo blanco, texto negro, solo el contenido de #print */
+@media print{
+  html,body{background:#fff!important;color:#000;height:auto;max-width:none;padding:0;display:block}
+  body>*:not(#print){display:none!important}
+  #print{display:block;font-size:11pt;line-height:1.4}
+  #print h1{font-size:18pt;margin:0 0 4px}#print h3{font-size:12pt;margin:0 0 4px}#print h3 span{font-weight:400;color:#444}
+  #print section{border:1px solid #bbb;border-radius:6px;padding:8px 12px;margin:10px 0;break-inside:avoid}
+  #print section.pc{border-style:dashed;background:#f6f6f6}
+  #print p{margin:4px 0}#print ul{margin:4px 0 0 18px;padding:0}#print .pt{margin:3px 0 3px 10px}
+  #print .pk{font-family:ui-monospace,Menlo,monospace;font-size:9.5pt;color:#333}#print .pm{color:#555;font-size:9pt}
+  @page{margin:14mm}}
+#dx{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--mut);font-size:22px;line-height:1;cursor:pointer}
+#det.on{visibility:visible}
+#nores{display:none;position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--mut);pointer-events:none}
+/* Tarjeta de búsqueda por síntoma: ocupa el lugar del panel de detalle mientras no haya nodo seleccionado */
+#sym{display:none;position:absolute;top:0;right:12px;width:340px;max-height:100%;overflow:auto;background:var(--card);border-left:1px solid var(--bd);padding:16px 18px;font-size:14px}
+#sym.on{display:block}
+#sym ol{margin:10px 0;padding-left:20px}#sym li{margin-bottom:10px}
+@media (max-width:760px){.frame{flex-direction:column}.map{padding-right:0}#sym{position:relative;right:auto;width:auto;max-height:45%;border-left:0;border-top:1px solid var(--bd)}#det{display:none;position:relative;top:auto;bottom:auto;right:auto;width:auto;max-height:45%;border-left:0;border-top:1px solid var(--bd)}#det.on{display:block}}
+.k{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:1px 7px;margin:2px 3px 2px 0;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+a.l{color:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+.mut{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="top"><h1>SAP CheatSheet</h1>
+<div class="bar">
+  <div class="sw"><label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" aria-keyshortcuts="/" placeholder=" " aria-label="Buscar tabla, transacción, campo o pregunta. Atajo: tecla /"><button id="qx" type="button" aria-label="Borrar búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="ph" aria-hidden="true">Presioná <kbd>/</kbd> para buscar tabla, transacción, campo o pregunta (ej: ME21N, quién cambió un proveedor)</span><span class="kh" id="ke"><kbd>Esc</kbd> para borrar</span></label><div id="res" role="listbox" aria-label="Resultados en todas las vistas"></div></div>
+  <span class="sep"></span>
+  <button class="chip on" data-v="tab">Tablas</button>
+  <button class="chip" data-v="tx">Transacciones</button>
+  <button class="chip" data-v="flow">Procesos</button>
+  <span class="sep"></span>
+  <button class="chip on" data-s="s4">S/4HANA</button>
+  <button class="chip" data-s="ecc">ECC</button></div></div>
+<div class="frame"><div class="map"><svg id="s"></svg><div class="legal">SAP es marca registrada de SAP SE.</div></div><div id="nores"></div><div id="sym"></div><div id="det"><button id="dx" aria-label="Cerrar">×</button><div id="bc"></div><div id="dt"></div><div id="dc"></div></div></div><div id="toast" role="status"></div><div id="print"></div>
+<div class="mut" id="ver" style="font-size:12px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><div id="zc"><button id="zo" aria-label="Alejar" title="Alejar">−</button><button id="zr" title="Volver a 100%">100%</button><button id="zi" aria-label="Acercar" title="Acercar">+</button></div><span>Versión 1.3 · 10/11/2026</span></div>
+<script>
+const MODS=[
+{id:"IT",name:"IT / BASIS",lab:"IT / BASIS",d:"Seguridad y administración",i:"server"},
+{id:"GRC",name:"GRC Access Control",lab:"GRC",d:"Riesgos y SoD",i:"scale"},
+{id:"MM",name:"Gestión de materiales",d:"Compras e inventario",i:"box"},
+{id:"SD",name:"Ventas y distribución",d:"Ventas y facturación",i:"coin"},
+{id:"FI",name:"Finanzas",d:"Contabilidad financiera",i:"book"},
+{id:"AA",name:"Activos fijos",d:"Alta, depreciación y baja",i:"bldg"},
+{id:"CO",name:"Controlling",d:"Costos y rentabilidad",i:"pie"},
+{id:"PP",name:"Planificación de producción",d:"Fabricación y órdenes",i:"fact"},
+{id:"PM",name:"Mantenimiento de planta",d:"Equipos y mantenimiento",i:"wrench"},
+{id:"QM",name:"Gestión de calidad",d:"Inspección de calidad",i:"check"},
+{id:"HR",name:"Recursos humanos",d:"Personal y nómina",i:"people"}
+];
+// id, módulo, descripción, claves, padre (tabla o módulo)
+const T0=[
+["LFA1","MM","Maestro de proveedores","MANDT,LIFNR","MM"],
+["MARA","MM","Maestro de materiales","MANDT,MATNR","MM"],
+["MARC","MM","Material por centro","MANDT,MATNR,WERKS","MARA"],
+["MARD","MM","Stock por almacén","MANDT,MATNR,WERKS,LGORT","MARC"],
+["EKKO","MM","Cabecera pedido de compra","MANDT,EBELN","MM"],
+["EKPO","MM","Posición pedido de compra","MANDT,EBELN,EBELP","EKKO"],
+["EKET","MM","Repartos","MANDT,EBELN,EBELP,ETENR","EKPO"],
+["EKBE","MM","Historial del pedido","EBELN,EBELP,ZEKKN,VGABE,GJAHR,BELNR,BUZEI","EKPO"],
+["MKPF","MM","Cabecera doc. material","MANDT,MBLNR,MJAHR","MM"],
+["MSEG","MM","Posición doc. material","MANDT,MBLNR,MJAHR,ZEILE","MKPF"],
+["RBKP","MM","Cabecera factura (MIRO)","MANDT,BELNR,GJAHR","MM"],
+["RSEG","MM","Posición factura (MIRO)","MANDT,BELNR,GJAHR,BUZEI","RBKP"],
+["KNA1","SD","Maestro de clientes","MANDT,KUNNR","SD"],
+["VBAK","SD","Cabecera pedido de venta","MANDT,VBELN","SD"],
+["VBAP","SD","Posición pedido de venta","MANDT,VBELN,POSNR","VBAK"],
+["VBFA","SD","Flujo de documentos","MANDT,VBELV,POSNV,VBELN,POSNN,VBTYP_N","VBAK"],
+["LIKP","SD","Cabecera de entrega","MANDT,VBELN","SD"],
+["LIPS","SD","Posición de entrega","MANDT,VBELN,POSNR","LIKP"],
+["VBRK","SD","Cabecera factura de venta","MANDT,VBELN","SD"],
+["VBRP","SD","Posición factura de venta","MANDT,VBELN,POSNR","VBRK"],
+["BKPF","FI","Cabecera doc. contable","MANDT,BUKRS,BELNR,GJAHR","FI"],
+["BSEG","FI","Posición doc. contable","MANDT,BUKRS,BELNR,GJAHR,BUZEI","BKPF"],
+["ANLA","AA","Maestro de activo fijo","MANDT,BUKRS,ANLN1,ANLN2","AA"],
+["ANLB","AA","Datos de depreciación","MANDT,BUKRS,ANLN1,ANLN2,AFABE","ANLA"],
+["ANLZ","AA","Datos dependientes del tiempo","MANDT,BUKRS,ANLN1,ANLN2,BDATU","ANLA"],
+["ANLC","AA","Valores del activo por ejercicio","MANDT,BUKRS,ANLN1,ANLN2,GJAHR,AFABE,ZUJHR,ZUCOD","ANLA"],
+["ANEK","AA","Cabecera doc. de activo","MANDT,BUKRS,ANLN1,ANLN2,GJAHR,LNRAN","AA"],
+["ANEP","AA","Posición doc. de activo","MANDT,BUKRS,ANLN1,ANLN2,GJAHR,LNRAN,AFABE","ANEK"],
+["CSKS","CO","Maestro centros de coste","MANDT,KOKRS,KOSTL,DATBI","CO"],
+["CSKA","CO","Clases de coste","MANDT,KTOPL,KSTAR","CO"],
+["CEPC","CO","Centros de beneficio","MANDT,PRCTR,DATBI,KOKRS","CO"],
+["COBK","CO","Cabecera documento CO","MANDT,KOKRS,BELNR","CO"],
+["COEP","CO","Posición documento CO","MANDT,KOKRS,BELNR,BUZEI","COBK"],
+["STKO","PP","Cabecera lista de materiales","MANDT,STLTY,STLNR,STLAL,STKOZ","PP"],
+["STPO","PP","Posición lista de materiales","MANDT,STLTY,STLNR,STLKN,STPOZ","STKO"],
+["MAST","PP","Material - lista de materiales","MANDT,MATNR,WERKS,STLAN,STLNR,STLAL","PP"],
+["PLKO","PP","Cabecera hoja de ruta","MANDT,PLNTY,PLNNR,PLNAL,ZAEHL","PP"],
+["PLPO","PP","Operación hoja de ruta","MANDT,PLNTY,PLNNR,PLNKN,ZAEHL","PLKO"],
+["MAPL","PP","Material - hoja de ruta","MANDT,PLNTY,PLNNR,PLNAL,ZKNNR","PP"],
+["AUFK","PP","Maestro de órdenes","MANDT,AUFNR","PP"],
+["AFKO","PP","Cabecera orden de producción","MANDT,AUFNR","AUFK"],
+["AFPO","PP","Posición orden de producción","MANDT,AUFNR,POSNR","AFKO"],
+["AFVC","PP","Operación de la orden","MANDT,AUFPL,APLZL","AFKO"],
+["RESB","PP","Reservas y necesidades","MANDT,RSNUM,RSPOS,RSART","AFKO"],
+["EQUI","PM","Maestro de equipos","MANDT,EQUNR","PM"],
+["EQUZ","PM","Equipo: datos temporales","MANDT,EQUNR,DATBI,EQLFN","EQUI"],
+["IFLO","PM","Ubicación técnica","MANDT,TPLNR","PM"],
+["ILOA","PM","Datos de ubicación y cuentas","MANDT,ILOAN","PM"],
+["AFIH","PM","Cabecera orden de mantenimiento","MANDT,AUFNR","PM"],
+["QMEL","PM","Aviso (mantenimiento/calidad)","MANDT,QMNUM","PM"],
+["QALS","QM","Lote de inspección","MANDT,PRUEFLOS","QM"],
+["QAVE","QM","Decisión de empleo","MANDT,PRUEFLOS","QALS"],
+["QAMV","QM","Características de inspección","MANDT,PRUEFLOS,VORNR,MERKNR","QALS"],
+["USR02","IT","Datos de logon de usuario","MANDT,BNAME","IT"],
+["USR21","IT","Usuario: clave de dirección","MANDT,BNAME","USR02"],
+["USR04","IT","Perfiles del usuario","MANDT,BNAME","USR02"],
+["AGR_USERS","IT","Roles asignados a usuarios","MANDT,AGR_NAME,UNAME,FROM_DAT,TO_DAT","USR02"],
+["AGR_DEFINE","IT","Definición de roles","MANDT,AGR_NAME","IT"],
+["AGR_1251","IT","Roles: valores de autorización","MANDT,AGR_NAME,COUNTER","AGR_DEFINE"],
+["TOBJ","IT","Objetos de autorización","OBJCT","IT"],
+["CDHDR","IT","Cabecera doc. de modificación","MANDANT,OBJECTCLAS,OBJECTID,CHANGENR","IT"],
+["CDPOS","IT","Posición doc. de modificación","MANDANT,OBJECTCLAS,OBJECTID,CHANGENR,TABNAME,TABKEY,FNAME,CHNGIND","CDHDR"],
+["T000","IT","Mandantes","MANDT","IT"],
+["TSTC","IT","Códigos de transacción","TCODE","IT"],
+["TBTCO","IT","Cabecera de jobs de fondo","JOBNAME,JOBCOUNT","IT"],
+["TBTCP","IT","Pasos de jobs de fondo","JOBNAME,JOBCOUNT,STEPCOUNT","TBTCO"],
+["RFCDES","IT","Destinos RFC","RFCDEST","IT"],
+["E070","IT","Cabecera de órdenes de transporte","TRKORR","IT"],
+["E071","IT","Objetos de la orden de transporte","TRKORR,AS4POS","E070"],
+["DD02L","IT","Tablas del diccionario ABAP","TABNAME,AS4LOCAL,AS4VERS","IT"],
+["DD03L","IT","Campos de tablas","TABNAME,FIELDNAME,AS4LOCAL,AS4VERS,POSITION","DD02L"],
+["TADIR","IT","Directorio de objetos","PGMID,OBJECT,OBJ_NAME","IT"],
+["TRDIR","IT","Programas ABAP","NAME","IT"],
+["ADRP","IT","Persona: nombre y apellido","CLIENT,PERSNUMBER,DATE_FROM,NATION","USR21"],
+["USER_ADDRS","IT","Vista: nombre, apellido, puesto","BNAME","USR21"],
+["V_USERNAME","IT","Vista: nombre por usuario SAP","BNAME","USR21"],
+["DEVACCESS","IT","Claves de desarrollador","MANDT,UNAME","USR02"],
+["UST04","IT","Perfiles asignados al usuario","MANDT,BNAME,PROFILE","USR02"],
+["UST10C","IT","Perfiles y perfiles hijos","MANDT,PROFN,AKTPS,SUBPROF","IT"],
+["UST10S","IT","Autorizaciones por perfil","MANDT,PROFN,AKTPS,OBJCT,AUTH","UST10C"],
+["UST12","IT","Detalle de autorizaciones","MANDT,OBJCT,AUTH,AKTPS,FIELD","UST10S"],
+["USR11","IT","Descripción del perfil","MANDT,LANGU,PROFN,AKTPS","IT"],
+["USR13","IT","Descripción de la autorización","MANDT,LANGU,OBJCT,AUTH,AKTPS","IT"],
+["USR40","IT","Control de contraseñas","MANDT,WORD","IT"],
+["AGR_AGRS","IT","Roles compuestos","MANDT,AGR_NAME,CHILD_AGR","AGR_DEFINE"],
+["AGR_PROF","IT","Roles y perfiles","MANDT,AGR_NAME,PROFILE","AGR_DEFINE"],
+["USOBT","IT","Objetos por transacción","NAME,TYPE,OBJECT","IT"],
+["USOBT_C","IT","Autorizaciones por transacción","MANDT,NAME,TYPE,OBJECT,FIELD","TSTC"],
+["TSTCP","IT","Parámetros de transacciones","TCODE","TSTC"],
+["DD09L","IT","Opciones técnicas (log activo)","TABNAME,AS4LOCAL,AS4VERS","DD02L"],
+["TDDAT","IT","Grupo de autorización de tabla","TABNAME","DD02L"],
+["D010TAB","IT","Programa y tablas usadas","MASTER,TABNAME","TRDIR"],
+["D010INC","IT","Programas e includes","MASTER,INCLUDE","TRDIR"],
+["DBTABLOG","IT","Log de cambios en tablas","ver SE11","IT"],
+["SE16N_CD_KEY","IT","Log SE16N: cabecera","ver SE11","IT"],
+["SE16N_CD_DATA","IT","Log SE16N: datos","ver SE11","SE16N_CD_KEY"],
+["TJ20","IT","Esquemas de status","MANDT,STSMA","IT"],
+["TJ30","IT","Status de usuario","MANDT,STSMA,ESTAT","TJ20"],
+["GRACRULESET","GRC","Rulesets","MANDT,RULESETID","GRC"],
+["GRACSODRISK","GRC","Riesgos SoD","MANDT,RISKID","GRC"],
+["GRACSODRISKRS","GRC","Riesgos por ruleset","MANDT,RISKID,RULESETID","GRACSODRISK"],
+["GRACSODRISKT","GRC","Riesgos SoD: textos","ver SE11","GRACSODRISK"],
+["GRACSODRISKFUNC","GRC","Funciones por riesgo","MANDT,RISKID,FUNCTID","GRACSODRISK"],
+["GRACFUNC","GRC","Funciones","MANDT,FUNCTID","GRC"],
+["GRACFUNCACT","GRC","Acciones de la función","MANDT,FUNCTID,ACTION","GRACFUNC"],
+["GRACFUNCPRM","GRC","Permisos de la función","CONNECTOR,SEQUENCE,RESOURCEID","GRACFUNCACT"],
+["GRACFFLOG","GRC","Log de Firefighter ID","ver SE11","GRC"],
+["T001","FI","Sociedades (company codes)","MANDT,BUKRS","FI"],
+["T003","FI","Clases de documento","MANDT,BLART","FI"],
+["T003T","FI","Textos de clases de documento","MANDT,SPRAS,BLART","T003"],
+["MARM","MM","Unidades de medida del material","MANDT,MATNR,MEINH","MARA"],
+["GRACFCHANGELOG","GRC","Log de cambios de funciones","ver SE11","GRC"],
+["GRACACTUSAGE","GRC","Uso de acciones por usuario","ver SE11","GRC"],
+["PA0001","HR","Asignación organizativa","MANDT,PERNR,SUBTY,OBJPS,SPRPS,ENDDA,BEGDA,SEQNR","HR"],
+["PA0000","HR","Acciones de personal","MANDT,PERNR,SUBTY,OBJPS,SPRPS,ENDDA,BEGDA,SEQNR","PA0001"],
+["PA0002","HR","Datos personales","MANDT,PERNR,SUBTY,OBJPS,SPRPS,ENDDA,BEGDA,SEQNR","PA0001"],
+["PA0008","HR","Retribución básica","MANDT,PERNR,SUBTY,OBJPS,SPRPS,ENDDA,BEGDA,SEQNR","PA0001"],
+["PA0105","HR","Comunicación (usuario SAP)","MANDT,PERNR,SUBTY,OBJPS,SPRPS,ENDDA,BEGDA,SEQNR","PA0001"],
+["T528T","HR","Textos de puestos","MANDT,SPRSL,OTYPE,PLANS,ENDDA","PA0001"]
+];
+// relaciones de datos: tabla, tabla, campo de unión
+const E0=[
+["EKKO","EKPO","EBELN"],["EKPO","EKET","EBELN + EBELP"],["EKPO","EKBE","EBELN + EBELP"],["MKPF","MSEG","MBLNR + MJAHR"],["RBKP","RSEG","BELNR + GJAHR"],
+["VBAK","VBAP","VBELN"],["VBAK","VBFA","VBELV"],["LIKP","LIPS","VBELN"],["VBRK","VBRP","VBELN"],["BKPF","BSEG","BUKRS + BELNR + GJAHR"],
+["EKKO","LFA1","LIFNR"],["EKPO","MARA","MATNR"],["EKBE","MSEG","BELNR/GJAHR/BUZEI (VGABE=1)"],["EKBE","RSEG","BELNR/GJAHR/BUZEI (VGABE=2)"],
+["RBKP","BKPF","AWKEY"],["VBAK","KNA1","KUNNR"],["VBAP","LIPS","VGBEL/VGPOS"],["LIPS","VBRP","VGBEL/VGPOS"],["VBRK","BKPF","AWKEY"],["VBAP","MARA","MATNR"],
+["MARA","MARC","MATNR"],["MARC","MARD","MATNR + WERKS"],
+["ANLA","ANLB","BUKRS + ANLN1 + ANLN2"],["ANLA","ANLZ","BUKRS + ANLN1 + ANLN2"],["ANLA","ANLC","BUKRS + ANLN1 + ANLN2"],["ANEK","ANEP","BUKRS + ANLN1 + ANLN2 + GJAHR + LNRAN"],
+["ANLA","ANEK","BUKRS + ANLN1 + ANLN2"],["ANEK","BKPF","BUKRS + BELNR + GJAHR"],
+["COBK","COEP","KOKRS + BELNR"],["CSKS","COEP","OBJNR"],["CSKA","COEP","KSTAR"],["AUFK","COEP","OBJNR"],["COBK","BKPF","REFBN + REFGJ"],["CEPC","CSKS","PRCTR"],
+["STKO","STPO","STLTY + STLNR"],["MAST","STKO","STLNR + STLAL"],["MAST","MARA","MATNR"],["PLKO","PLPO","PLNTY + PLNNR"],["MAPL","PLKO","PLNTY + PLNNR + PLNAL"],["MAPL","MARA","MATNR"],
+["AUFK","AFKO","AUFNR"],["AFKO","AFPO","AUFNR"],["AFKO","AFVC","AUFPL"],["AFKO","RESB","RSNUM"],["AFPO","MARA","MATNR"],["RESB","MARA","MATNR"],
+["EQUI","EQUZ","EQUNR"],["EQUZ","ILOA","ILOAN"],["IFLO","ILOA","ILOAN"],["AFIH","AUFK","AUFNR"],["AFIH","EQUI","EQUNR"],["AFIH","QMEL","QMNUM"],
+["QALS","QAVE","PRUEFLOS"],["QALS","QAMV","PRUEFLOS"],["QALS","MARA","MATNR"],
+["USR02","USR21","BNAME"],["USR02","USR04","BNAME"],["USR02","AGR_USERS","BNAME = UNAME"],["AGR_DEFINE","AGR_1251","AGR_NAME"],["AGR_USERS","AGR_DEFINE","AGR_NAME"],["AGR_1251","TOBJ","OBJECT = OBJCT"],
+["CDHDR","CDPOS","OBJECTCLAS + OBJECTID + CHANGENR"],["TBTCO","TBTCP","JOBNAME + JOBCOUNT"],["E070","E071","TRKORR"],["DD02L","DD03L","TABNAME"],["TADIR","TRDIR","OBJ_NAME = NAME"],["TSTC","TRDIR","PGMNA = NAME"],
+["USR21","ADRP","PERSNUMBER"],["USR21","USER_ADDRS","BNAME"],["USR21","V_USERNAME","BNAME"],["USR02","DEVACCESS","BNAME = UNAME"],["USR02","UST04","BNAME"],
+["UST10C","UST10S","SUBPROF = PROFN"],["UST10S","UST12","OBJCT + AUTH"],["UST04","UST10C","PROFILE = PROFN"],
+["AGR_DEFINE","AGR_AGRS","AGR_NAME"],["AGR_DEFINE","AGR_PROF","AGR_NAME"],["AGR_PROF","UST04","PROFILE"],
+["TSTC","TSTCP","TCODE"],["TSTC","USOBT_C","TCODE = NAME"],["USOBT","USOBT_C","NAME + TYPE + OBJECT"],["USOBT_C","TOBJ","OBJECT = OBJCT"],
+["DD02L","DD09L","TABNAME"],["DD02L","TDDAT","TABNAME"],["TRDIR","D010TAB","NAME = MASTER"],["TRDIR","D010INC","NAME = MASTER"],
+["SE16N_CD_KEY","SE16N_CD_DATA","clave del log"],["TJ20","TJ30","STSMA"],
+["T001","BKPF","BUKRS"],["T003","T003T","BLART"],["T003","BKPF","BLART"],["MARA","MARM","MATNR"],
+["GRACSODRISK","GRACSODRISKRS","RISKID"],["GRACSODRISK","GRACSODRISKT","RISKID"],["GRACSODRISK","GRACSODRISKFUNC","RISKID"],["GRACFUNC","GRACFUNCACT","FUNCTID"],["GRACFUNCACT","GRACFUNCPRM","FUNCTID + ACTION"],
+["GRACRULESET","GRACSODRISKRS","RULESETID"],["GRACFUNC","GRACSODRISKFUNC","FUNCTID"],
+["PA0001","PA0000","PERNR"],["PA0001","PA0002","PERNR"],["PA0001","PA0008","PERNR"],["PA0001","PA0105","PERNR"],["PA0001","T528T","PLANS"],["PA0105","USR02","USRID = BNAME (subtipo 0001)"]
+];
+// transacción | módulo | descripción | proceso | tablas que toca
+const TX0=[
+"MM01|MM|Crear material|Maestros|MARA,MARC","MM02|MM|Modificar material|Maestros|MARA,MARC","MM03|MM|Visualizar material|Maestros|MARA,MARC",
+"XK01|MM|Crear proveedor (S/4: BP)|Maestros|LFA1","XK02|MM|Modificar proveedor (S/4: BP)|Maestros|LFA1","XK03|MM|Visualizar proveedor (S/4: BP)|Maestros|LFA1",
+"ME51N|MM|Crear solicitud de pedido|P2P|EBAN",
+"ME21N|MM|Crear pedido de compra|P2P|EKKO,EKPO,EKET","ME22N|MM|Modificar pedido de compra|P2P|EKKO,EKPO,EKET","ME23N|MM|Visualizar pedido de compra|P2P|EKKO,EKPO,EKET|Para ver la liberación (estrategia de liberación) de la OC.",
+"ME2N|MM|Pedidos por número y seguimiento|P2P|EKKO,EKPO,EKBE","ME2L|MM|Pedidos por proveedor|P2P|EKKO,EKPO,LFA1",
+"MIGO|MM|Entrada/salida de mercancías|P2P|MKPF,MSEG,EKBE","MIRO|MM|Registrar factura de proveedor|P2P|RBKP,RSEG,EKBE","MIR4|MM|Visualizar factura de proveedor|P2P|RBKP,RSEG",
+"MB51|MM|Lista de documentos de material|Inventario|MKPF,MSEG","MMBE|MM|Stock disponible por material|Inventario|MARD","MB52|MM|Stock por almacén|Inventario|MARD",
+"VD01|SD|Crear cliente (S/4: BP)|Maestros|KNA1","VD02|SD|Modificar cliente (S/4: BP)|Maestros|KNA1","VD03|SD|Visualizar cliente (S/4: BP)|Maestros|KNA1",
+"VA01|SD|Crear pedido de venta|O2C|VBAK,VBAP","VA02|SD|Modificar pedido de venta|O2C|VBAK,VBAP","VA03|SD|Visualizar pedido y flujo de documentos|O2C|VBAK,VBAP,VBFA","VA05|SD|Lista de pedidos de venta|O2C|VBAK,VBAP",
+"VL01N|SD|Crear entrega|O2C|LIKP,LIPS","VL02N|SD|Modificar entrega / salida de mercancías|O2C|LIKP,LIPS","VL03N|SD|Visualizar entrega|O2C|LIKP,LIPS",
+"VF01|SD|Crear factura de venta|O2C|VBRK,VBRP,BKPF","VF02|SD|Modificar factura de venta|O2C|VBRK,VBRP","VF03|SD|Visualizar factura de venta|O2C|VBRK,VBRP","VF04|SD|Lista de facturación pendiente|O2C|VBAK,LIKP",
+"FB01|FI|Contabilizar documento|R2R|BKPF,BSEG","FB02|FI|Modificar documento contable|R2R|BKPF,BSEG","FB03|FI|Visualizar documento contable|R2R|BKPF,BSEG|Workflow › Resumen de workflow: muestra los aprobadores del documento.",
+"FB60|FI|Factura de proveedor (FI)|P2P|BKPF,BSEG,LFA1","FB70|FI|Factura de cliente (FI)|O2C|BKPF,BSEG,KNA1",
+"FBL1N|FI|Partidas individuales de proveedor|P2P|BSEG,LFA1","FBL5N|FI|Partidas individuales de cliente|O2C|BSEG,KNA1",
+"FAGLL03|FI|Partidas individuales de cuenta de mayor|R2R|BKPF,BSEG","FS10N|FI|Saldos de cuentas de mayor|R2R|BSEG","F110|FI|Pago automático|P2P|BKPF,BSEG","F-28|FI|Contabilizar entrada de pagos|O2C|BKPF,BSEG,KNA1",
+"OB52|FI|Abrir y cerrar períodos contables|R2R|T001B|Quién puede contabilizar en qué período: revisar rangos abiertos por sociedad y clase de cuenta.",
+"AS01|AA|Crear activo fijo|Maestros|ANLA,ANLB,ANLZ","AS02|AA|Modificar activo fijo|Maestros|ANLA,ANLB,ANLZ","AS03|AA|Visualizar activo fijo|Maestros|ANLA,ANLB,ANLZ",
+"AW01N|AA|Explorador de activos (valores)|A2R|ANLA,ANLC","ABZON|AA|Alta de activo con contrapartida automática|A2R|ANEK,ANEP,ANLC","F-90|AA|Alta de activo desde factura de proveedor|A2R|ANEK,ANEP,BKPF",
+"ABAVN|AA|Baja de activo por desguace|A2R|ANEK,ANEP","AFAB|AA|Ejecución de depreciación|A2R|ANLC,ANEK,ANEP,BKPF",
+"KS01|CO|Crear centro de coste|Maestros|CSKS","KS02|CO|Modificar centro de coste|Maestros|CSKS","KS03|CO|Visualizar centro de coste|Maestros|CSKS",
+"KE51|CO|Crear centro de beneficio|Maestros|CEPC","KE53|CO|Visualizar centro de beneficio|Maestros|CEPC",
+"KO01|CO|Crear orden interna|Maestros|AUFK","KO02|CO|Modificar orden interna|Maestros|AUFK","KO03|CO|Visualizar orden interna|Maestros|AUFK",
+"KSB1|CO|Partidas reales de centro de coste|Costos|COBK,COEP,CSKS","KOB1|CO|Partidas reales de orden|Costos|COBK,COEP,AUFK",
+"CS01|PP|Crear lista de materiales|Maestros|MAST,STKO,STPO","CS02|PP|Modificar lista de materiales|Maestros|MAST,STKO,STPO","CS03|PP|Visualizar lista de materiales|Maestros|MAST,STKO,STPO",
+"CA01|PP|Crear hoja de ruta|Maestros|MAPL,PLKO,PLPO","CA03|PP|Visualizar hoja de ruta|Maestros|MAPL,PLKO,PLPO",
+"CO01|PP|Crear orden de producción|Producción|AUFK,AFKO,AFPO,AFVC,RESB","CO02|PP|Modificar orden de producción|Producción|AUFK,AFKO,AFPO,AFVC,RESB","CO03|PP|Visualizar orden de producción|Producción|AUFK,AFKO,AFPO,AFVC,RESB",
+"CO15|PP|Confirmar orden de producción|Producción|AFKO,AFVC","COOIS|PP|Información de órdenes|Producción|AUFK,AFKO,AFPO","MD04|PP|Lista de stock y necesidades|Producción|RESB,MARD",
+"IE01|PM|Crear equipo|Maestros|EQUI,EQUZ,ILOA","IE02|PM|Modificar equipo|Maestros|EQUI,EQUZ,ILOA","IE03|PM|Visualizar equipo|Maestros|EQUI,EQUZ,ILOA",
+"IL01|PM|Crear ubicación técnica|Maestros|IFLO,ILOA","IL03|PM|Visualizar ubicación técnica|Maestros|IFLO,ILOA",
+"IW21|PM|Crear aviso de mantenimiento|Mantenimiento|QMEL","IW22|PM|Modificar aviso de mantenimiento|Mantenimiento|QMEL","IW23|PM|Visualizar aviso de mantenimiento|Mantenimiento|QMEL",
+"IW31|PM|Crear orden de mantenimiento|Mantenimiento|AUFK,AFIH","IW32|PM|Modificar orden de mantenimiento|Mantenimiento|AUFK,AFIH","IW33|PM|Visualizar orden de mantenimiento|Mantenimiento|AUFK,AFIH",
+"IW38|PM|Lista de órdenes de mantenimiento|Mantenimiento|AUFK,AFIH",
+"QA01|QM|Crear lote de inspección|Calidad|QALS","QA02|QM|Modificar lote de inspección|Calidad|QALS","QA03|QM|Visualizar lote de inspección|Calidad|QALS",
+"QE01|QM|Registrar resultados|Calidad|QALS,QAMV","QA11|QM|Decisión de empleo|Calidad|QALS,QAVE","QA32|QM|Lista de lotes de inspección|Calidad|QALS","QM01|QM|Crear aviso de calidad|Calidad|QMEL",
+"SU01|IT|Mantenimiento de usuarios|Seguridad|USR02,USR21,USR04,AGR_USERS","SU01D|IT|Visualizar usuario|Seguridad|USR02,USR21,USR04,AGR_USERS","SU10|IT|Mantenimiento masivo de usuarios|Seguridad|USR02,USR04,AGR_USERS",
+"PFCG|IT|Mantenimiento de roles|Seguridad|AGR_DEFINE,AGR_1251,AGR_USERS,AGR_PROF|Ver el contenido de autorizaciones de un rol.","SUIM|IT|Sistema de información de autorizaciones|Seguridad|USR02,AGR_USERS,AGR_1251,CDHDR,CDPOS","SU21|IT|Objetos de autorización|Seguridad|TOBJ","PFUD|IT|Comparación masiva de usuarios (roles)|Seguridad|AGR_USERS,UST04",
+"SU53|IT|Verificar autorizaciones faltantes|Seguridad|","SM19|IT|Configuración del Security Audit Log|Seguridad|","SM20|IT|Análisis del Security Audit Log|Seguridad|",
+"SM37|IT|Resumen de jobs de fondo|Administración|TBTCO,TBTCP","SM36|IT|Definir job de fondo|Administración|TBTCO,TBTCP","SM59|IT|Destinos RFC|Administración|RFCDES","SCC4|IT|Configuración de mandantes|Administración|T000",
+"SM21|IT|Log del sistema|Administración|","ST22|IT|Volcados ABAP (dumps)|Administración|","SM50|IT|Resumen de procesos|Administración|",
+"SE09|IT|Organizador de transportes|Transportes|E070,E071","SE10|IT|Organizador de transportes (customizing)|Transportes|E070,E071","STMS|IT|Sistema de gestión de transportes|Transportes|","SE06|IT|Opción de modificación del sistema|Transportes||En PRD el sistema debería figurar como no modificable.",
+"SE11|IT|Diccionario ABAP|Desarrollo|DD02L,DD03L|Ver la relación entre tablas.","SE16N|IT|Visualizar contenido de tablas|Desarrollo|DD02L,DD03L,SE16N_CD_KEY,SE16N_CD_DATA|Las modificaciones hechas con SE16N quedan en SE16N_CD_KEY y SE16N_CD_DATA.","SE38|IT|Editor ABAP|Desarrollo|TRDIR|Ver el código fuente de un programa. Comparar QA vs PRD: Utilidades › Versiones › Gestión de versiones › Traer versiones remotas (añadir PRD) › seleccionar líneas QA + PRD › Comparar reportes.","SE80|IT|Object Navigator|Desarrollo|TADIR,TRDIR","SE93|IT|Mantenimiento de códigos de transacción|Desarrollo|TSTC|Ver qué programa ejecuta una transacción.",
+"SE16|IT|Visualizar y descargar tablas|Desarrollo||Descargar y visualizar tablas.","SE51|IT|Screen Painter (dynpros)|Desarrollo||Vistas de campos de pantalla.",
+"SP02|IT|Spool: salida de jobs de fondo|Administración||Descargar la salida del pool de impresión de fondo.",
+"SWI2_FREQ|IT|Workflow: estado de work items|Workflow||Ver el estado del workflow: filtrar por SUB WF y nombre de task = WF, luego por ID de documento. Con LOG se ven los aprobadores.",
+"RSUSR200|IT|Reporte de logins de usuarios|Seguridad|USR02|Programa (se ejecuta con SA38 o SE38).",
+"NWBC|GRC|Portal NetWeaver Business Client (GRC Access Control)|Acceso GRC||Entrada al portal de GRC: solicitudes de acceso, reportes y logs. Estándar de SAP NetWeaver.",
+"/GRCPI/GRIA_EAM|GRC|Launchpad EAM: usar un Firefighter ID aprobado|Acceso GRC|GRACFFLOG|Entrada para usar un FF ID (motivo + aprobación del controller). Reemplaza a GRAC_SPM (obsoleta).",
+"GRAC_EAM|GRC|Launchpad EAM: usar un Firefighter ID|Acceso GRC|GRACFFLOG|Puede variar o no existir según la versión de GRC.",
+"/GRCPI/GRIA_GRC_LOG|GRC|GRC Change Log|Logs GRC|GRACFCHANGELOG",
+"GRAC_SPM_LOG_SYNC|GRC|Sincronizar logs de Firefighter (SPM)|Logs GRC|GRACFFLOG|Puede variar o no existir según la versión de GRC.",
+"GRAC_SPM_SYNC|GRC|Sincronizar datos maestros de SPM|Acceso GRC||Puede variar o no existir según la versión de GRC.",
+"GRAC_SPM_WF_SYNC|GRC|Sincronizar workflow de SPM|Acceso GRC||Puede variar o no existir según la versión de GRC.",
+"GRAC_ACT_USAGE_SYNC|GRC|Sincronizar uso de acciones|Acceso GRC|GRACACTUSAGE|Puede variar o no existir según la versión de GRC.",
+"GRAC_ROLE_USAGE_SYNC|GRC|Sincronizar uso de roles|Acceso GRC||Puede variar o no existir según la versión de GRC.",
+"GRAC_GENERATE_RULES|GRC|Generar reglas de riesgo|Acceso GRC|GRACSODRISKRS|Puede variar o no existir según la versión de GRC.",
+"GRAC_BATCH_RA|GRC|Análisis de riesgos en batch|Acceso GRC|GRACSODRISK|Puede variar o no existir según la versión de GRC.",
+"GRACRABATCH_MONITOR|GRC|Monitor del análisis de riesgos batch|Acceso GRC||Puede variar o no existir según la versión de GRC.",
+"GRAC_UPLOAD_RULES|GRC|Subir reglas de acceso|Acceso GRC|GRACRULESET|Puede variar o no existir según la versión de GRC.",
+"GRAC_DOWNLOAD_RULES|GRC|Bajar reglas de acceso|Acceso GRC|GRACRULESET|Puede variar o no existir según la versión de GRC.",
+"GRAC_RULE_TRANSPORT|GRC|Transportar reglas de acceso|Acceso GRC|GRACRULESET|Puede variar o no existir según la versión de GRC.",
+"GRAC_USER_SYNC|GRC|Sincronizar usuarios|Acceso GRC||Puede variar o no existir según la versión de GRC.",
+"GRAC_ROLE_SYNC|GRC|Sincronizar roles|Acceso GRC||Puede variar o no existir según la versión de GRC.",
+"GRAC_AUTH_SYNC|GRC|Sincronizar autorizaciones|Acceso GRC||Puede variar o no existir según la versión de GRC.",
+"GRPCRTA_CHANGELOGGRC|GRC|Captura del Change Log de GRC|Logs GRC||Puede variar o no existir según la versión de GRC.",
+"GRFN_LOG_ENABLE|GRC|Activar logging de aplicación de GRC|Logs GRC||Puede variar o no existir según la versión de GRC.",
+"GRFNMW_MONITOR|GRC|Monitor de workflow (MSMP)|Logs GRC||Puede variar o no existir según la versión de GRC.",
+"PA20|HR|Visualizar datos maestros de HR|Maestros|PA0000,PA0001,PA0002,PA0008,PA0105","PA30|HR|Mantener datos maestros de HR|Maestros|PA0000,PA0001,PA0002,PA0008,PA0105","PA40|HR|Acciones de personal|Maestros|PA0000,PA0001"
+].map(s=>{const a=s.split("|");return{c:a[0],m:a[1],d:a[2],p:a[3],t:a[4].split(","),n:a[5]}});
+const IP={
+box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>',
+coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.8 0 2.6 5 1.4 5 4 0 1.1-1.1 1.9-2.5 1.9-1.1 0-2-.4-2.6-1.2M12 6v2M12 16v2"/>',
+book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/>',
+folder:'<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+bldg:'<path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/>',
+pie:'<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+fact:'<path d="M2 21V11l6 4v-4l6 4V5h6v16z"/>',
+wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+check:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+server:'<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
+scale:'<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/>',
+people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/>'};
+
+const txOf=id=>TX.filter(t=>t.t.includes(id));
+const tabBlock=l=>l.map(x=>{const r=T.find(q=>q[0]===x);return r?`<div style="margin:6px 0"><a class="l" data-tab="${x}">${x}</a><button class="cp" data-cp="${x}" title="Copiar ${x}">⧉</button> <span class="mut">${r[2]}</span><br>${r[3].split(",").map(k=>`<span class="k">${k}</span>`).join("")}</div>`:""}).join("")||'<div class="mut" style="margin:6px 0">Sin tablas cargadas para esta transacción (puede leer logs, archivos o memoria).</div>';
+const joinsOf=l=>E.filter(e=>l.includes(e[0])&&l.includes(e[1])).map(e=>`<li>${e[0]} – ${e[1]} <span class="mut">vía ${e[2]}</span></li>`).join("");
+const txl=(l,sm)=>l.map(t=>`<a class="l" data-tx="${t.c}">${t.c}</a> <span class="mut">${sm?t.m+" · ":""}${t.d} · ${t.p}</span>`).join("<br>");
+const X=[48,238,418,598];
+const PROCS=["Maestros","P2P","Inventario","O2C","R2R","A2R","Costos","Producción","Mantenimiento","Calidad","Seguridad","Administración","Transportes","Desarrollo","Workflow","Acceso GRC","Logs GRC"];
+// Procesos con sigla en inglés: [nombre en español, significado]
+const PN={P2P:["Compra a pago","Procure-to-Pay: de la solicitud de compra al pago al proveedor."],
+O2C:["Pedido a cobro","Order-to-Cash: del pedido del cliente al cobro."],
+R2R:["Registro a reporte","Record-to-Report: de la contabilización al cierre y los reportes."],
+A2R:["Alta a baja","Acquire-to-Retire: ciclo de vida del activo fijo, del alta a la baja."],
+ROL:["Gestión de roles","Crear o modificar un rol, generar su perfil y transportarlo a PRD."],
+ACC:["Gestión de accesos","Alta de usuario y asignación de roles y perfiles."],
+CHG:["Gestión de cambios","Modificar un programa y llevarlo a PRD por transporte."]};
+// Notas por tabla (tus apuntes)
+const NOTES={
+USR02:"Lista de usuarios: creación, tipo, fecha de último logon y estado (bloqueado/activo). Campos obligatorios (tu lista): BNAME, UFLA, GLTGB, USTYP, CLASS, TRDAT.",
+ADRP:"Nombre y apellido por número personal. Campos obligatorios: PERSNUMBER, NAME_FIRST, NAME_LAST.",
+USR21:"Número personal de un usuario. Campos obligatorios: BNAME, PERSNUMBER.",
+USER_ADDRS:"Vista: nombre, apellido, ID de sistema y puesto.",
+V_USERNAME:"Vista: nombre y apellido vinculados a los ID de SAP.",
+USR04:"Fecha y hora de modificación de los perfiles otorgados a los usuarios.",
+UST04:"Asociación entre un perfil y un usuario. Campos obligatorios: BNAME, PROFILE.",
+UST10C:"Asociación de perfiles con sus perfiles hijos. Campos obligatorios: PROFN, SUBPROF.",
+UST10S:"Autorizaciones incluidas en cada perfil. Campos obligatorios: PROFN, OBJCT, AUTH.",
+UST12:"Detalle de autorizaciones. Campos obligatorios: OBJCT, AUTH, FIELD, VON, BIS.",
+USR11:"Descripción del perfil.",
+USR13:"Descripción de la autorización.",
+USR40:"Control de contraseñas.",
+AGR_USERS:"Asignación de roles a usuarios. Campos obligatorios: AGR_NAME, UNAME, TO_DAT.",
+AGR_PROF:"Correspondencia entre roles y perfiles. Campos obligatorios: PROFILE, AGR_NAME.",
+AGR_AGRS:"Roles compuestos.",
+AGR_1251:"Datos de autorización de un rol (grupo de actividades).",
+USOBT:"Objetos de autorización de una transacción (campo NAME).",
+USOBT_C:"Autorizaciones necesarias (transacción + objeto + valor) para una transacción dada (NAME = transacción).",
+DEVACCESS:"Usuarios con clave de desarrollador en el mandante.",
+DBTABLOG:"Log de cambios en las tablas.",
+DD02L:"Datos de tablas (SE11). CONTFLAG (C y G) y MAINFLAG = N indican, según su valor, si la tabla se puede modificar en PRD.",
+DD09L:"Indicador de log activo para tablas (PROTOCOL = X).",
+TDDAT:"Grupo de autorizaciones de la tabla.",
+D010TAB:"Relación programa ↔ tablas usadas en el programa (también en SE80, GET_TABLES).",
+D010INC:"Programas e includes que contienen.",
+TRDIR:"Permite ver la última modificación de un programa.",
+TSTC:"Transacciones.",
+TSTCP:"Parámetros de las transacciones.",
+T000:"Mandantes (clients) y sus datos.",
+TBTCO:"Estado de los jobs.",
+TBTCP:"Relación job ↔ programa.",
+CDHDR:"Log: permite ver qué usuarios usaron una transacción para modificar un dato de cabecera.",
+CDPOS:"Log: permite ver qué usuarios usaron una transacción para modificar un dato de posición.",
+SE16N_CD_KEY:"Log de modificaciones hechas con SE16N (junto con SE16N_CD_DATA).",
+SE16N_CD_DATA:"Log de modificaciones hechas con SE16N (junto con SE16N_CD_KEY).",
+TJ20:"Esquemas de status.",
+TJ30:"Esquemas de status: status de usuario.",
+MARM:"Unidades de medida del material.",
+T001:"Sociedades (company codes).",
+T003:"Clases de documento (document types).",
+T003T:"Textos de las clases de documento.",
+GRACRULESET:"Rulesets de GRC.",
+GRACSODRISK:"Riesgos de segregación de funciones.",
+GRACSODRISKRS:"Riesgos por ruleset.",
+GRACSODRISKFUNC:"Funciones que componen cada riesgo.",
+GRACFUNC:"Funciones. Plantilla Funciones.xlsx (encabezados válidos): Cod. Func, Transacción, Objeto, Campo, Valor desde, Valor hasta, Búsqueda, 0 = enabled / 1 = disabled.",
+GRACFUNCACT:"Acciones (transacciones) de cada función.",
+GRACFUNCPRM:"Permisos de la función (por ejemplo F_LFA1_GRP, S_TCODE), según tu captura.",
+GRACFFLOG:"Datos de logon de usuarios Firefighter (LOGON_TIME en formato YYYYMMDDhhmmss).",
+GRACFCHANGELOG:"Log de cambios de funciones (según el nombre de la tabla). Verificar la descripción en SE11.",
+GRACACTUSAGE:"Uso de acciones (transacciones) por usuario en GRC (según el nombre de la tabla). Verificar la descripción en SE11.",
+PA0001:"Asignación organizativa; incluye el puesto (PLANS). Junto con T528T relaciona el usuario SAP con el puesto de nómina.",
+PA0000:"Acciones de personal.",
+PA0002:"Datos personales.",
+PA0008:"Retribución básica.",
+PA0105:"Comunicación: el subtipo 0001 guarda el usuario SAP del empleado (USRID).",
+T528T:"Textos de los puestos (posiciones)."
+};
+// S/4HANA: tablas nuevas [id, módulo, desc, claves, padre, nota]
+const S4A=[
+["ACDOCA","FI","Universal Journal","RCLNT,RLDNR,RBUKRS,GJAHR,BELNR,DOCLN","BKPF","Tabla única de partidas: reúne FI, CO y activos fijos. Es la fuente principal para reportes."],
+["MATDOC","MM","Documentos de material","MANDT,MBLNR,MJAHR,ZEILE","MM","Une cabecera y posición (MKPF + MSEG) en una sola tabla."],
+["BUT000","MM","Business Partner (general)","MANDT,PARTNER","MM","Maestro único de clientes y proveedores (CVI). Obligatorio en S/4HANA."]
+];
+// S/4HANA: tablas reemplazadas o de compatibilidad (to = dónde pasan a leerse)
+const S4R={
+MKPF:{to:["MATDOC"],d:"→ MATDOC (compatibilidad)",n:"Reemplazada por MATDOC; queda como vista de compatibilidad."},
+MSEG:{to:["MATDOC"],d:"→ MATDOC (compatibilidad)",n:"Reemplazada por MATDOC; queda como vista de compatibilidad."},
+ANEP:{to:["ACDOCA"],d:"→ ACDOCA (compatibilidad)",n:"Los valores de activos fijos se guardan en ACDOCA; queda como vista de compatibilidad."},
+ANLC:{to:["ACDOCA"],d:"→ ACDOCA (compatibilidad)",n:"Los valores de activos fijos se guardan en ACDOCA; queda como vista de compatibilidad."},
+ANEK:{to:["BKPF","ACDOCA"],d:"→ BKPF + ACDOCA",n:"Sus datos se guardan en BKPF y ACDOCA."},
+COEP:{to:["ACDOCA"],d:"→ ACDOCA (parcial)",n:"Los importes reales (tipo de valor 04) están en ACDOCA; otros tipos de valor siguen en COEP, que se lee mediante una vista de compatibilidad."},
+BSEG:{to:["BSEG","ACDOCA"],d:"Fuente real: ACDOCA",n:"Sigue existiendo, pero las partidas se guardan en ACDOCA; para reportes conviene leer ACDOCA."},
+LFA1:{d:"Compat. · maestro: BUT000",n:"Se conserva por compatibilidad; el maestro es el Business Partner (BUT000), sincronizado vía CVI."},
+KNA1:{d:"Compat. · maestro: BUT000",n:"Se conserva por compatibilidad; el maestro es el Business Partner (BUT000), sincronizado vía CVI."},
+CSKA:{d:"Cuenta de mayor (FS00)",n:"Las clases de coste se crean como cuentas de mayor (FS00) y forman parte del plan de cuentas."}
+};
+const S4E=[["ACDOCA","BKPF","RBUKRS + BELNR + GJAHR"],["BUT000","LFA1","PARTNER (vía CVI)"],["BUT000","KNA1","PARTNER (vía CVI)"],["MATDOC","EKPO","EBELN + EBELP"],["MATDOC","MARA","MATNR"]];
+const S4OUT=["XK01","XK02","XK03","VD01","VD02","VD03"];
+function applySys(){
+ if(sys!=="s4"){T=T0;E=E0;TX=TX0;return}
+ T=[...T0,...S4A];E=[...E0,...S4E];
+ const mapT=l=>{const o=[];l.forEach(x=>((S4R[x]&&S4R[x].to)||[x]).forEach(y=>{if(!o.includes(y))o.push(y)}));return o};
+ TX=[...TX0.filter(t=>!S4OUT.includes(t.c)).map(t=>({...t,t:mapT(t.t)})),{c:"BP",m:"MM",d:"Business Partner: proveedor y cliente",p:"Maestros",t:["BUT000","LFA1","KNA1"]}]}
+/* CONTROLES estándar: se muestran dentro de su proceso (vista Procesos), entre los pasos que protegen.
+   spro: [ruta del menú SPRO, transacción directa]; tabs: [código, descripción, claves (solo si la tabla no está en el mapa), nota] */
+const CTL=[
+{id:"CT·3WM",lab:"3-Way Match",name:"Conciliación pedido – entrada de mercancía – factura",d:"Pedido, EM y factura",m:"MM",
+ rev:["Posición con WEPOS + WEBRE + REPOS activos en EKPO = 3-way match por posición.",
+  "Tolerancias por clave y sociedad en OMR6 (familia T169, p. ej. T169G); si se exceden, la factura se bloquea.",
+  "Motivos de bloqueo en RSEG (por ejemplo SPGRP precio, SPGRM cantidad, SPGRT fecha); se liberan con MRBR.",
+  "Comparar cantidad recibida vs. facturada en EKBE (VGABE 1 = entrada de mercancía, 2 = factura).",
+  "Cambios en tolerancias: revisar el log de tablas (DBTABLOG / SE16N_CD) si está activado.",
+  "Confirmar los nombres exactos de tablas y campos en SE11 según la versión."],
+ spro:["Gestión de materiales › Verificación logística de facturas › Bloqueo de facturas › Fijar límites de tolerancia","OMR6"],
+ tabs:[["T169G","Tolerancias de verificación de facturas","ver SE11","Configuración preventiva automática: tolerancias de verificación de facturas (OMR6). Familia T169: confirmar nombre y claves exactas en SE11."]]},
+{id:"CT·REL",lab:"Liberación OC",name:"Estrategia de liberación de pedidos de compra",d:"Quién aprueba según valor",m:"MM",
+ rev:["La estrategia se determina por la clase de tipo 032 con características de la estructura CEKKO (valor neto, grupo de compras, tipo de documento).",
+  "Estado de la OC en EKKO: FRGGR (grupo), FRGSX (estrategia), FRGKE (indicador) y FRGZU (estado de liberación).",
+  "Aprobadores: ME23N → liberación (códigos y estado); los códigos se definen en T16FC.",
+  "Cambios de valor después de liberar pueden reiniciar la liberación: revisar CDHDR/CDPOS.",
+  "Quién puede liberar: autorizaciones del objeto M_EINK_FRG (revisar con SUIM).",
+  "Confirmar tablas y transacciones en SE11/SE93 según la versión."],
+ spro:["Gestión de materiales › Compras › Pedido › Procedimiento de liberación de pedidos › Definir procedimiento de liberación de pedidos",""],
+ tabs:[["T16FG","Grupos de liberación","ver SE11","Configuración de la estrategia de liberación. Confirmar claves exactas en SE11."],
+  ["T16FS","Estrategias de liberación","MANDT,FRGGR,FRGSX","Define qué códigos de liberación aplican a cada estrategia."],
+  ["T16FC","Códigos de liberación","MANDT,FRGGR,FRGCO","Códigos (niveles de aprobación) por grupo."]]},
+/* Controles de IT (ITGC): spro[0] vacío = no es customizing; spro[1] = dónde se configura o revisa */
+{id:"CT·PRD",lab:"PRD cerrado",name:"Sistema y mandante productivo cerrados a cambios",d:"Sin cambios directos en PRD",m:"IT",
+ rev:["SCC4: el mandante productivo con cambios de customizing no permitidos y protección contra sobrescritura.",
+  "SE06: opción de modificación del sistema en PRD = no modificable.",
+  "Quién abrió el mandante o el sistema y cuándo: revisar el log de tablas (DBTABLOG) y el Security Audit Log (SM20).",
+  "Los cambios deben llegar a PRD solo por transporte (E070 / E071).",
+  "Confirmar los campos de T000 en SE11 según la versión."],
+ spro:["","SCC4 / SE06"],
+ tabs:[["T000","Mandantes","ver SE11","CCCORACTIV: cambios y transportes de objetos dependientes del mandante. CCNOCLIIND: cambios en objetos independientes del mandante. En PRD deben impedir cambios."]]},
+{id:"CT·SOD",lab:"Análisis SoD",name:"Análisis de riesgos de segregación de funciones",d:"Riesgos antes de aprobar",m:"IT",
+ rev:["Antes de liberar un rol o aprobar un acceso, correr el análisis de riesgos en GRC Access Control.",
+  "Reglas y riesgos vigentes: GRACRULESET y GRACSODRISK.",
+  "Un riesgo aceptado debe tener un control mitigante asignado y un responsable.",
+  "Las transacciones GRAC_* pueden variar o no existir según la versión de GRC."],
+ spro:["","NWBC / GRAC_BATCH_RA"],
+ tabs:[["GRACSODRISK","Riesgos de segregación de funciones","ver SE11",""],["GRACRULESET","Rulesets de GRC","ver SE11",""]]},
+{id:"CT·CRIT",lab:"Perfiles críticos",name:"Perfiles críticos y perfiles asignados en forma directa",d:"SAP_ALL / SAP_NEW",m:"IT",
+ rev:["En PRD nadie debería tener SAP_ALL ni SAP_NEW: UST04 con PROFILE = SAP_ALL o SAP_NEW.",
+  "Perfiles asignados directo al usuario, sin rol: perfiles de UST04 que no vienen de AGR_PROF + AGR_USERS.",
+  "Quién tiene una transacción u objeto de autorización crítico: SUIM.",
+  "Los accesos de excepción deben pasar por Firefighter (GRC EAM)."],
+ spro:["","SUIM"],
+ tabs:[["UST04","Perfiles por usuario","ver SE11",""],["AGR_PROF","Perfiles de cada rol","ver SE11",""]]},
+{id:"CT·DEV",lab:"Desarrollo en PRD",name:"Claves de desarrollador y autorización de desarrollo",d:"DEVACCESS en PRD",m:"IT",
+ rev:["En PRD, DEVACCESS debería estar vacía o limitada a usuarios justificados.",
+  "Quién puede desarrollar o modificar programas: objeto de autorización S_DEVELOP (revisar con SUIM).",
+  "Última modificación de un programa (fecha y usuario): TRDIR."],
+ spro:["","SUIM"],
+ tabs:[["DEVACCESS","Claves de desarrollador","ver SE11",""],["TRDIR","Directorio de programas","ver SE11",""]]},
+{id:"CT·SEG",lab:"SoD de transportes",name:"Quien desarrolla no importa a PRD",d:"Dueño de la orden vs. importador",m:"IT",
+ rev:["Comparar el dueño de la orden (E070-AS4USER) con quien la importó en PRD (historial de importación en STMS).",
+  "Quién puede importar: objetos de autorización S_TRANSPRT y S_CTS_ADMI (revisar con SUIM).",
+  "Órdenes importadas a PRD sin pasar por QA: revisar el historial de importación de STMS en cada sistema."],
+ spro:["","STMS"],
+ tabs:[["E070","Cabecera de órdenes de transporte","ver SE11",""],["E071","Objetos de la orden","ver SE11",""]]}
+];
+const ctlOf=id=>CTL.find(c=>c.id===id);
+const ul=l=>`<ul style="margin:6px 0 0 18px;padding:0">${l.map(x=>`<li style="margin-bottom:4px">${x}</li>`).join("")}</ul>`;
+/* Detalle de una tabla de configuración de un control */
+function ctlDetail(n){
+  const c=ctlOf(n.cid),hd=`<b style="color:${col(c.m)}">🔒 ${c.lab}</b>`;
+  const head=`${hd} · <b>${n.ref}</b> – ${n.d}`,note=n.note?`<div style="margin-top:8px">${n.note}</div>`:"";
+  if(T.find(r=>r[0]===n.ref))return `${head}${note}<div style="margin-top:8px"><span class="mut">Tabla:</span>${tabBlock([n.ref])}</div>`;
+  return `${head}${note}<div style="margin-top:8px"><span class="mut">Claves:</span><br>${(n.keys||"ver SE11").split(",").map(k=>`<span class="k">${k}</span>`).join("")}</div><div class="mut" style="margin-top:8px">Tabla no incluida en el mapa por módulo; verificar en SE11.</div>`}
+/* PROCESOS: flujo de punta a punta = raíz → pasos en orden (con controles entre pasos) → transacción → tablas.
+   m: módulo principal (da el color de la raíz). Paso: [nombre corto, descripción, módulo, transacción, control que sigue al paso] */
+const FLOWS=[
+{id:"ROL",m:"IT",i:"check",steps:[["Crear o modificar","Crear o modificar el rol","IT","PFCG","CT·PRD",["AGR_DEFINE","AGR_1251"]],
+ ["Generar perfil","Generar el perfil del rol","IT","PFCG","CT·SOD",["AGR_PROF","UST10S","UST12"]],
+ ["Transportar","Transporte DEV → QA → PRD","IT","SE10",,["E070","E071"]],["Revisar cambios","Documentos de modificación de roles","IT","SUIM",,[]]]},
+{id:"ACC",m:"IT",i:"people",steps:[["Crear usuario","Alta del usuario","IT","SU01",,["USR02","USR21"]],
+ ["Asignar rol","Asignar el rol al usuario","IT","PFCG","CT·SOD",["AGR_USERS"]],
+ ["Comparar usuarios","Pasar el perfil del rol al usuario","IT","PFUD",,["UST04"]],
+ ["Revisar accesos","Quién tiene qué","IT","SUIM","CT·CRIT",["AGR_USERS","UST04"]]]},
+{id:"CHG",m:"IT",i:"wrench",steps:[["Desarrollar","Desarrollo en DEV","IT","SE38","CT·DEV",["TRDIR","DEVACCESS"]],
+ ["Registrar en orden","Orden de transporte","IT","SE09",,["E070","E071"]],["Liberar orden","Liberar la orden","IT","SE09","CT·SEG",["E070"]],
+ ["Importar a PRD","Importación en PRD","IT","STMS","CT·PRD",["E070"]],["Verificar versión","Comparar QA vs. PRD (versiones)","IT","SE38",,["TRDIR"]]]},
+{id:"P2P",m:"MM",i:"cart",steps:[["Solicitud","Solicitud de pedido","MM","ME51N"],["Pedido","Pedido de compra","MM","ME21N","CT·REL"],
+ ["Entrada mercancía","Entrada de mercancías","MM","MIGO"],["Factura","Verificación de facturas","MM","MIRO","CT·3WM"],["Pago","Pago a proveedor","FI","F110"]]},
+{id:"O2C",m:"SD",i:"coin",steps:[["Pedido","Pedido de venta","SD","VA01"],["Entrega","Entrega de salida","SD","VL01N"],
+ ["Salida mercancía","Salida de mercancías","SD","VL02N"],["Factura","Facturación","SD","VF01"],["Cobro","Entrada de pagos del cliente","FI","F-28"]]},
+{id:"R2R",m:"FI",i:"book",steps:[["Registro","Contabilización manual","FI","FB01"],["Revisión","Partidas de cuentas de mayor","FI","FAGLL03"],
+ ["Saldos","Saldos de cuentas de mayor","FI","FS10N"],["Cierre","Apertura y cierre de períodos","FI","OB52"]]},
+{id:"A2R",m:"AA",i:"bldg",steps:[["Alta","Maestro de activo fijo","AA","AS01"],["Adquisición","Alta desde factura de proveedor","AA","F-90"],
+ ["Depreciación","Ejecución de depreciación","AA","AFAB"],["Valores","Explorador de activos","AA","AW01N"],["Baja","Baja por desguace","AA","ABAVN"]]}
+].map(f=>({...f,lab:f.id,name:PN[f.id][0],d:PN[f.id][0]}));
+let SEQ=[];
+function flowNodes(){
+  const r=[];SEQ=[];
+  FLOWS.forEach(f=>{let prev=null,sq=0;
+    const add=n=>{n.sq=sq++;r.push(n);if(prev)SEQ.push([prev,n.id]);prev=n.id};
+    f.steps.forEach((s,i)=>{const id=f.id+"·"+(i+1),t=TX.find(x=>x.c===s[3]);
+      add({id,t:(i+1)+". "+s[0],st:true,fl:f.id,m:s[2],d:s[2]+" · "+s[1],k:[s[0],s[1],s[3]],p:f.id,w:150,h:36});
+      /* la misma transacción puede repetirse en varios pasos: el id del nodo lleva el paso; s[5] = tablas propias del paso */
+      if(t){const tid=id+"·"+t.c,tb=s[5]||t.t;r.push({id:tid,t:t.c,c:t.c,tx:true,tb,fl:f.id,m:t.m,d:t.d,k:[t.c,t.p,...tb],p:id,w:150,h:36});
+        tb.forEach(x=>r.push({id:id+"·"+x,t:x,ft:x,fl:f.id,m:t.m,d:tdesc(x)||"ver SE11",k:[x,tdesc(x)],p:tid,w:150,h:36}))}
+      const c=s[4]&&ctlOf(s[4]);
+      if(c){const cid=f.id+"·"+c.id;
+        add({id:cid,t:"🔒 "+c.lab,fc:c.id,fl:f.id,m:c.m,d:"Control preventivo",k:[c.lab,c.name,c.d,...c.rev,c.spro[0],c.spro[1]],p:f.id,w:150,h:36});
+        c.tabs.forEach(it=>r.push({id:cid+"|"+it[0],t:it[0],cl:true,cid:c.id,ref:it[0],fl:f.id,m:c.m,d:it[1],keys:it[2],note:it[3],k:[it[0],it[1],it[3]||""],p:cid,w:150,h:36}))}})});
+  return r}
+function flowDetail(n){
+  const f=FLOWS.find(x=>x.id===(n.mod?n.id:n.fl)),pn=PN[f.id];
+  if(n.mod)return `<b style="color:${col(f.m)}">${f.id}</b> · <b>${pn[0]}</b><div class="mut" style="margin-top:6px">${pn[1]}</div><div style="margin-top:10px"><button class="tb" data-print="${f.id}">🖨 Imprimir / guardar PDF</button></div><div style="margin-top:8px"><span class="mut">Pasos:</span><br>${N.filter(x=>x.fl===f.id&&x.sq!==undefined).map(x=>`<a class="l" data-go="${x.id}">${x.t}</a> <span class="mut">${x.d}</span>`).join("<br>")}</div>`;
+  if(n.st){const tc=(kids[n.id]||[])[0];return `<b style="color:${col(n.m)}">${f.id}</b> · <b>${n.t}</b> – ${n.d.split(" · ")[1]} <span class="mut">· ${n.m}</span>${tc?`<div style="margin-top:8px"><span class="mut">Transacción:</span><br><a class="l" data-go="${tc.id}">${tc.c}</a> <span class="mut">${tc.d}</span></div><div style="margin-top:8px"><span class="mut">Tablas:</span>${tabBlock((kids[tc.id]||[]).map(x=>x.ft).filter(x=>T.find(r=>r[0]===x)))}</div>`:""}`}
+  if(n.fc){const c=ctlOf(n.fc),sp=c.spro;
+    return `<b style="color:${col(c.m)}">🔒 ${c.lab}</b> · <b>${c.name}</b> <span class="mut">– ${c.d}</span>`+
+    (sp[0]?`<div style="margin-top:10px"><span class="mut">Dónde se configura (SPRO):</span><div style="margin:6px 0;padding:8px 10px;border:1px dashed var(--bd);border-radius:8px">SPRO › ${sp[0]}${sp[1]?`<br><span class="mut">Transacción directa:</span> <span class="k">${sp[1]}</span>`:""}</div></div>`
+      :`<div style="margin-top:10px"><span class="mut">Dónde se configura o revisa:</span> ${sp[1].split(" / ").map(x=>`<span class="k">${x}</span>`).join("")}</div>`)+
+    `<div style="margin-top:10px"><span class="mut">Tablas de configuración</span> <span class="mut">(ver en SE16N):</span>${c.tabs.map(x=>`<div style="margin:6px 0"><a class="l" data-go="${n.id}|${x[0]}">${x[0]}</a> <span class="mut">${x[1]}</span><br>${(T.find(r=>r[0]===x[0])?T.find(r=>r[0]===x[0])[3]:x[2]).split(",").map(k=>`<span class="k">${k}</span>`).join("")}${x[3]?`<div class="mut" style="font-size:13px;margin-top:2px">${x[3]}</div>`:""}</div>`).join("")}</div>`+
+    `<div style="margin-top:10px"><span class="mut">Cómo analizarlo:</span>${ul(c.rev)}</div>`}
+  if(n.ft){const r=T.find(x=>x[0]===n.ft);return `<b style="color:${col(n.m)}">${f.id}</b> · <b>${n.ft}</b> – ${n.d}${r?tabBlock([n.ft]):`<div class="mut" style="margin-top:8px">Tabla no incluida en el mapa por módulo; verificar en SE11.</div>`}`}
+  return ""}
+/* BÚSQUEDA POR SÍNTOMA: pregunta de auditoría → pasos para responderla.
+   kw: grupos de palabras sin tildes; el síntoma aparece si la búsqueda tiene al menos una de cada grupo.
+   Paso: [vista, nodo en S/4HANA, nodo en ECC, qué mirar] */
+const SINT=[
+{q:"¿Quién modificó un proveedor?",kw:[["cambi","modific","edit","alter"],["proveedor","acreedor","vendor","kred"]],
+ steps:[["tab","CDHDR","CDHDR","Cabecera del log de cambios: filtrar OBJECTCLAS = KRED y OBJECTID = número de proveedor. Da usuario, fecha, hora y transacción."],
+  ["tab","CDPOS","CDPOS","Detalle de cada cambio: campo modificado con valor anterior y nuevo (se une con CDHDR por CHANGENR)."],
+  ["tx","BP","XK03","Vista desde la transacción: XK03 › Entorno › Modificaciones de cuenta. En S/4HANA el maestro es el Business Partner (BP)."],
+  ["tx","SM20","SM20","Security Audit Log: sesión y terminal del usuario, si el log está activado (SM19)."]]}
+];
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const symOf=s=>{const t=norm(s.trim());return t?SINT.find(x=>x.kw.every(g=>g.some(w=>t.includes(w)))):null};
+const symIds=sy=>sy.steps.map(s=>sys==="s4"?s[1]:s[2]);
+/* BÚSQUEDA POR PALABRAS: la frase se parte en palabras (sin las de relleno) y cada una se amplía con sus sinónimos.
+   Un nodo aparece si contiene todas las palabras (o un sinónimo de cada una), o si es un nodo clave de algún concepto.
+   Concepto: w = palabras sin tildes (de 4 letras o más se comparan por el comienzo), ids = nodos clave */
+const STOP=["quien","quienes","que","como","donde","cual","cuales","cuando","un","una","unos","unas","el","la","los","las","de","del","al","a","en","por","para","con","sin","se","y","o","e","ver","veo","quiero","saber","hizo","hace","mi","su","sus","es","esta","hay","lo","le","les"];
+const SYN=[
+{w:["cambi","modific","edit","alter","log","historial"],ids:["CDHDR","CDPOS","DBTABLOG","SE16N_CD_KEY","SE16N_CD_DATA"]},
+{w:["proveedor","acreedor","vendor","kred"],ids:["LFA1","BUT000","XK02","XK03","BP","FBL1N"]},
+{w:["cliente","deudor","customer"],ids:["KNA1","BUT000","VD02","VD03","BP","FBL5N"]},
+{w:["usuario","user","login","logon"],ids:["USR02","USR21","SU01","SU01D","RSUSR200"]},
+{w:["rol","roles","permiso","autoriz","acceso","perfil"],ids:["AGR_USERS","AGR_1251","AGR_DEFINE","UST04","PFCG","SUIM","SU53"]},
+{w:["aprob","liber","workflow"],ids:["SWI2_FREQ","ME23N"]},
+{w:["pago","pagos","pagar","transferencia","cobro","cobrar"],ids:["F110","F-28","FBL1N","FBL5N"]},
+{w:["factura","invoice"],ids:["RBKP","RSEG","MIRO","MIR4","VF01","VBRK","VBRP","FB60","FB70"]},
+{w:["compra","compras","oc","purchase"],ids:["EKKO","EKPO","ME21N","ME23N","ME2N"]},
+{w:["venta","ventas"],ids:["VBAK","VBAP","VA01","VA03"]},
+{w:["stock","inventario","almacen","existencia"],ids:["MARD","MMBE","MB52","MB51"]},
+{w:["asiento","contab","mayor","diario","journal"],ids:["BKPF","BSEG","ACDOCA","FB01","FB03"]},
+{w:["periodo","cierre"],ids:["OB52"]},
+{w:["activo","amortiz","depreci"],ids:["ANLA","AS03","AFAB","AW01N"]},
+{w:["job","jobs","fondo","batch","programad"],ids:["TBTCO","TBTCP","SM37"]},
+{w:["transport","pasaje"],ids:["E070","E071","SE09","STMS"]},
+{w:["firefighter","emergencia","ff"],ids:["GRACFFLOG","/GRCPI/GRIA_EAM"]},
+{w:["segregac","sod","conflicto","riesgo"],ids:["GRACSODRISK","GRAC_BATCH_RA"]}
+];
+function wordHit(ql,txt){
+  const tk=norm(ql).split(/[\s,;?¿!¡]+/).filter(w=>w&&!STOP.includes(w));
+  if(!tk.length)return n=>norm(txt(n)).includes(norm(ql));
+  const has=(w,x)=>x.length<4?w===x:w.startsWith(x)||(w.length>=4&&x.startsWith(w));
+  const cs=tk.map(w=>SYN.filter(c=>c.w.some(x=>has(w,x)))),ids=new Set(cs.flat().flatMap(c=>c.ids));
+  return n=>{if(ids.has(n.c||n.id))return true;const s=norm(txt(n));
+    return tk.every((w,i)=>s.includes(w)||cs[i].some(c=>c.w.some(x=>x.length>=4&&s.includes(x))))}}
+const tdesc=id=>(T.find(r=>r[0]===id)||[])[2]||"";
+const svg=document.getElementById("s");
+let view="tab",N,kids,cur,hitSet=new Set(),dHits=[],q="";   /* dHits: nodos que coinciden directamente con la búsqueda */
+const by=id=>N.find(n=>n.id===id);
+function build(){
+  const tx=view==="tx",ROW=tx?42:46;
+  const flow=view==="flow";
+  const roots=flow?FLOWS:MODS;
+  const mods=roots.map(m=>({...m,mod:true,m:m.m||m.id,w:150,h:54,k:[]}));
+  let rest=[];
+  if(flow)rest=flowNodes();else if(!tx)rest=T.map(a=>{const r=sys==="s4"&&S4R[a[0]];return{id:a[0],m:a[1],d:r?r.d:a[2],d0:a[2],k:a[3].split(","),p:a[4],w:140,h:38,r,nw:!!a[5],note:a[5]}});
+  else MODS.forEach(m=>PROCS.forEach(p=>{
+    const l=TX.filter(t=>t.m===m.id&&t.p===p);if(!l.length)return;
+    rest.push({id:m.id+"·"+p,t:p,pr:p,proc:true,m:m.id,d:PN[p]?PN[p][0]:l.length+" transacciones",k:[],p:m.id,w:140,h:36});
+    l.forEach(t=>rest.push({id:t.c,tx:true,m:m.id,d:t.d,k:[t.p,...t.t],p:m.id+"·"+p,w:t.m==="GRC"?190:140,h:36}))}));
+  N=[...mods,...rest];
+  const mk=()=>{kids={};N.forEach(n=>{if(n.p)(kids[n.p]=kids[n.p]||[]).push(n)})};mk();
+  hitSet=new Set();dHits=[];
+  const ql=q.trim().toLowerCase();
+  if(ql){
+    const txt=n=>(n.mod?n.id+" "+(n.lab||"")+" "+n.name+" "+n.d:n.proc?n.t+" "+n.id+" "+n.d:n.tx?(n.c||n.id)+" "+n.d+" "+n.k.join(" ")+" "+((TX.find(t=>t.c===(n.c||n.id))||{}).n||""):n.id+" "+(n.d0||n.d)+" "+n.k.join(" ")+" "+(NOTES[n.id]||"")+" "+txOf(n.id).map(t=>t.c+" "+t.d+" "+(t.n||"")).join(" ")).toLowerCase();
+    const down=n=>{(kids[n.id]||[]).forEach(k=>{hitSet.add(k.id);down(k)})};
+    const sy=symOf(ql),ids=sy&&symIds(sy),hit=sy?n=>ids.includes(n.c||n.id):wordHit(ql,txt);
+    N.forEach(n=>{if(hit(n)){dHits.push(n);hitSet.add(n.id);down(n);let a=n.p?by(n.p):null;while(a){hitSet.add(a.id);a=a.p?by(a.p):null}}});
+    if(!flow)Object.values(kids).forEach(l=>l.sort((a,b)=>(hitSet.has(a.id)?0:1)-(hitSet.has(b.id)?0:1)));
+  }
+  cur=34;
+  const lay=(n,d)=>{const c=kids[n.id]||[];n.x=X[d];
+    if(!c.length){n.cy=cur;cur+=ROW}else{c.forEach(k=>lay(k,d+1));n.cy=(c[0].cy+c[c.length-1].cy)/2}};
+  [...roots].sort((a,b)=>(hitSet.has(a.id)?0:1)-(hitSet.has(b.id)?0:1)).forEach(m=>{const mn=by(m.id);if(mn){lay(mn,0);cur+=18}});
+  svg.setAttribute("viewBox",`0 0 762 ${Math.max(cur,120)}`)}
+function setView(v){if(v===view)return;view=v;sel=null;build();document.querySelectorAll(".chip[data-v]").forEach(c=>c.classList.toggle("on",c.dataset.v===v))}
+function setSys(s){if(s===sys)return;sys=s;sel=null;applySys();build();document.querySelectorAll(".chip[data-s]").forEach(c=>c.classList.toggle("on",c.dataset.s===s))}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function ensure(id){if(!by(id)){q="";document.getElementById("q").value="";build()}}
+let sys="s4",T=T0,E=E0,TX=TX0;
+applySys();build();
+const isTree=(a,b)=>by(a).p===b||by(b).p===a;
+const col=m=>`var(--${m.toLowerCase()})`;
+let sel=null,mod="ALL",proc="";
+const MAXD=40;           // desplazamiento máximo de un nodo al arrastrarlo (px)
+let ELASTIC=true;        // true = el nodo vuelve a su lugar al soltarlo
+const OFF={};            // posiciones movidas por el usuario: id -> [dx,dy]
+function clampOff(n,dx,dy){
+  const m=Math.hypot(dx,dy);if(m>MAXD){dx*=MAXD/m;dy*=MAXD/m}
+  const vb=svg.viewBox.baseVal,l=n.mod?n.x-34:n.x,r=n.x+n.w,t=n.cy-n.h/2,b=n.cy+n.h/2;
+  return [Math.max(2-l,Math.min(vb.width-2-r,dx)),Math.max(2-t,Math.min(vb.height-2-b,dy))]}
+const seen={};const stk={};           // desplazamiento vertical del nodo de módulo al hacer scroll (siempre visible)
+const off=n=>{const o=OFF[n.id],u=o?clampOff(n,o[0],o[1]):[0,0];return [u[0],u[1]+(stk[n.id]||0)]};
+const sh=n=>{const o=off(n);return{x:n.x+o[0],cy:n.cy+o[1],w:n.w,h:n.h,c:n.x}};
+/* flecha entre pasos consecutivos de un proceso (de abajo de uno a arriba del siguiente) */
+function spath(a,b){
+  const x1=a.x+a.w/2,y1=a.cy+a.h/2+2,x2=b.x+b.w/2,y2=b.cy-b.h/2-4,m=(y1+y2)/2;
+  return `M${x1},${y1} C${x1},${m} ${x2},${m} ${x2},${y2}`}
+function path(a,b){
+  if(a.c===b.c){const x=a.x,ya=a.cy,yb=b.cy;return `M${x},${ya} C${x-34},${ya} ${x-34},${yb} ${x},${yb}`}
+  if(a.c>b.c)[a,b]=[b,a];
+  const x1=a.x+a.w,x2=b.x,mid=(x1+x2)/2;
+  return `M${x1},${a.cy} C${mid},${a.cy} ${mid},${b.cy} ${x2},${b.cy}`}
+function adj(id){
+  const n=by(id);
+  if(n.mod)return N.filter(t=>t.m===id||t.fl===id).map(t=>t.id);
+  const r=E.filter(e=>e[0]===id||e[1]===id).map(e=>e[0]===id?e[1]:e[0]);
+  if(n.p)r.push(n.p);const dsc=x=>(kids[x]||[]).forEach(k=>{r.push(k.id);dsc(k.id)});dsc(id);return r}
+function draw(){
+  const rel=sel?[sel,...adj(sel)]:null,soft0=q.trim().length>0;
+  document.getElementById("qx").style.display=soft0?"flex":"none";
+  let h="";
+  N.filter(n=>n.p&&!(n.sq>0)).forEach(n=>{const p=by(n.p),hi=sel&&(sel===n.id||sel===p.id||(by(sel).mod&&(by(sel).id===n.m||by(sel).id===n.fl)));
+    h+=`<path class="e${hi?" hi":""}" data-a="${p.id}" data-b="${n.id}" d="${path(sh(p),sh(n))}"/>`});
+  if(view==="flow"){h+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--mut)"/></marker></defs>`;
+    /* la flecha se apaga como los nodos: queda visible si toca el nodo seleccionado o si sus dos pasos están activos */
+    const sf=sel&&by(sel).mod&&sel;   /* las flechas se animan solo al seleccionar la raíz del proceso (no un paso, control o tabla) */
+    SEQ.forEach(([a,b])=>{const dim=rel?!(a===sel||b===sel||rel.includes(a)&&rel.includes(b)):soft0&&!(hitSet.has(a)&&hitSet.has(b)),run=!dim&&sf&&by(a).fl===sf;
+      h+=`<path class="e sq${run?" run":""}"data-sa="${a}" data-sb="${b}" marker-end="url(#ar)" opacity="${dim?.15:1}" d="${spath(sh(by(a)),sh(by(b)))}"/>`})}
+  if(sel&&!by(sel).mod)E.filter(e=>(e[0]===sel||e[1]===sel)&&by(e[0])&&by(e[1])&&!isTree(e[0],e[1])).forEach(e=>{h+=`<path class="e x" data-a="${e[0]}" data-b="${e[1]}" d="${path(sh(by(e[0])),sh(by(e[1])))}"/>`});
+  h+=N.map(n=>{
+    const dim=rel?!rel.includes(n.id):(soft0&&!hitSet.has(n.id));
+    const y=n.cy-n.h/2,cx=n.x+n.w/2;
+    const txt=n.mod?`<svg x="${n.x-34}" y="${n.cy-13}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${col(n.m)}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IP[n.i]}</svg><text class="t" x="${cx}" y="${y+23}" style="font-size:17px;fill:${col(n.m)}">${n.lab||n.id}</text><text class="d" x="${cx}" y="${y+40}" style="font-size:10px">${n.d}</text>`
+      :`<text class="t" x="${cx}" y="${y+16}">${n.t||n.id}</text><text class="d" x="${cx}" y="${y+30}">${n.d.length>27?n.d.slice(0,26)+"…":n.d}</text>`;
+    const o=off(n);return `<g class="n c${n.id===sel?" sel":""}" style="--c:${col(n.m)}" data-id="${n.id}" opacity="${dim?.15:1}"${o[0]||o[1]?` transform="translate(${o[0]},${o[1]})"`:""}><rect x="${n.x}" y="${y}" width="${n.w}" height="${n.h}" rx="${n.mod?12:8}" stroke="${col(n.m)}" stroke-width="${n.mod?3:2}"${n.r||n.fc?' stroke-dasharray="5 3"':""}/>${txt}</g>`}).join("");
+  const nr=document.getElementById("nores");
+  const sy=symOf(q),se=document.getElementById("sym");
+  if(soft0&&hitSet.size===0&&!sy){nr.style.display="block";nr.textContent="Sin resultados para “"+q.trim()+"”"}else nr.style.display="none";
+  se.classList.toggle("on",!!sy&&!sel);
+  if(sy)se.innerHTML=`<div class="mut" style="font-size:12px">Búsqueda por síntoma</div><b>${sy.q}</b><ol>${sy.steps.map(s=>{const id=sys==="s4"?s[1]:s[2],d=s[0]==="tab"?tdesc(id):(TX.find(t=>t.c===id)||{}).d||"";return `<li><a class="l" data-sym="${s[0]}|${id}">${id}</a> <span class="mut">${d}</span><div style="margin-top:2px">${s[3]}</div></li>`}).join("")}</ol><div class="mut" style="font-size:12px">Los nodos de estos pasos quedan resaltados en el diagrama.</div>`;
+  svg.innerHTML=h;updStick();
+  const pan=document.getElementById("det"),d=document.getElementById("dc");
+  pan.classList.toggle("on",!!sel);setHash();if(!sel)return;
+  const n=by(sel),code=codeOf(n);
+  const chain=[];for(let x=n;x;x=x.p?by(x.p):null)chain.unshift(x);
+  document.getElementById("bc").innerHTML=chain.length>1?chain.map((x,i)=>i<chain.length-1?`<a class="l" data-go="${x.id}">${nlab(x)}</a>`:`<b>${nlab(x)}</b>`).join(' <span>›</span> '):"";
+  document.getElementById("dt").innerHTML=(code?`<button class="tb" data-cp="${code}">⧉ Copiar ${code}</button>`:"")+`<button class="tb" data-link>🔗 Copiar link</button>`;
+  if(n.cl){d.innerHTML=ctlDetail(n);return}
+  if(view==="flow"&&!n.tx){d.innerHTML=flowDetail(n);return}
+  if(n.proc){const L=TX.filter(t=>t.m===n.m&&t.p===n.pr),tb=[...new Set(L.flatMap(t=>t.t))],pn=PN[n.pr];d.innerHTML=`<b style="color:${col(n.m)}">${n.m}</b> · <b>${n.t}</b>${pn?` · <b>${pn[0]}</b>`:""} <span class="mut">· ${L.length} transacciones</span>${pn?`<div class="mut" style="margin-top:6px">${pn[1]}</div>`:""}<div style="margin-top:8px"><span class="mut">Tablas del proceso:</span>${tabBlock(tb)}</div>`;return}
+  if(n.tx){const t=TX.find(x=>x.c===(n.c||n.id)),tb=n.tb||t.t,j=joinsOf(tb);d.innerHTML=`<b style="color:${col(n.m)}">${t.m}</b> · <b>${t.c}</b> – ${t.d} <span class="mut">· ${t.p}</span>${t.n?`<div style="margin-top:8px">${t.n}</div>`:""}<div style="margin-top:8px"><span class="mut">Tablas que usa:</span>${tabBlock(tb)}</div>${j?`<div><span class="mut">Uniones entre ellas:</span><ul style="margin:4px 0 0;padding-left:20px">${j}</ul></div>`:""}`;return}
+  if(n.mod&&view==="tx"){const tb=T.filter(r=>r[1]===n.id).map(r=>r[0]);d.innerHTML=`<b style="color:${col(n.m)}">${n.id}</b> · <b>${n.name}</b> <span class="mut">– ${n.d}</span><div class="mut" style="margin-top:6px">${TX.filter(t=>t.m===n.id).length} transacciones</div><div style="margin-top:8px"><span class="mut">Tablas del módulo:</span>${tabBlock(tb)}</div>`;return}
+  if(n.mod){
+    d.innerHTML=`<b style="color:${col(n.m)}">${n.id}</b> · <b>${n.name}</b> <span class="mut">– ${n.d}</span><div style="margin-top:8px"><span class="mut">Tablas:</span><br>${N.filter(t=>t.m===n.id&&!t.mod).map(t=>`<a class="l" data-go="${t.id}">${t.id}</a> <span class="mut">${t.d}</span>`).join("<br>")}</div><div style="margin-top:8px"><span class="mut">Transacciones:</span><br>${txl(TX.filter(t=>t.m===n.id))}</div>`;return}
+  const rl=E.filter(e=>e[0]===sel||e[1]===sel).map(e=>{const o=e[0]===sel?e[1]:e[0];return `<li><a class="l" data-go="${o}">${o}</a> <span class="mut">vía ${e[2]}</span></li>`}).join("");
+  d.innerHTML=`<a class="l" data-go="${n.m}" style="color:${col(n.m)}">${n.m}</a> · <b>${n.id}</b> – ${n.d0||n.d}${n.r?`<div class="mut" style="margin:8px 0;padding:8px 10px;border:1px dashed var(--bd);border-radius:8px">S/4HANA: ${n.r.n}</div>`:n.nw?`<div class="mut" style="margin:8px 0;padding:8px 10px;border:1px dashed var(--bd);border-radius:8px">${n.note}</div>`:""}${NOTES[n.id]?`<div style="margin:8px 0">${NOTES[n.id]}</div>`:""}<div style="margin:8px 0"><span class="mut">Campos clave:</span><br>${n.k.map(k=>`<span class="k">${k}</span>`).join("")}</div><span class="mut">Se une con:</span><ul style="margin:4px 0 0;padding-left:20px">${rl}</ul><div style="margin-top:8px"><span class="mut">Transacciones:</span><br>${txl(txOf(n.id),0)||'<span class="mut">–</span>'}<div class="mut" style="margin-top:4px">Ver datos crudos: SE16N · estructura: SE11</div></div>`;
+}
+const mapEl=document.querySelector(".map");
+/* El nodo del módulo acompaña el scroll: queda siempre en pantalla dentro de su propio bloque */
+function updStick(){
+  if(!N||!kids)return;
+  const mr=mapEl.getBoundingClientRect(),r=svg.getBoundingClientRect(),zk=r.width/762||1,vt=(mr.top-r.top)/zk,vb=(mr.bottom-r.top)/zk,pad=Math.min(36,(vb-vt)*.07),gap=pad;
+  N.filter(n=>n.mod).forEach(n=>{
+    let t=n.cy-n.h/2,b=n.cy+n.h/2;(function w(x){(kids[x.id]||[]).forEach(c=>{t=Math.min(t,c.cy-c.h/2);b=Math.max(b,c.cy+c.h/2);w(c)})})(n);
+    const h2=n.h/2,top=vt+h2+gap,bot=vb-h2-gap;   /* empieza a moverse al acercarse al borde (gap), no al tocarlo */
+    /* se queda en su lugar mientras se vea; solo cuando empieza a salir se va corriendo hacia adentro (hasta "pad") */
+    if(n.cy>=top&&n.cy<=bot)seen[n.id]=1;else if(b<vt||t>vb)seen[n.id]=0;   /* solo acompaña si ya se vio en su lugar */
+    let want=!seen[n.id]?n.cy:n.cy<top?top+Math.min(top-n.cy,pad):n.cy>bot?bot-Math.min(n.cy-bot,pad):n.cy;want=Math.max(t+h2,Math.min(b-h2,want));
+    const d=want-n.cy;if(Math.abs((stk[n.id]||0)-d)>.5){stk[n.id]=d;moveLive(n.id)}})}
+let stkQ=0;mapEl.addEventListener("scroll",()=>{if(!stkQ)stkQ=requestAnimationFrame(()=>{stkQ=0;updStick()})},{passive:true});
+window.addEventListener("resize",()=>updStick());
+let drag=null,wasDrag=false;
+function moveLive(id){
+  const n=by(id);if(!n)return;
+  const o=off(n),g=svg.querySelector(`.n[data-id="${id}"]`);
+  if(g){if(o[0]||o[1])g.setAttribute("transform",`translate(${o[0]},${o[1]})`);else g.removeAttribute("transform")}
+  svg.querySelectorAll(`path[data-a="${id}"],path[data-b="${id}"]`).forEach(p=>{const a=by(p.dataset.a),b=by(p.dataset.b);if(a&&b)p.setAttribute("d",path(sh(a),sh(b)))});
+  svg.querySelectorAll(`path[data-sa="${id}"],path[data-sb="${id}"]`).forEach(p=>{const a=by(p.dataset.sa),b=by(p.dataset.sb);if(a&&b)p.setAttribute("d",spath(sh(a),sh(b)))})}
+function spring(id){
+  const o=OFF[id];if(!o)return;const a=[o[0],o[1]],t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/180),k=1-Math.pow(1-p,3);
+    if(p<1){OFF[id]=[a[0]*(1-k),a[1]*(1-k)];moveLive(id);requestAnimationFrame(step)}else{delete OFF[id];moveLive(id)}};
+  requestAnimationFrame(step)}
+/* ZOOM: Ctrl+rueda (o pellizco en pantallas táctiles); arrastrar el fondo para mover */
+let Z=1;const zr=document.getElementById("zr");
+function setZ(z,cx,cy){
+  z=Math.max(.5,Math.min(3,z));if(Math.abs(z-Z)<.001)return;
+  const r=svg.getBoundingClientRect(),ux=(cx-r.left)/r.width,uy=(cy-r.top)/r.height;
+  Z=z;svg.style.width=(762*Z)+"px";
+  /* margen extra para poder mover el diagrama más allá de los bordes cuando hay zoom */
+  mapEl.style.setProperty("--px",Z>1.01?"160px":"0px");mapEl.style.setProperty("--py",Z>1.01?"120px":"0px");
+  const q=svg.getBoundingClientRect();
+  mapEl.scrollLeft+=q.left+ux*q.width-cx;mapEl.scrollTop+=q.top+uy*q.height-cy;
+  updStick();zr.textContent=Math.round(Z*100)+"%";
+  document.getElementById("zc").classList.toggle("act",Math.abs(Z-1)>=.01);
+  document.getElementById("zo").disabled=Z<=.5+.001;document.getElementById("zi").disabled=Z>=3-.001}
+const zctr=()=>{const r=mapEl.getBoundingClientRect();return[r.left+(r.width-340)/2,r.top+r.height/2]};
+document.getElementById("zi").onclick=()=>setZ(Z*1.25,...zctr());
+document.getElementById("zo").onclick=()=>setZ(Z/1.25,...zctr());
+zr.onclick=()=>{const r=mapEl.getBoundingClientRect();setZ(1,r.left+r.width/2,r.top+r.height/2)};
+mapEl.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();setZ(Z*Math.exp(-e.deltaY*(e.deltaMode?.05:.0015)),e.clientX,e.clientY)},{passive:false});
+const ptrs=new Map();let pinch=null,pan=null;
+svg.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="touch"){ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:Z};drag=null;wasDrag=true}}
+  
+},true);
+mapEl.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="touch"||e.button!==0||e.target.closest(".n,.legal,#zc"))return;
+  if(e.target===mapEl&&(e.offsetX>mapEl.clientWidth||e.offsetY>mapEl.clientHeight))return; /* barra de scroll */
+  pan={x:e.clientX,y:e.clientY,l:mapEl.scrollLeft,t:mapEl.scrollTop,moved:false}},true);
+svg.addEventListener("pointermove",e=>{
+  if(ptrs.has(e.pointerId)){ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(pinch&&ptrs.size===2){const[a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);setZ(pinch.z*d/pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2)}}
+});
+window.addEventListener("pointermove",e=>{
+  if(!pan)return;const dx=e.clientX-pan.x,dy=e.clientY-pan.y;
+  if(!pan.moved){if(Math.hypot(dx,dy)<5)return;pan.moved=true;wasDrag=true;svg.classList.add("panning")}
+  /* eje con desplazamiento: scroll; eje sin desplazamiento: se mueve con margen y vuelve solo */
+  const ox=mapEl.scrollWidth>mapEl.clientWidth+1,oy=mapEl.scrollHeight>mapEl.clientHeight+1,M=60,el=v=>M*Math.tanh(v/M);
+  if(ox)mapEl.scrollLeft=pan.l-dx;if(oy)mapEl.scrollTop=pan.t-dy;
+  if(!ox||!oy){svg.style.transition="none";svg.style.transform=`translate(${ox?0:el(dx)}px,${oy?0:el(dy)}px)`}});
+const endPan=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(pan){if(pan.moved&&svg.style.transform){svg.style.transition="transform .3s cubic-bezier(.2,.8,.2,1)";svg.style.transform=""}pan=null;svg.classList.remove("panning")}};
+window.addEventListener("pointerup",endPan);window.addEventListener("pointercancel",endPan);
+svg.addEventListener("pointerdown",e=>{
+  wasDrag=!!pinch;if(e.button!==0)return;
+  const g=e.target.closest(".n");if(!g||!by(g.dataset.id))return;
+  const o=OFF[g.dataset.id]||[0,0],r=svg.getBoundingClientRect();
+  drag={id:g.dataset.id,x0:e.clientX,y0:e.clientY,o0:[o[0],o[1]],k:svg.viewBox.baseVal.width/r.width,moved:false,pid:e.pointerId}});
+window.addEventListener("pointermove",e=>{
+  if(!drag||e.pointerId!==drag.pid)return;
+  const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
+  if(!drag.moved){if(Math.hypot(dx,dy)<5)return;drag.moved=true;wasDrag=true;svg.classList.add("dragging")}
+  OFF[drag.id]=clampOff(by(drag.id),drag.o0[0]+dx*drag.k,drag.o0[1]+dy*drag.k);
+  moveLive(drag.id)});
+const endDrag=e=>{
+  if(!drag||(e&&e.pointerId!==undefined&&e.pointerId!==drag.pid))return;
+  const d=drag;drag=null;svg.classList.remove("dragging");
+  if(d.moved&&ELASTIC)spring(d.id)};
+window.addEventListener("pointerup",endDrag);
+window.addEventListener("pointercancel",endDrag);
+window.addEventListener("blur",()=>endDrag());
+let lastClk={id:null,t:0};
+mapEl.onclick=e=>{if(wasDrag)return;const g=e.target.closest(".n"),id=g&&g.dataset.id,now=performance.now();
+  if(id&&OFF[id]&&lastClk.id===id&&now-lastClk.t<400){delete OFF[id];lastClk={id:null,t:0};sel=null;draw();return}
+  lastClk={id,t:now};
+  sel=g&&id!==sel?id:null;draw()};
+document.getElementById("det").onclick=e=>{const a=e.target.closest("[data-go]"),x=e.target.closest("[data-tx]"),tb=e.target.closest("[data-tab]"),
+  cp=e.target.closest("[data-cp]"),k=e.target.closest(".k"),pr=e.target.closest("[data-print]");
+ if(cp)copy(cp.dataset.cp);
+ else if(e.target.closest("[data-link]"))copy(location.href,"Link copiado");
+ else if(k&&!/\s/.test(k.textContent))copy(k.textContent);
+ else if(pr)printFlow(pr.dataset.print);
+ else if(tb){setView("tab");ensure(tb.dataset.tab);sel=tb.dataset.tab;draw()}
+ else if(a){ensure(a.dataset.go);sel=a.dataset.go;draw()}
+ else if(x){if(view==="tx"){ensure(x.dataset.tx);sel=x.dataset.tx;draw()}else{q=x.dataset.tx;document.getElementById("q").value=q;sel=null;build();draw()}}};
+document.getElementById("sym").onclick=e=>{const a=e.target.closest("[data-sym]");if(!a)return;const[v,id]=a.dataset.sym.split("|");
+ setView(v);ensure(id);sel=id;draw()};
+document.getElementById("dx").onclick=()=>{sel=null;draw()};
+document.getElementById("q").oninput=e=>{q=e.target.value;build();document.querySelector(".map").scrollTop=0;draw();renderRes()};
+document.getElementById("qx").onclick=()=>{q="";const i=document.getElementById("q");i.value="";build();document.querySelector(".map").scrollTop=0;draw();i.focus();renderRes()};
+document.querySelectorAll(".chip[data-v]").forEach(b=>b.onclick=()=>{setView(b.dataset.v);draw()});
+document.querySelectorAll(".chip[data-s]").forEach(b=>b.onclick=()=>{setSys(b.dataset.s);draw()});
+/* RESULTADOS EN TODAS LAS VISTAS: corre la búsqueda en Tablas, Transacciones y Procesos (sin cambiar la vista actual)
+   y los lista agrupados debajo de la búsqueda; un click o Enter lleva al nodo */
+const RV_ORDER=["tab","tx","flow"],RV_NAME={tab:"Tablas",tx:"Transacciones",flow:"Procesos"},RES_MAX=8;
+const resEl=document.getElementById("res"),qIn=document.getElementById("q");
+let resAct=-1;
+function searchAll(){
+  const v0=view,out={};
+  RV_ORDER.forEach(v=>{view=v;build();const seen=new Set();
+    out[v]=dHits.map(n=>{const anc=[];for(let x=n.p?by(n.p):null;x;x=x.p?by(x.p):null)anc.unshift(nlab(x));
+      return{id:n.id,lab:nlab(n),d:n.mod?n.name||n.d:n.fc?ctlOf(n.fc).name:n.d0||n.d,ctx:anc.join(" › ")}})
+      .filter(r=>{const k=r.lab+"|"+r.ctx;return seen.has(k)?false:seen.add(k)})});
+  view=v0;build();return out}
+function renderRes(){
+  if(!q.trim()||document.activeElement!==qIn){closeRes();return}
+  const R=searchAll();resAct=-1;
+  resEl.innerHTML=RV_ORDER.map(v=>{const l=R[v];
+    return `<div class="rg"><span>${RV_NAME[v]}</span><span>${l.length}</span></div>`+
+      (l.length?l.slice(0,RES_MAX).map(r=>`<div class="ri" role="option" data-rv="${v}" data-rid="${esc(r.id)}"><b>${r.lab}</b><span class="rd">${r.d||""}</span><span class="rc">${r.ctx}</span></div>`).join("")+
+        (l.length>RES_MAX?`<div class="ri more" data-rv="${v}"><b>+${l.length-RES_MAX} más: ver todos en ${RV_NAME[v]} →</b></div>`:"")
+      :`<div class="re">Sin resultados</div>`)}).join("");
+  resEl.classList.add("on");document.body.classList.add("res-on")}
+function closeRes(){resEl.classList.remove("on");document.body.classList.remove("res-on");resAct=-1}
+function goRes(it){const v=it.dataset.rv,id=it.dataset.rid;
+  setView(v);if(id){ensure(id);sel=by(id)?id:null}draw();if(sel)focusNode(sel);closeRes();qIn.blur()}
+function moveRes(d){const it=[...resEl.querySelectorAll(".ri")];if(!it.length)return;
+  resAct=(resAct+d+it.length)%it.length;it.forEach((x,i)=>x.classList.toggle("act",i===resAct));it[resAct].scrollIntoView({block:"nearest"})}
+resEl.onmousedown=e=>e.preventDefault();   /* que la búsqueda no pierda el foco al hacer click en la lista */
+resEl.onclick=e=>{const it=e.target.closest(".ri");if(it)goRes(it)};
+qIn.addEventListener("focus",renderRes);
+qIn.addEventListener("blur",()=>setTimeout(closeRes,100));
+qIn.addEventListener("keydown",e=>{if(!resEl.classList.contains("on"))return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();moveRes(e.key==="ArrowDown"?1:-1)}
+  else if(e.key==="Enter"){const it=resEl.querySelectorAll(".ri")[Math.max(resAct,0)];if(it){e.preventDefault();goRes(it)}}});
+/* LINKS DIRECTOS: la URL refleja vista y nodo (#procesos/P2P·CT·REL; con ECC: #ecc/procesos/...) */
+const VN={tab:"tablas",tx:"transacciones",flow:"procesos"},RV={tablas:"tab",transacciones:"tx",procesos:"flow"};
+function setHash(){const h="#"+(sys==="ecc"?"ecc/":"")+VN[view]+(sel?"/"+encodeURIComponent(sel):"");
+  if(location.hash!==h)history.replaceState(null,"",h)}
+function fromHash(){
+  const p=location.hash.slice(1).split("/").filter(Boolean);
+  setSys(p[0]==="ecc"?(p.shift(),"ecc"):"s4");setView(RV[p[0]]||"tab");
+  const id=p.slice(1).map(decodeURIComponent).join("/");
+  if(id)ensure(id);sel=id&&by(id)?id:null;
+  draw();if(sel)focusNode(sel)}
+/* centra el nodo en pantalla (al abrir un link) */
+function focusNode(id){requestAnimationFrame(()=>{const n=by(id);if(!n)return;
+  const r=svg.getBoundingClientRect(),m=mapEl.getBoundingClientRect(),k=r.width/762;
+  mapEl.scrollTop+=r.top+n.cy*k-(m.top+m.height/2)})}
+window.addEventListener("hashchange",fromHash);
+/* VISTA PREVIA al pasar el mouse por un nodo (no mientras se arrastra o se mueve el diagrama) */
+const nlab=x=>x.mod?x.lab||x.id:x.tx?x.c||x.id:x.t||x.id;
+function preview(id){
+  const s=new Set([id,...adj(id)]);for(let x=by(id);x&&x.p;x=by(x.p))s.add(x.p);
+  svg.querySelectorAll(".n").forEach(g=>g.classList.toggle("pv",s.has(g.dataset.id)));
+  svg.querySelectorAll("path.e").forEach(p=>p.classList.toggle("pv",s.has(p.dataset.a||p.dataset.sa)&&s.has(p.dataset.b||p.dataset.sb)))}
+function unpreview(){svg.querySelectorAll(".pv").forEach(x=>x.classList.remove("pv"))}
+svg.addEventListener("pointerover",e=>{const g=e.target.closest(".n");if(!g||drag||pan||e.pointerType==="touch")return;
+  if(by(g.dataset.id))preview(g.dataset.id)});
+svg.addEventListener("pointerout",e=>{const g=e.target.closest(".n");if(g&&!g.contains(e.relatedTarget))unpreview()});
+/* COPIAR: código principal del nodo, campos (chips) y link */
+const codeOf=n=>n.tx?n.c||n.id:n.ft||n.ref||(!n.mod&&!n.proc&&!n.st&&!n.fc?n.id:"");
+let toastT=0;
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),1400)}
+function copy(t,msg){
+  const ok=()=>toast(msg||"Copiado: "+t),fb=()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();
+    try{document.execCommand("copy");ok()}catch(e){toast("No se pudo copiar")}a.remove()};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+/* IMPRIMIR: arma una hoja con el proceso completo (pasos, transacciones, tablas y controles) y abre el diálogo de impresión */
+function printFlow(fid){
+  const pn=PN[fid],items=N.filter(x=>x.fl===fid&&x.sq!==undefined).sort((a,b)=>a.sq-b.sq),
+    keys=t=>(T.find(r=>r[0]===t)||[])[3]||"",kl=s=>s?`<br><span class="pk">${s.split(",").join(" · ")}</span>`:"";
+  const step=x=>{const tc=(kids[x.id]||[])[0],tb=tc?(kids[tc.id]||[]).map(y=>y.ft):[];
+    return `<section><h3>${x.t} <span>${x.d}</span></h3>${tc?`<p><b>Transacción:</b> ${tc.c} – ${tc.d}</p>`:""}${tb.length?`<p><b>Tablas:</b></p>${tb.map(t=>`<div class="pt"><b>${t}</b> ${tdesc(t)||"ver SE11"}${kl(keys(t))}</div>`).join("")}`:""}</section>`};
+  const ctl=x=>{const c=ctlOf(x.fc),sp=c.spro;
+    return `<section class="pc"><h3>🔒 ${c.lab} <span>${c.name}</span></h3><p><b>${sp[0]?"Dónde se configura (SPRO)":"Dónde se configura o revisa"}:</b> ${sp[0]?"SPRO › "+sp[0]+(sp[1]?" ("+sp[1]+")":""):sp[1]}</p>`+
+      `<p><b>Tablas de configuración:</b></p>${c.tabs.map(t=>`<div class="pt"><b>${t[0]}</b> ${t[1]}${kl(keys(t[0])||t[2])}${t[3]?`<br>${t[3]}`:""}</div>`).join("")}`+
+      `<p><b>Cómo analizarlo:</b></p><ul>${c.rev.map(r=>`<li>${r}</li>`).join("")}</ul></section>`};
+  document.getElementById("print").innerHTML=`<h1>${fid} · ${pn[0]}</h1><p>${pn[1]}</p><p class="pm">SAP CheatSheet · ${sys==="s4"?"S/4HANA":"ECC"} · ${new Date().toLocaleDateString("es-AR")} · ${location.origin+location.pathname}#${sys==="ecc"?"ecc/":""}procesos/${fid}</p>`+
+    items.map(x=>x.fc?ctl(x):step(x)).join("")+`<p class="pm">SAP es marca registrada de SAP SE.</p>`;
+  const t0=document.title;document.title="SAP CheatSheet - "+fid+" "+pn[0];
+  window.addEventListener("afterprint",()=>{document.title=t0},{once:true});window.print()}
+/* ATAJOS: "/" va a la búsqueda; Esc cierra el detalle y, si no hay, borra la búsqueda */
+document.onkeydown=e=>{const qi=document.getElementById("q"),typing=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if(e.key==="/"&&!typing&&!e.ctrlKey&&!e.metaKey){e.preventDefault();qi.focus();qi.select();return}
+  if(e.key!=="Escape")return;
+  if(sel&&!(typing&&q)){sel=null;draw();return}
+  if(q){document.getElementById("qx").click();if(!typing)qi.blur()}else qi.blur()};
+fromHash();
+</script>
+</body>
+</html>

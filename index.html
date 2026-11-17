@@ -105,7 +105,7 @@ ol.ts{margin:6px 0 0;padding-left:20px}.ts li{margin-bottom:7px;transition:opaci
 .td-cont{fill:rgba(255,255,255,.02);stroke:var(--sb);stroke-width:1;stroke-dasharray:5 4}.td-c{fill:var(--mut);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
 .td-a{fill:none;stroke:var(--mut);stroke-width:1.3}.td-d{stroke-dasharray:4 3}.td-m{fill:var(--mut)}.td-l{fill:var(--mut);font-size:9px}
 .td-wp{fill:var(--card);stroke:var(--it);stroke-width:1.2}.td-wp.o{stroke:var(--mut)}.td-fill{fill:var(--it);opacity:.6}.td-wt{fill:var(--fg);font-size:8.5px;font-weight:600;text-anchor:middle}
-.td-box rect,.td-a{transition:stroke .15s,fill .15s}.td-box.on rect{stroke:var(--fg);fill:color-mix(in srgb,var(--it) 24%,var(--bg))}.td-a.on{stroke:var(--fg);stroke-width:1.9}
+.td-box rect,.td-a{transition:stroke .15s,fill .15s}.td-box.on rect{stroke:var(--fg);fill:color-mix(in srgb,var(--it) 24%,var(--bg))}.td-a.on{stroke:var(--fg);stroke-width:1.9}.td-box.ok rect{stroke:var(--sd);fill:color-mix(in srgb,var(--sd) 26%,var(--bg))}.td-box.ko rect{stroke:var(--aa);fill:color-mix(in srgb,var(--aa) 26%,var(--bg))}.td-box{transition:opacity .15s}
 .td-th{fill:var(--mut);font:600 8.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}.td-code{fill:var(--fg);font:10.5px ui-monospace,Menlo,Consolas,monospace}
 .td-row rect{fill:none;transition:fill .15s}.td-row text{fill:var(--fg);font:9.5px ui-monospace,Menlo,Consolas,monospace}.td-row{transition:opacity .15s}
 .td-row.on rect{fill:color-mix(in srgb,var(--sd) 26%,var(--bg))}.td-row.off{opacity:.28}
@@ -1229,6 +1229,176 @@ FIGS.push({id:"fiori",nav:"Fiori",build(){
         boxes.forEach((g,i)=>g.classList.toggle("on",s[3].includes(bx[i])));
         ro.textContent="Rol "+R.name+" · ve "+R.tiles.length+" de "+APPS+" mosaicos · "+s[1]}
       return TOTAL})}}}});
+/* Helpers for the figures below: a tspan filled at run time, and one state class (on / ok / ko) at a time on a box */
+const tdSpan=id=>`<tspan data-part="${id}"></tspan>`;
+const tdState=(el,s)=>{["on","ok","ko"].forEach(c=>el.classList.toggle(c,c===s))};
+
+/* Fig 7 · Authorisation model: what a user holds (user > role > generated profile > authorisations with field values)
+   and what the system checks when a transaction runs: the start check on S_TCODE and the program's AUTHORITY-CHECK
+   on the business object (M_BEST_BSA, purchase order document type). Three users try ME21N with different outcomes. */
+FIGS.push({id:"autorizaciones",nav:"Autorizaciones",build(){
+  const W=780,H=440;
+  const U=[{u:"COMPRADOR1",role:"Z_COMPRAS",tcd:"ME21N, ME22N, ME23N",act:"01, 02, 03",ok1:1,ok2:1,res:["Pedido creado","pasa las dos verificaciones"]},
+    {u:"AUDITOR1",role:"Z_CONSULTA",tcd:"ME23N",act:"03",ok1:0,ok2:0,res:["No puede iniciar ME21N","falta ME21N en S_TCODE"]},
+    {u:"ANALISTA1",role:"Z_MIXTO",tcd:"ME21N, ME23N",act:"03",ok1:1,ok2:0,res:["Entra, pero no puede grabar","falta ACTVT 01 en M_BEST_BSA"]}];
+  const svg=TD.svg(W,H,"Cadena de autorizaciones: usuario, rol, perfil y autorizaciones, y las dos verificaciones que hace el sistema al ejecutar la transacción ME21N.",
+    TD.cont(20,10,740,200,"Lo que tiene el usuario · datos maestros de seguridad")+TD.pc(34,40)+
+    TD.box(122,48,160,46,tdSpan("u"),"usuario · USR02")+TD.box(318,48,170,46,tdSpan("role"),"rol · AGR_USERS")+TD.box(524,48,176,46,"Perfil generado","AGR_PROF · UST04")+
+    TD.link([[282,71],[317,71]])+TD.link([[488,71],[523,71]])+TD.link([[612,94],[612,112],[430,112],[430,129]],"autorizaciones del rol · AGR_1251",436,108)+
+    TD.box(122,130,290,58,"S_TCODE · iniciar transacciones","TCD = "+tdSpan("tcd"),"a1")+TD.box(450,130,290,58,"M_BEST_BSA · clase de pedido","ACTVT = "+tdSpan("act")+" · BSART = *","a2")+
+    TD.cont(20,230,740,198,"Lo que verifica el sistema · al ejecutar ME21N (crear pedido)")+
+    TD.box(36,270,150,52,"El usuario inicia","transacción ME21N","t0")+TD.box(226,270,200,52,"Verificación de inicio","S_TCODE · TCD = ME21N","c1")+
+    TD.box(466,270,280,52,"AUTHORITY-CHECK del programa","M_BEST_BSA · ACTVT = 01 (crear)","c2")+
+    TD.box(466,354,280,52,tdSpan("r1"),tdSpan("r2"),"res")+TD.box(36,354,390,52,"Dónde se ve una falla","SU53: última verificación fallida del usuario · SUIM: quién tiene qué")+
+    TD.link([[186,296],[225,296]],"",0,0,{id:"k0"})+TD.link([[426,296],[465,296]],"",0,0,{id:"k1"})+TD.link([[606,322],[606,353]],"",0,0,{id:"k2"})+
+    TD.link([[267,188],[267,228],[326,228],[326,269]],"",0,0,{dash:true})+TD.link([[595,188],[595,228],[606,228],[606,269]],"",0,0,{dash:true}));
+  const html=figPlate({fig:"Fig 7",title:"Modelo de autorizaciones",hint:"Mové el mouse para cambiar de usuario",readout:"COMPRADOR1 · rol Z_COMPRAS",
+    label:"Cadena de autorizaciones de SAP y sus verificaciones",
+    keys:[{mark:"green",label:"Verificación superada"},{mark:"red",label:"Verificación fallida"},{mark:"dashed",label:"De dónde sale cada autorización que se verifica"}],
+    caption:"Un usuario no tiene permisos propios: los recibe de sus roles. Cada rol genera un perfil con autorizaciones, y cada autorización es un objeto con valores en sus campos. Al ejecutar una transacción el sistema verifica dos cosas: primero el objeto S_TCODE, para saber si puede iniciarla, y después las verificaciones que el propio programa hace con AUTHORITY-CHECK sobre los objetos de negocio, aquí M_BEST_BSA con actividad 01 para crear un pedido. Por eso tener la transacción no alcanza, y tampoco tener solo el objeto. Los usuarios y roles del ejemplo son ilustrativos."},svg);
+  return{html,mount(root){
+    const q=s=>root.querySelector(`[data-part="${s}"]`),ro=root.querySelector("[data-readout]"),pk=q("pk"),P=["u","role","tcd","act","r1","r2"].map(q),
+      c1=q("c1"),c2=q("c2"),res=q("res"),a1=q("a1"),a2=q("a2"),ks=["k0","k1","k2"].map(q);
+    let shown="";
+    return tdModes(root,3,(mode,t)=>{const m=U[mode],st=t<.8?0:t<2?1:m.ok1?(t<3.3?2:3):3;
+      tdPacket(pk,st===1?[[186,296],[226,296]]:st===2?[[426,296],[466,296]]:[[0,0],[0,0]],st===1?(t-.8)/1.2:st===2?(t-2)/1.3:-1);
+      const key=mode+"/"+st;if(key!==shown){shown=key;
+        [m.u,m.role,m.tcd,m.act,st===3?m.res[0]:"Resultado",st===3?m.res[1]:"en verificación…"].forEach((v,i)=>{P[i].textContent=v});
+        tdState(c1,st===0?"":st===1?"on":m.ok1?"ok":"ko");tdState(a1,st>=1?(st===1?"on":m.ok1?"ok":"ko"):"");
+        tdState(c2,!m.ok1||st<2?"":st===2?"on":m.ok2?"ok":"ko");tdState(a2,m.ok1&&st>=2?(st===2?"on":m.ok2?"ok":"ko"):"");
+        tdState(res,st===3?(m.ok1&&m.ok2?"ok":"ko"):"");ks.forEach((k,i)=>k.classList.toggle("on",(i===0&&st>=1)||(i===1&&m.ok1&&st>=2)||(i===2&&m.ok1&&st===3)));
+        ro.textContent=m.u+" · rol "+m.role+" · "+(st===3?m.res[0]:st===0?"inicia ME21N":st===1?"verificando S_TCODE":"verificando M_BEST_BSA")}
+      return 5.6})}}}});
+
+/* Fig 8 · Transport landscape: a change is made in DEV, recorded in a transport request, released into the shared
+   transport directory, imported and tested in QAS and only then imported into PRD. Each step names who performs it,
+   so the segregation between developing and importing into production is visible. */
+FIGS.push({id:"transportes",nav:"Transportes",build(){
+  const W=780,H=440;
+  const sys=(x,name,sub,bt,bs,id)=>TD.card(x,36,220,150)+TD.head(x+12,60,name,sub)+TD.srv(x+150,40)+TD.box(x+12,122,196,50,bt,bs,id);
+  const STEPS=[["1 · Desarrolla","desarrollador · SE38 · SE09","El cambio se hace solo en DEV y queda en una orden (E070, E071)"],
+    ["2 · Libera la orden","desarrollador · SE09","Al liberar, la orden se exporta al directorio de transporte"],
+    ["3 · Importa a QAS","Basis · prueba el usuario clave","Se importa en calidad y se prueba antes de aprobar el pase"],
+    ["4 · Importa a PRD","Basis · no el desarrollador","Control: quien importa a PRD no es quien desarrolló (E070-AS4USER contra el historial de STMS)"]];
+  const svg=TD.svg(W,H,"Tres sistemas, desarrollo, calidad y producción, unidos por el directorio de transporte, con los cuatro pasos de un cambio y quién hace cada uno.",
+    TD.cont(20,10,740,188,"Paisaje de sistemas")+sys(34,"DEV · desarrollo","donde se cambia","Orden de transporte","E070 · E071","o0")+
+    sys(280,"QAS · calidad","donde se prueba","Cola de importación","STMS","o1")+sys(526,"PRD · producción","cerrado: SCC4 · SE06","Cola de importación","STMS","o2")+
+    TD.cont(20,212,740,96,"Directorio de transporte · /usr/sap/trans, compartido por los tres sistemas")+
+    TD.box(60,240,200,50,"data · cofiles","archivos de la orden liberada","d0")+TD.box(290,240,200,50,"buffer","qué órdenes esperan en cada cola","d1")+TD.box(520,240,200,50,"log","registro de cada export e import","d2")+
+    TD.cont(20,322,740,106,"Quién hace cada paso")+STEPS.map((s,i)=>TD.box(34+i*181,354,168,54,s[0],s[1],"s"+i)).join("")+
+    TD.link([[144,172],[144,239]],"exporta",150,208,{id:"l0"})+TD.link([[390,239],[390,173]],"importa",396,208,{id:"l1"})+TD.link([[636,239],[636,173]],"importa",642,208,{id:"l2"})+
+    TD.link([[254,110],[279,110]])+TD.link([[500,110],[525,110]]));
+  const html=figPlate({fig:"Fig 8",title:"Paisaje de transportes",hint:"Mové el mouse para recorrer los pasos",readout:"1 · Desarrolla",
+    label:"Camino de un cambio desde desarrollo hasta producción",
+    keys:[{mark:"lit",label:"La orden de transporte en cada paso"},{mark:"blue",label:"Sistema y componente que intervienen"}],
+    caption:"Los cambios no se hacen en producción. Se desarrollan en DEV, donde quedan registrados en una orden de transporte; al liberarla, sus archivos se exportan al directorio de transporte que comparten los tres sistemas. Desde ahí la orden se importa primero en QAS, donde se prueba, y recién con la aprobación se importa en PRD. La segregación que importa es entre quien desarrolla y quien importa a producción. El historial de importaciones de STMS puede estar incompleto, por eso conviene cruzarlo con E070 y E071 y con los logs del directorio."},svg);
+  return{html,mount(root){
+    const q=s=>root.querySelector(`[data-part="${s}"]`),ro=root.querySelector("[data-readout]"),pk=q("pk"),ss=[0,1,2,3].map(i=>q("s"+i)),
+      bx=["o0","o1","o2","d0","d1","d2"],boxes=bx.map(q),ls=["l0","l1","l2"].map(q);
+    const ON=[["o0"],["o0","d0"],["d0","d1","o1","d2"],["d1","o2","d2"]],LK=[[],[0],[1],[2]],
+      RT=[[[132,147],[132,147]],[[144,172],[144,262]],[[390,262],[390,150]],[[636,262],[636,150]]];
+    let shown=-1;
+    return tdModes(root,4,(mode,t)=>{tdPacket(pk,RT[mode],mode===0?.5:Math.min(1,t/1.4));
+      if(mode!==shown){shown=mode;ss.forEach((g,i)=>g.classList.toggle("on",i===mode));boxes.forEach((g,i)=>g.classList.toggle("on",ON[mode].includes(bx[i])));
+        ls.forEach((l,i)=>l.classList.toggle("on",LK[mode].includes(i)));ro.textContent=STEPS[mode][0]+" · "+STEPS[mode][2]}
+      return 3})}}}});
+
+/* Fig 9 · Logs and traces: which action leaves a trace in which log, and whether that log is always written or has
+   to be switched on first. Six actions on top, six logs below; the lit connections are the ones that apply. */
+FIGS.push({id:"logs",nav:"Logs y trazas",build(){
+  const W=780,H=440,X=i=>24+i*123,CW=116;
+  const ACT=[["Proveedor","cambio en el maestro",[0],"documentos de cambio con usuario, fecha y valor anterior"],
+    ["Edición con SE16N","datos de una tabla",[1,2],"log propio de SE16N; DBTABLOG solo si la tabla tiene log activo"],
+    ["Customizing","cambio de configuración",[2,4],"log de tablas si está activado, y la orden de transporte que lo lleva"],
+    ["Logon de usuario","éxitos y fallos",[3],"Security Audit Log, solo si está activado y con ese evento seleccionado"],
+    ["Transporte","importación a PRD",[4],"cabecera y objetos de la orden, más el historial de importación"],
+    ["Uso de Firefighter","acceso de emergencia",[5,3],"log de Firefighter en GRC y, si está activo, el Security Audit Log"]];
+  const LOG=[["Docs. de cambio","CDHDR · CDPOS","siempre, en objetos","con documentos de cambio"],["Log de SE16N","SE16N_CD_KEY · _DATA","siempre que se edita","con SE16N"],
+    ["Log de tablas","DBTABLOG · SCU3","requiere rec/client y","el log activo en la tabla"],["Security Audit Log","SM20","requiere activación","SM19 · RSAU_CONFIG"],
+    ["Log de transporte","E070 · E071 · STMS","siempre","en cada orden"],["Log Firefighter","GRACFFLOG","requiere GRC con","acceso de emergencia"]];
+  const pairs=ACT.flatMap((a,i)=>a[2].map(l=>[i,l]));
+  const svg=TD.svg(W,H,"Seis acciones arriba y seis logs abajo, unidos por líneas que indican qué acción deja rastro en qué log.",
+    TD.cont(20,10,740,98,"Acción")+ACT.map((a,i)=>TD.box(X(i),38,CW,54,a[0],a[1],"a"+i)).join("")+
+    TD.cont(20,286,740,142,"Dónde queda el rastro")+LOG.map((l,i)=>TD.box(X(i),314,CW,54,l[0],l[1],"g"+i)+
+      `<text class="td-s" x="${X(i)+CW/2}" y="390">${l[2]}</text><text class="td-s" x="${X(i)+CW/2}" y="402">${l[3]}</text>`).join("")+
+    pairs.map(([a,l])=>TD.link([[X(a)+CW/2,92],[X(a)+CW/2,150],[X(l)+CW/2,250],[X(l)+CW/2,313]],"",0,0,{id:"p"+a+"_"+l})).join(""));
+  const html=figPlate({fig:"Fig 9",title:"Logs y trazas",hint:"Mové el mouse para elegir la acción",readout:"Proveedor · cambio en el maestro",
+    label:"Qué acción queda registrada en qué log",
+    keys:[{mark:"lit",label:"Logs donde queda registrada la acción elegida"},{mark:"dim",label:"Logs que no aplican a esa acción"}],
+    caption:"No todo queda registrado en el mismo lugar ni de forma automática. Los documentos de cambio, el log de SE16N y los datos de las órdenes de transporte se escriben siempre. El log de tablas necesita el parámetro rec/client y que la tabla tenga el log activado, y el Security Audit Log hay que activarlo y elegir qué eventos guarda. Antes de buscar evidencia conviene confirmar que el log correspondiente estaba activo en el período auditado."},svg);
+  return{html,mount(root){
+    const q=s=>root.querySelector(`[data-part="${s}"]`),ro=root.querySelector("[data-readout]"),as=ACT.map((_,i)=>q("a"+i)),gs=LOG.map((_,i)=>q("g"+i)),ps=pairs.map(([a,l])=>[a,q("p"+a+"_"+l)]);
+    let shown=-1;
+    return tdModes(root,6,mode=>{if(mode!==shown){shown=mode;as.forEach((g,i)=>g.classList.toggle("on",i===mode));
+      gs.forEach((g,i)=>{g.classList.toggle("on",ACT[mode][2].includes(i));g.style.opacity=ACT[mode][2].includes(i)?1:.4});
+      ps.forEach(([a,el])=>{el.classList.toggle("on",a===mode);el.style.opacity=a===mode?1:.18});
+      ro.textContent=ACT[mode][0]+" · "+ACT[mode][3]}
+      return 3})}}}});
+
+/* Fig 10 · Interfaces: how data enters the system (RFC, IDoc, web service, file), through which component, and with
+   which technical user it runs. The work process executes with that user's authorisations, so the user behind each
+   interface is what an auditor has to look at. */
+FIGS.push({id:"interfaces",nav:"Interfaces",build(){
+  const W=780,H=440,Y=i=>44+i*94;
+  const M=[{ext:["Otro sistema SAP","llamada RFC"],ent:["Gateway","RFC · 33NN"],def:"SM59: destino RFC · tabla RFCDES",log:"SM20 si se auditan las llamadas RFC · ST03N",name:"RFC"},
+    {ext:["Sistema de terceros","IDoc · ALE / EDI"],ent:["Puerto IDoc","WE21 · acuerdos en WE20"],def:"WE20: interlocutor y usuario del proceso",log:"WE02 / WE05 · tablas EDIDC y EDIDS",name:"IDoc"},
+    {ext:["Aplicación web o móvil","servicio web · OData"],ent:["ICM","HTTPS · 443NN"],def:"SICF: servicio y su usuario · /IWFND/MAINT_SERVICE",log:"SMICM · /IWFND/ERROR_LOG",name:"Servicio web"},
+    {ext:["Banco u otro origen","archivo en el servidor"],ent:["Directorio del servidor","AL11 · lo lee un job"],def:"SM36: job de carga y usuario de sus pasos",log:"SM37: log del job · SP01",name:"Archivo"}];
+  const svg=TD.svg(W,H,"Cuatro sistemas externos conectados al sistema SAP por RFC, IDoc, servicio web y archivo, todos a través de un usuario técnico.",
+    TD.cont(20,10,222,418,"Sistemas externos")+M.map((m,i)=>TD.box(36,Y(i),190,62,m.ext[0],m.ext[1],"x"+i)).join("")+
+    TD.cont(270,10,490,418,"Sistema SAP")+M.map((m,i)=>TD.box(286,Y(i),160,62,m.ent[0],m.ent[1],"n"+i)).join("")+
+    TD.box(486,112,130,62,"Usuario técnico","tipo Sistema o Comunicación","usr")+TD.box(486,212,130,62,"Work process","con los permisos de ese usuario","wp")+TD.srv(680,40)+
+    TD.db(658,180)+TD.head(697,272,"Tablas","datos de negocio","middle")+
+    TD.box(486,310,258,48,"Dónde se define",tdSpan("def"))+TD.box(486,368,258,48,"Dónde queda el rastro",tdSpan("log"))+
+    M.map((m,i)=>TD.link([[226,Y(i)+31],[285,Y(i)+31]],"",0,0,{id:"e"+i})+TD.link([[446,Y(i)+31],[466,Y(i)+31],[466,143],[485,143]],"",0,0,{id:"u"+i})).join("")+
+    TD.link([[551,174],[551,211]],"",0,0,{id:"w0"})+TD.link([[616,243],[660,243]],"",0,0,{id:"w1"}));
+  const html=figPlate({fig:"Fig 10",title:"Interfaces",hint:"Mové el mouse para elegir la interfaz",readout:"RFC · corre con un usuario técnico",
+    label:"Cómo entran datos al sistema y con qué usuario",
+    keys:[{mark:"lit",label:"El dato que entra por la interfaz elegida"},{mark:"blue",label:"Componentes por los que pasa"}],
+    caption:"Los datos entran al sistema por cuatro caminos: llamadas RFC, IDocs, servicios web y archivos que procesa un job. En todos los casos lo que se ejecuta corre con un usuario técnico, y el work process aplica los permisos de ese usuario, no los de una persona. Por eso lo primero a revisar en una interfaz es qué usuario usa, de qué tipo es y qué puede hacer: un usuario técnico con perfiles amplios convierte a la interfaz en una puerta de entrada sin control."},svg);
+  return{html,mount(root){
+    const q=s=>root.querySelector(`[data-part="${s}"]`),ro=root.querySelector("[data-readout]"),pk=q("pk"),xs=M.map((_,i)=>q("x"+i)),ns=M.map((_,i)=>q("n"+i)),
+      es=M.map((_,i)=>q("e"+i)),us=M.map((_,i)=>q("u"+i)),def=q("def"),log=q("log"),usr=q("usr"),wp=q("wp"),w0=q("w0"),w1=q("w1");
+    let shown=-1;
+    return tdModes(root,4,(mode,t)=>{const y=Y(mode)+31;
+      tdPacket(pk,[[226,y],[466,y],[466,143],[551,143],[551,243],[660,243]],t<3?t/3:-1);
+      if(mode!==shown){shown=mode;[xs,ns].forEach(l=>l.forEach((g,i)=>g.classList.toggle("on",i===mode)));[es,us].forEach(l=>l.forEach((g,i)=>g.classList.toggle("on",i===mode)));
+        [usr,wp].forEach(g=>g.classList.add("on"));[w0,w1].forEach(l=>l.classList.add("on"));def.textContent=M[mode].def;log.textContent=M[mode].log;
+        ro.textContent=M[mode].name+" · corre con un usuario técnico: revisar su tipo y sus permisos"}
+      return 4})}}}});
+
+/* Fig 11 · Background jobs: the life cycle of a job (define, release, run, output) and the point auditors care about:
+   each step runs with the user named in the step, not with the person who created the job. Scheduling a step under
+   another user needs the authorisation object S_BTCH_NAM for that user. */
+FIGS.push({id:"jobs",nav:"Jobs de fondo",build(){
+  const W=780,H=440;
+  const ST=[["1 · Define el job","SM36 · tabla TBTCO"],["2 · Libera","S_BTCH_JOB · actividad RELE"],["3 · Ejecuta","work process BTC"],["4 · Salida","SM37: log · SP01: spool"]];
+  const M=[{su:"COMPRADOR1",perm:"los del creador",state:"ok",text:"El paso corre con el usuario del creador: no gana permisos"},
+    {su:"BATCH_ADM",perm:"los del usuario técnico: SAP_ALL",state:"ko",text:"El paso corre con otro usuario: ejecuta con permisos que el creador no tiene"}];
+  const svg=TD.svg(W,H,"Ciclo de un job de fondo en cuatro pasos y, debajo, con qué usuario corre el paso del job y qué permisos aplican.",
+    TD.cont(20,10,740,112,"Ciclo de un job de fondo")+ST.map((s,i)=>TD.box(34+i*181,40,168,60,s[0],s[1],"s"+i)).join("")+
+    [0,1,2].map(i=>TD.link([[202+i*181,70],[214+i*181,70]])).join("")+
+    TD.cont(20,138,740,290,"Paso del job · con qué usuario corre")+TD.pc(36,168)+TD.head(118,196,"Creador del job","COMPRADOR1 · rol de compras")+
+    TD.box(36,250,220,60,"Paso 1 · programa RFBIBL00","usuario del paso: "+tdSpan("su"),"step")+TD.srv(318,166)+TD.head(386,196,"Work process BTC","ejecuta el paso")+
+    TD.box(296,250,200,60,"Verificación de permisos","contra el usuario del paso","chk")+TD.box(536,250,208,60,"Permisos que aplican",tdSpan("perm"),"perm")+
+    TD.box(36,346,460,60,"Para programar un paso con otro usuario","hace falta la autorización S_BTCH_NAM para ese usuario")+
+    TD.box(536,346,208,60,"Dónde verlo","TBTCP-AUTHCKNAM · SM37")+
+    TD.link([[256,280],[295,280]],"",0,0,{id:"j0"})+TD.link([[496,280],[535,280]],"",0,0,{id:"j1"})+TD.link([[396,122],[396,165]],"",0,0,{dash:true}));
+  const html=figPlate({fig:"Fig 11",title:"Jobs de fondo",hint:"Mové el mouse: paso propio o con otro usuario",readout:"Paso con el usuario del creador",
+    label:"Ciclo de un job de fondo y usuario con que corre cada paso",
+    keys:[{mark:"green",label:"El paso corre con los permisos del creador"},{mark:"red",label:"El paso corre con los permisos de otro usuario"}],
+    caption:"Un job de fondo se define, se libera, lo ejecuta un work process de fondo y deja un log y, si corresponde, una salida de spool. Lo que importa para la auditoría es que cada paso del job corre con el usuario indicado en el paso, que puede no ser quien lo creó. Si ese usuario es un técnico con perfiles amplios, el job ejecuta con permisos que su creador no tiene. Para programar un paso con otro usuario hace falta la autorización S_BTCH_NAM; conviene revisar quién la tiene y qué usuarios figuran en los pasos de los jobs productivos. Los nombres de usuario son de ejemplo."},svg);
+  return{html,mount(root){
+    const q=s=>root.querySelector(`[data-part="${s}"]`),ro=root.querySelector("[data-readout]"),pk=q("pk"),ss=[0,1,2,3].map(i=>q("s"+i)),su=q("su"),perm=q("perm"),
+      pb=q("perm"),step=q("step"),chk=q("chk"),j0=q("j0"),j1=q("j1"),permBox=root.querySelector('g[data-part="perm"]');
+    let shown="";
+    return tdModes(root,2,(mode,t)=>{const m=M[mode],si=Math.min(3,Math.floor(t/1.2)),run=si>=2;
+      tdPacket(pk,[[118,70],[661,70]],Math.min(1,t/4.4));
+      const key=mode+"/"+si;if(key!==shown){shown=key;ss.forEach((g,i)=>g.classList.toggle("on",i===si));
+        root.querySelector('tspan[data-part="su"]').textContent=m.su;root.querySelector('tspan[data-part="perm"]').textContent=m.perm;
+        tdState(step,run?"on":"");tdState(chk,run?"on":"");tdState(permBox,run?m.state:"");j0.classList.toggle("on",run);j1.classList.toggle("on",run);
+        ro.textContent=m.text}
+      return 6})}}}});
 /* FIGS:END (new figures are added above this line) */
 </script>
 <script>

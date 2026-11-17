@@ -81,6 +81,38 @@ button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):ho
 .ri .rc{flex:none;max-width:45%;color:var(--mut);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ri.more b{min-width:0;font-weight:400;color:var(--mut)}
 .re{padding:2px 14px 6px;color:var(--mut);font-size:12px;opacity:.7}
+/* Vista Arquitectura: bandas, etiquetas de flechas, paso actual del recorrido y lista de pasos en el detalle */
+.ab{fill:color-mix(in srgb,var(--c) 5%,transparent);stroke:color-mix(in srgb,var(--c) 28%,var(--bd));stroke-width:1}
+.abl{fill:var(--mut);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.ael{fill:var(--mut);font-size:9px;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;transition:opacity .15s}
+.n.c.cur rect{fill:color-mix(in srgb,var(--c) 34%,var(--card));stroke-width:3}
+.pk{fill:var(--fg)}
+ol.ts{margin:6px 0 0;padding-left:20px}.ts li{margin-bottom:7px;transition:opacity .2s}.ts li.fu{opacity:.35}.ts li.cu{font-weight:600}
+/* Arquitectura sub-tabs (Láminas / Figuras) and the figures panel */
+#arqtab{display:none;position:absolute;top:10px;left:12px;z-index:6;gap:6px}.frame[data-v="arq"] #arqtab{display:flex}
+#arqtab .tb.on,#fignav .tb.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#figs{display:none;position:absolute;inset:0;z-index:5;overflow:auto;background:color-mix(in srgb,#fff 2%,var(--bg));padding:46px 28px 28px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+.frame[data-v="arq"][data-at="fig"] #figs{display:block}
+#fignav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}#figbody{max-width:1180px;margin:0 auto}
+#figs .iso-plate{background:none;box-shadow:none;padding:38px 0 34px;--anatomy-paper:var(--card)}#figs .iso-plate-corners{inset:8px 2px}
+#figs .iso-plate-corner{font-size:12px}#figs .iso-legend{font-size:14px;max-width:980px;margin:14px auto 0}
+#figs .iso-figure{margin:0}#figs .iso-stage{outline:none;cursor:ew-resize;touch-action:pan-y}#figs .iso-stage:focus-visible{outline:1px solid var(--mut);outline-offset:6px}
+.fg-glow{fill:var(--anatomy-lit);opacity:.12;stroke:none}.fg-pk{fill:var(--anatomy-lit);stroke:var(--anatomy-card);stroke-width:1px}
+/* Flat technical diagram (Fig 2): component boxes, dashed containers, labelled connections */
+.td-svg{display:block;width:100%;height:auto;font-family:"IBM Plex Sans",system-ui,sans-serif}
+.td-box rect{fill:var(--card);stroke:var(--mut);stroke-width:1}.td-t{fill:var(--fg);font-size:11.5px;font-weight:600;text-anchor:middle}.td-s{fill:var(--mut);font-size:9px;text-anchor:middle}
+.td-card{fill:var(--card);stroke:var(--sb);stroke-width:1}.td-box rect{fill:var(--bg)}.td-svg.iso-svg .td-box rect,.td-svg.iso-svg .td-card,.td-svg.iso-svg .td-cont,.td-svg.iso-svg .td-a{vector-effect:none}
+.td-cont{fill:rgba(255,255,255,.02);stroke:var(--sb);stroke-width:1;stroke-dasharray:5 4}.td-c{fill:var(--mut);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+.td-a{fill:none;stroke:var(--mut);stroke-width:1.3}.td-d{stroke-dasharray:4 3}.td-m{fill:var(--mut)}.td-l{fill:var(--mut);font-size:9px}
+.td-wp{fill:var(--card);stroke:var(--it);stroke-width:1.2}.td-wp.o{stroke:var(--mut)}.td-fill{fill:var(--it);opacity:.6}.td-wt{fill:var(--fg);font-size:8.5px;font-weight:600;text-anchor:middle}
+.td-box rect,.td-a{transition:stroke .15s,fill .15s}.td-box.on rect{stroke:var(--fg);fill:color-mix(in srgb,var(--it) 24%,var(--bg))}.td-a.on{stroke:var(--fg);stroke-width:1.9}
+.td-th{fill:var(--mut);font:600 8.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}.td-code{fill:var(--fg);font:10.5px ui-monospace,Menlo,Consolas,monospace}
+.td-row rect{fill:none;transition:fill .15s}.td-row text{fill:var(--fg);font:9.5px ui-monospace,Menlo,Consolas,monospace}.td-row{transition:opacity .15s}
+.td-row.on rect{fill:color-mix(in srgb,var(--sd) 26%,var(--bg))}.td-row.off{opacity:.28}
+.td-slot2 rect{fill:none;stroke:var(--sb);stroke-dasharray:3 2;transition:fill .15s}.td-slot2 text{fill:var(--mut);font-size:7.5px;text-anchor:middle}
+.td-slot2.on rect{fill:color-mix(in srgb,var(--it) 34%,var(--bg));stroke:var(--it);stroke-dasharray:none}.td-slot2.on text{fill:var(--fg)}
+.td-tile{fill:none;stroke:var(--sb);stroke-dasharray:3 2;transition:fill .15s}.td-tile.on{fill:color-mix(in srgb,var(--pp) 34%,var(--bg));stroke:var(--pp);stroke-dasharray:none}.td-tile.press{fill:var(--fg);stroke:var(--fg)}
+.td-slot{fill:none;stroke:var(--sb)}.td-slot.on{fill:var(--it);stroke:var(--it)}
 /* Ruta de navegación del detalle */
 #bc{font-size:12px;color:var(--mut);margin:0 26px 8px 0;line-height:1.5}#bc:empty{display:none}#bc a.l{font-weight:400}#bc b{color:var(--fg)}
 /* Vista previa al pasar el mouse: se iluminan el camino a la raíz y las relaciones del nodo */
@@ -122,11 +154,1083 @@ a.l{color:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
   <button class="chip on" data-v="tab">Tablas</button>
   <button class="chip" data-v="tx">Transacciones</button>
   <button class="chip" data-v="flow">Procesos</button>
+  <button class="chip" data-v="arq">Arquitectura</button>
   <span class="sep"></span>
   <button class="chip on" data-s="s4">S/4HANA</button>
   <button class="chip" data-s="ecc">ECC</button></div></div>
-<div class="frame"><div class="map"><svg id="s"></svg><div class="legal">SAP es marca registrada de SAP SE.</div></div><div id="nores"></div><div id="sym"></div><div id="det"><button id="dx" aria-label="Cerrar">×</button><div id="bc"></div><div id="dt"></div><div id="dc"></div></div></div><div id="toast" role="status"></div><div id="print"></div>
+<div class="frame" data-v="tab" data-at="map"><div id="arqtab"><button class="tb on" data-at="map">Láminas</button><button class="tb" data-at="fig">Figuras</button></div><div id="figs" class="iso"><div id="fignav"></div><div id="figbody"></div></div><div class="map"><svg id="s"></svg><div class="legal">SAP es marca registrada de SAP SE.</div></div><div id="nores"></div><div id="sym"></div><div id="det"><button id="dx" aria-label="Cerrar">×</button><div id="bc"></div><div id="dt"></div><div id="dc"></div></div></div><div id="toast" role="status"></div><div id="print"></div>
 <div class="mut" id="ver" style="font-size:12px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><div id="zc"><button id="zo" aria-label="Alejar" title="Alejar">−</button><button id="zr" title="Volver a 100%">100%</button><button id="zi" aria-label="Acercar" title="Acercar">+</button></div><span>Versión 1.3 · 10/11/2026</span></div>
+<script>
+/* Anatomy isometric kit (iso-kit.mjs, MIT license), inlined as K so the page keeps no external files */
+const K=(()=>{
+const AZIMUTH = 45;
+const ELEVATION = 30;
+const SHADES = 4;
+const RADIANS = Math.PI / 180;
+const UNIT = Math.sqrt(1.6);
+function cameraOf({ scale, azimuth = AZIMUTH, elevation = ELEVATION }) {
+    const a = azimuth * RADIANS;
+    const e = elevation * RADIANS;
+    return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e), k: scale * UNIT };
+}
+function iso([x, y, z], projection) {
+    const { origin } = projection;
+    const { sinA, cosA, sinE, cosE, k } = cameraOf(projection);
+    return [origin[0] + (x * sinA - y * cosA) * k, origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * k];
+}
+function towardViewer(projection) {
+    const { sinA, cosA } = cameraOf(projection);
+    return [cosA, sinA];
+}
+function depthOf([x, y, z], projection) {
+    const { sinA, cosA, sinE, cosE } = cameraOf(projection);
+    return (x * cosA + y * sinA) * cosE + z * sinE;
+}
+const tenth = (value) => {
+    const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+    return text === "-0" ? "0" : text;
+};
+function pathOf(points, closed = false) {
+    if (!points.length)
+        return "";
+    return points.map(([x, y], at) => `${at ? "L" : "M"}${tenth(x)} ${tenth(y)}`).join("") + (closed ? "Z" : "");
+}
+const joinPaths = (paths) => paths.filter(Boolean).join("");
+function roundedPlan({ x, y, w, d, r }, steps = 8) {
+    const radius = Math.max(0, Math.min(r, w / 2, d / 2));
+    const corners = [
+        [x + w - radius, y + radius, -90],
+        [x + w - radius, y + d - radius, 0],
+        [x + radius, y + d - radius, 90],
+        [x + radius, y + radius, 180],
+    ];
+    const out = [];
+    for (const [cx, cy, start] of corners) {
+        const count = radius > 0 ? steps : 0;
+        for (let step = 0; step <= count; step++) {
+            const angle = (start + (count ? (90 * step) / count : 45)) * RADIANS;
+            out.push([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]);
+        }
+    }
+    return out;
+}
+function signedArea(points) {
+    let area = 0;
+    for (let index = 0; index < points.length; index++) {
+        const [ax, ay] = points[index];
+        const [bx, by] = points[(index + 1) % points.length];
+        area += ax * by - bx * ay;
+    }
+    return area / 2;
+}
+const oriented = (points) => (signedArea(points) < 0 ? [...points].reverse() : points);
+function convexHull(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (sorted.length < 3)
+        return sorted;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const point of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0)
+            lower.pop();
+        lower.push(point);
+    }
+    const upper = [];
+    for (let index = sorted.length - 1; index >= 0; index--) {
+        const point = sorted[index];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0)
+            upper.pop();
+        upper.push(point);
+    }
+    return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+function runsOf(flags, want) {
+    const count = flags.length;
+    const runs = [];
+    const start = flags.findIndex((flag, index) => flag !== flags[(index + count - 1) % count]);
+    if (start < 0)
+        return flags[0] === want ? [Array.from({ length: count + 1 }, (_, index) => index % count)] : [];
+    let run = null;
+    for (let step = 0; step < count; step++) {
+        const index = (start + step) % count;
+        if (flags[index] === want) {
+            if (!run)
+                run = [index];
+            run.push((index + 1) % count);
+        }
+        else if (run) {
+            runs.push(run);
+            run = null;
+        }
+    }
+    if (run)
+        runs.push(run);
+    return runs;
+}
+function extrude(ring, z, height, projection, options = {}) {
+    const convex = options.convex ?? true;
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const { sinA, cosA } = cameraOf(projection);
+    const normals = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = Math.hypot(dx, dy) || 1;
+        return (counter ? [dy / length, -dx / length] : [-dy / length, dx / length]);
+    });
+    const facing = normals.map(([nx, ny]) => nx * vx + ny * vy > 1e-9);
+    const top = ring.map(([x, y]) => iso([x, y, z + height], projection));
+    const bottom = ring.map(([x, y]) => iso([x, y, z], projection));
+    const outline = [];
+    const crease = [];
+    for (const run of runsOf(facing, false))
+        outline.push(pathOf(run.map((index) => top[index])));
+    for (const run of runsOf(facing, true)) {
+        crease.push(pathOf(run.map((index) => top[index])));
+        if (height > 0)
+            outline.push(pathOf(run.map((index) => bottom[index])));
+    }
+    if (height > 0) {
+        for (let index = 0; index < count; index++) {
+            if (facing[(index + count - 1) % count] !== facing[index])
+                outline.push(pathOf([top[index], bottom[index]]));
+        }
+    }
+    let fill;
+    if (convex) {
+        fill = pathOf(convexHull([...top, ...bottom]), true);
+    }
+    else {
+        const parts = [pathOf(oriented(top), true), pathOf(oriented(bottom), true)];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const next = (index + 1) % count;
+            parts.push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+        fill = parts.join("");
+    }
+    const buckets = Array.from({ length: SHADES }, () => []);
+    if (height > 0) {
+        const [lx, ly] = [-sinA, cosA];
+        for (let index = 0; index < count; index++) {
+            if (!facing[index])
+                continue;
+            const [nx, ny] = normals[index];
+            const lit = (nx * lx + ny * ly + 1) / 2;
+            const shade = Math.min(SHADES - 1, Math.max(0, Math.floor(lit * SHADES)));
+            const next = (index + 1) % count;
+            buckets[shade].push(pathOf(oriented([top[index], top[next], bottom[next], bottom[index]]), true));
+        }
+    }
+    let bevel;
+    if (options.bevel && options.bevel > 0) {
+        const by = options.bevel;
+        const inset = ring.map(([x, y], index) => {
+            const [ax, ay] = normals[(index + count - 1) % count];
+            const [bx, by2] = normals[index];
+            const mx = ax + bx;
+            const my = ay + by2;
+            const length = Math.hypot(mx, my) || 1;
+            return [x - (mx / length) * by, y - (my / length) * by];
+        });
+        const insetTop = inset.map(([x, y]) => iso([x, y, z + height], projection));
+        bevel = runsOf(facing, true)
+            .map((run) => pathOf([top[run[0]], ...run.slice(1, -1).map((index) => insetTop[index]), top[run[run.length - 1]]]))
+            .join("");
+    }
+    return {
+        fill,
+        outline: outline.join(""),
+        crease: crease.join(""),
+        top: pathOf(oriented(top), true),
+        shades: buckets.map((paths) => paths.join("")),
+        bevel,
+    };
+}
+const ringOf = (plan, steps = 8) => roundedPlan(plan, steps);
+function slabOf(plan, z, height, projection, steps = 8, bevel = 0) {
+    return extrude(ringOf(plan, steps), z, height, projection, { convex: true, bevel });
+}
+function circleRing(cx, cy, radius, steps = 40) {
+    return Array.from({ length: steps }, (_, step) => {
+        const angle = (step / steps) * Math.PI * 2;
+        return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
+    });
+}
+function cylinder(cx, cy, radius, z, height, projection, steps = 32, bevel = 0) {
+    return extrude(circleRing(cx, cy, radius, steps), z, height, projection, { convex: true, bevel });
+}
+const insetPlan = ({ x, y, w, d, r }, by) => ({ x: x + by, y: y + by, w: w - by * 2, d: d - by * 2, r: Math.max(0, r - by) });
+function onTop(points, z, projection, closed = false) {
+    return pathOf(points.map(([x, y]) => iso([x, y, z], projection)), closed);
+}
+const planOutline = (plan, z, projection, steps = 8) => onTop(ringOf(plan, steps), z, projection, true);
+const lineOnTop = (from, to, z, projection) => onTop([from, to], z, projection);
+const segment = (from, to, projection) => pathOf([iso(from, projection), iso(to, projection)]);
+const rise = (at, from, to, projection) => segment([at[0], at[1], from], [at[0], at[1], to], projection);
+const ring = (cx, cy, radius, z, projection, steps = 40) => onTop(circleRing(cx, cy, radius, steps), z, projection, true);
+const pointsAt = (points, projection) => points.map((point) => iso(point, projection));
+function dotGrid(x, y, columns, rows, gap, z, projection) {
+    const dots = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++)
+            dots.push(iso([x + column * gap, y + row * gap, z], projection));
+    }
+    return dots;
+}
+function corners({ x, y, w, d }, inset = 0) {
+    return [
+        [x + inset, y + inset],
+        [x + w - inset, y + inset],
+        [x + inset, y + d - inset],
+        [x + w - inset, y + d - inset],
+    ];
+}
+function boxCorners({ x, y, w, d }, z0, z1) {
+    const out = [];
+    for (const px of [x, x + w])
+        for (const py of [y, y + d])
+            for (const z of [z0, z1])
+                out.push([px, py, z]);
+    return out;
+}
+function knurl(cx, cy, radius, z0, z1, count, projection, inset = 0.4) {
+    const [vx, vy] = towardViewer(projection);
+    const lines = [];
+    for (let index = 0; index < count; index++) {
+        const angle = (index / count) * Math.PI * 2;
+        const nx = Math.cos(angle);
+        const ny = Math.sin(angle);
+        if (nx * vx + ny * vy < 0.15)
+            continue;
+        lines.push(segment([cx + radius * nx, cy + radius * ny, z0 + inset], [cx + radius * nx, cy + radius * ny, z1 - inset], projection));
+    }
+    return lines.join("");
+}
+function sideArc(cx, cy, radius, z, projection, steps = 24) {
+    const [vx, vy] = towardViewer(projection);
+    const facing = Math.atan2(vy, vx);
+    const points = [];
+    for (let step = 0; step <= steps; step++) {
+        const angle = facing - Math.PI / 2 + (step / steps) * Math.PI;
+        points.push(iso([cx + radius * Math.cos(angle), cy + radius * Math.sin(angle), z], projection));
+    }
+    return pathOf(points);
+}
+function ringSeam(ring, z, projection) {
+    const count = ring.length;
+    const counter = signedArea(ring) > 0;
+    const [vx, vy] = towardViewer(projection);
+    const facing = ring.map(([ax, ay], index) => {
+        const [bx, by] = ring[(index + 1) % count];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const [nx, ny] = counter ? [dy, -dx] : [-dy, dx];
+        return nx * vx + ny * vy > 1e-9;
+    });
+    return runsOf(facing, true).map((run) => pathOf(run.map((index) => iso([ring[index][0], ring[index][1], z], projection)))).join("");
+}
+const sideSeam = (plan, z, projection, steps = 8) => ringSeam(ringOf(plan, steps), z, projection);
+function sideRing(center, radius, axis, projection, steps = 20) {
+    const [px, py, pz] = center;
+    const points = [];
+    for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        points.push(iso(axis === "x" ? [px, py + u, pz + v] : [px + u, py, pz + v], projection));
+    }
+    return pathOf(points, true);
+}
+function coil(from, to, center, radius, turns, axis, projection, perTurn = 16) {
+    const count = Math.max(1, Math.round(turns * perTurn));
+    const back = [];
+    const front = [];
+    let run = [];
+    let near = null;
+    for (let index = 0; index <= count; index++) {
+        const share = index / count;
+        const angle = share * turns * Math.PI * 2;
+        const u = radius * Math.cos(angle);
+        const v = radius * Math.sin(angle);
+        const along = from + (to - from) * share;
+        const point = axis === "x" ? [along, center[0] + u, center[1] + v] : [center[0] + u, along, center[1] + v];
+        const normal = axis === "x" ? [0, Math.cos(angle), Math.sin(angle)] : [Math.cos(angle), 0, Math.sin(angle)];
+        const facing = depthOf(normal, projection) > 0;
+        const flat = iso(point, projection);
+        if (near === null)
+            near = facing;
+        if (facing !== near) {
+            run.push(flat);
+            (near ? front : back).push(pathOf(run));
+            run = [flat];
+            near = facing;
+            continue;
+        }
+        run.push(flat);
+    }
+    if (run.length > 1)
+        (near ? front : back).push(pathOf(run));
+    return { back: back.join(""), front: front.join("") };
+}
+function topTicks(from, to, step, every, edge, z, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, edge] : [edge, at];
+        const b = axis === "x" ? [at, edge + length] : [edge + length, at];
+        (big ? major : minor).push(lineOnTop(a, b, z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function sideTicks(from, to, step, every, face, top, lengths, projection, axis = "x") {
+    const minor = [];
+    const major = [];
+    const first = Math.ceil(from / step) * step;
+    for (let at = first, index = Math.round(first / step); at <= to + 1e-9; at += step, index++) {
+        const big = index % every === 0;
+        const length = big ? lengths[1] : lengths[0];
+        const a = axis === "x" ? [at, face, top] : [face, at, top];
+        const b = axis === "x" ? [at, face, top - length] : [face, at, top - length];
+        (big ? major : minor).push(segment(a, b, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+function radialTicks(cx, cy, radius, count, every, z, lengths, projection, from = 0, span = Math.PI * 2) {
+    const minor = [];
+    const major = [];
+    const closed = Math.abs(span - Math.PI * 2) < 1e-9;
+    const steps = closed ? count : count + 1;
+    for (let index = 0; index < steps; index++) {
+        const angle = from + (index / count) * span;
+        const big = index % every === 0;
+        const inner = radius - (big ? lengths[1] : lengths[0]);
+        const sx = Math.sin(angle);
+        const sy = -Math.cos(angle);
+        (big ? major : minor).push(lineOnTop([cx + sx * inner, cy + sy * inner], [cx + sx * radius, cy + sy * radius], z, projection));
+    }
+    return { minor: minor.join(""), major: major.join("") };
+}
+const haloOf = (plan, z, height, projection) => slabOf(plan, z, height, projection).fill;
+function axisVector(projection, [dx, dy, dz]) {
+    const origin = iso([0, 0, 0], projection);
+    const moved = iso([dx, dy, dz], projection);
+    return [moved[0] - origin[0], moved[1] - origin[1]];
+}
+const fine = (value) => Math.round(value * 100) / 100;
+function translateAlong(projection, by) {
+    const [x, y] = axisVector(projection, by);
+    return `translate(${fine(x)} ${fine(y)})`;
+}
+const thousandth = (value) => Math.round(value * 1000) / 1000;
+function axesAt(at, z, projection) {
+    const origin = iso([at[0], at[1], z], projection);
+    const along = (point) => {
+        const [px, py] = iso(point, projection);
+        return [px - origin[0], py - origin[1]];
+    };
+    return { origin, x: along([at[0] + 1, at[1], z]), y: along([at[0], at[1] + 1, z]), z: along([at[0], at[1], z + 1]) };
+}
+const matrixOf = (u, v, origin) => `matrix(${thousandth(u[0])} ${thousandth(u[1])} ${thousandth(v[0])} ${thousandth(v[1])} ${thousandth(origin[0])} ${thousandth(origin[1])})`;
+function holdStill(element, [dx, dy]) {
+    const text = dx || dy ? `translate(${-dx} ${-dy})` : "";
+    element.querySelectorAll("[data-hold]").forEach((node) => (text ? node.setAttribute("transform", text) : node.removeAttribute("transform")));
+}
+function topMatrix(at, z, projection, along = "x") {
+    const { origin, x, y } = axesAt(at, z, projection);
+    return along === "x" ? matrixOf(x, y, origin) : matrixOf([-y[0], -y[1]], x, origin);
+}
+function sideMatrix(at, z, projection, face) {
+    const { origin, x, y, z: up } = axesAt(at, z, projection);
+    const down = [-up[0], -up[1]];
+    return face === "left" ? matrixOf(x, down, origin) : matrixOf([-y[0], -y[1]], down, origin);
+}
+function screenRise(height, projection) {
+    const { cosE, k } = cameraOf(projection);
+    return height * cosE * k;
+}
+function fitProjection(points, width, height, { pad = 24, headroom = 0, azimuth = AZIMUTH, elevation = ELEVATION } = {}) {
+    const unit = { origin: [0, 0], scale: 1, azimuth, elevation };
+    const flat = points.map((point) => iso(point, unit));
+    const xs = flat.map(([x]) => x);
+    const ys = flat.map(([, y]) => y);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const up = Math.min(...ys);
+    const down = Math.max(...ys);
+    const scale = Math.min((width - pad * 2) / (right - left), (height - pad * 2 - headroom) / (down - up));
+    return {
+        origin: [width / 2 - ((left + right) / 2) * scale, headroom + (height - headroom) / 2 - ((up + down) / 2) * scale],
+        scale,
+        azimuth,
+        elevation,
+    };
+}
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const attrs = (pairs) => Object.entries(pairs)
+    .filter(([, value]) => value !== undefined && value !== false)
+    .map(([key, value]) => ` ${key}="${escape(String(value))}"`)
+    .join("");
+function solidSvg(paths, { tone = "hi", crease = "faint", halo = false, lit = false, flat = false, className, inner = "" } = {}) {
+    const parts = [];
+    if (halo)
+        parts.push(`<path class="iso-halo" d="${paths.fill}"/>`);
+    parts.push(`<path class="iso-fill" d="${paths.fill}"/>`);
+    if (!flat) {
+        paths.shades.forEach((d, shade) => {
+            if (d)
+                parts.push(`<path class="iso-shade" data-shade="${shade}" d="${d}"/>`);
+        });
+        parts.push(`<path class="iso-top" d="${paths.top}"/>`);
+    }
+    if (crease !== "none" && paths.crease)
+        parts.push(`<path class="iso-line iso-crease" data-tone="${crease}" d="${paths.crease}"/>`);
+    if (crease !== "none" && paths.bevel)
+        parts.push(`<path class="iso-line iso-bevel" data-tone="${crease}" d="${paths.bevel}"/>`);
+    if (inner)
+        parts.push(inner);
+    parts.push(`<path class="iso-line iso-edge" data-tone="${tone}" d="${paths.outline}"/>`);
+    return `<g${attrs({ class: className ? `iso-solid ${className}` : "iso-solid", "data-lit": lit ? "" : undefined, "data-seamless": paths.seamless ? "" : undefined })}>${parts.join("")}</g>`;
+}
+function lineSvg(d, { tone = "lo", dotted = false, dashed = false, flow = false, className, free } = {}) {
+    if (!d)
+        return "";
+    return `<path${attrs({
+        class: className ? `iso-line ${className}` : "iso-line",
+        "data-tone": tone,
+        "data-free": free === true ? "" : free || undefined,
+        "data-dotted": dotted ? "" : undefined,
+        "data-dashed": dashed ? "" : undefined,
+        "data-flow": flow ? "" : undefined,
+        d,
+    })}/>`;
+}
+function dotsSvg(points, { size = 0.5, tone = "mid", pulse = false } = {}) {
+    const dots = points
+        .map(([x, y, alpha], index) => `<circle cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"${alpha !== undefined && alpha < 1 ? ` fill-opacity="${Math.max(0, alpha).toFixed(2)}"` : ""}${pulse ? ` data-pulse="" style="--pulse-at:${(index * 137) % 1600}ms"` : ""}/>`)
+        .join("");
+    return `<g class="iso-dots" data-tone="${tone}">${dots}</g>`;
+}
+function fadedSvg(list, style = {}) {
+    const groups = new Map();
+    for (const entry of list) {
+        const [d, alpha] = Array.isArray(entry) ? entry : [entry.d, entry.alpha];
+        if (!d || !(alpha > 0.02))
+            continue;
+        const level = Math.min(1, Math.round(alpha * 20) / 20);
+        groups.set(level, (groups.get(level) ?? "") + d);
+    }
+    return [...groups].map(([alpha, d]) => (alpha >= 1 ? lineSvg(d, style) : `<g opacity="${alpha.toFixed(2)}">${lineSvg(d, style)}</g>`)).join("");
+}
+function fadeLineSvg(points, { fade = [0, 0], tone = "lo", className, stops = 6 } = {}) {
+    if (points.length < 2)
+        return "";
+    const ease = (t) => t * t * (3 - 2 * t);
+    const hashOf = (text) => {
+        let hash = 2166136261;
+        for (let index = 0; index < text.length; index++)
+            hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
+        return (hash >>> 0).toString(36);
+    };
+    const lengths = [0];
+    for (let index = 1; index < points.length; index++)
+        lengths.push(lengths[index - 1] + Math.hypot(points[index][0] - points[index - 1][0], points[index][1] - points[index - 1][1]));
+    const at = (length) => {
+        let index = 1;
+        while (index < points.length - 1 && lengths[index] < length)
+            index++;
+        const span = lengths[index] - lengths[index - 1] || 1;
+        const t = Math.max(0, Math.min(1, (length - lengths[index - 1]) / span));
+        return [points[index - 1][0] + (points[index][0] - points[index - 1][0]) * t, points[index - 1][1] + (points[index][1] - points[index - 1][1]) * t];
+    };
+    const pieceOf = (from, to) => [at(from), ...points.filter((_, index) => lengths[index] > from + 1e-6 && lengths[index] < to - 1e-6), at(to)];
+    const total = lengths[lengths.length - 1];
+    if (total < 1e-6)
+        return "";
+    let [start, end] = Array.isArray(fade) ? fade : [fade, fade];
+    if (start + end > total) {
+        const share = total / (start + end);
+        start *= share;
+        end *= share;
+    }
+    const paint = `var(--anatomy-${tone})`;
+    const ramp = (piece, rising) => {
+        const d = pathOf(piece);
+        const [x1, y1] = piece[0];
+        const [x2, y2] = piece[piece.length - 1];
+        const id = `iso-fade-${hashOf(`${d}|${tone}|${rising}`)}`;
+        const marks = Array.from({ length: stops + 1 }, (_, index) => {
+            const t = index / stops;
+            const alpha = ease(rising ? t : 1 - t);
+            return `<stop offset="${t.toFixed(3)}" stop-opacity="${alpha.toFixed(3)}" style="stop-color:${paint}"/>`;
+        }).join("");
+        const gradient = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${tenth(x1)}" y1="${tenth(y1)}" x2="${tenth(x2)}" y2="${tenth(y2)}">${marks}</linearGradient>`;
+        return `<defs>${gradient}</defs><path${attrs({ class: className ? `iso-line ${className}` : "iso-line", "data-tone": tone, "data-free": rising ? "start" : "end", d, style: `stroke:url(#${id})` })}/>`;
+    };
+    const parts = [];
+    if (start > 0.05)
+        parts.push(ramp(pieceOf(0, start), true));
+    if (total - end - start > 0.05)
+        parts.push(lineSvg(pathOf(pieceOf(start, total - end)), { tone, className }));
+    if (end > 0.05)
+        parts.push(ramp(pieceOf(total - end, total), false));
+    return `<g class="iso-fade">${parts.join("")}</g>`;
+}
+function wireSvg(from, to, { via = [], tone = "lo", dotted = false, dashed = false, flow = false, ends = "both", size = 1.2 } = {}) {
+    const d = pathOf([from, ...via, to]);
+    const end = ([x, y]) => `<circle class="iso-wire-end" cx="${tenth(x)}" cy="${tenth(y)}" r="${size}"/>`;
+    return `<g class="iso-wire" data-tone="${tone}">${lineSvg(d, { tone, dotted, dashed, flow })}${ends === "both" || ends === "from" ? end(from) : ""}${ends === "both" || ends === "to" ? end(to) : ""}</g>`;
+}
+function faceTextSvg(transform, text, { size = 3, tone = "mid", anchor = "start" } = {}) {
+    return `<text class="iso-face-text" data-tone="${tone}" transform="${transform}" font-size="${size}" text-anchor="${anchor}">${escape(text)}</text>`;
+}
+function groupSvg(children, extra = {}) {
+    return `<g${attrs(extra)}>${Array.isArray(children) ? children.join("") : children}</g>`;
+}
+function figureSvg({ width, height, label, body, standalone = false, className }) {
+    const style = standalone ? `<style>${ISO_CSS}</style>` : "";
+    return `<svg${attrs({
+        xmlns: "http://www.w3.org/2000/svg",
+        class: `iso-svg${standalone ? " iso" : ""}${className ? ` ${className}` : ""}`,
+        "data-theme": standalone || undefined,
+        viewBox: `0 0 ${width} ${height}`,
+        role: "img",
+        "aria-label": label,
+    })}>${style}${Array.isArray(body) ? body.join("") : body}</svg>`;
+}
+function swatchSvg(mark) {
+    if (mark === "raised" || mark === "flat" || mark === "lit") {
+        const body = mark === "flat" ? "M2 6.5 8 3.5 14 6.5 8 9.5Z" : "M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z";
+        const crease = mark === "flat" ? "" : `<path class="iso-swatch-crease" d="M2 4.5 8 7.5 14 4.5"/>`;
+        return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="${body}"/>${crease}</svg>`;
+    }
+    return `<svg class="iso-swatch" data-mark="${mark}" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13"/></svg>`;
+}
+function plateHtml({ fig, title, hint, readout = "", keys = [], caption, body }) {
+    const corner = (name, text, extra = "") => `<span class="iso-plate-corner" data-corner="${name}"${extra}>${escape(text)}</span>`;
+    const legend = keys.length || caption
+        ? `<figcaption class="iso-legend">${keys.length ? `<span class="iso-keys">${keys.map((key) => `<span class="iso-key">${swatchSvg(key.mark)}${escape(key.label)}</span>`).join("")}</span>` : ""}${caption ? `<span class="iso-caption">${escape(caption)}</span>` : ""}</figcaption>`
+        : "";
+    return `<figure class="iso-figure"><div class="iso-plate"><div class="iso-plate-corners" aria-hidden="true">${corner("fig", fig)}${title ? corner("title", title) : ""}${hint ? corner("hint", hint) : ""}${corner("readout", readout, " data-readout")}</div>${body}</div>${legend}</figure>`;
+}
+function pageHtml({ title, theme = "dark", body, script = "", width = 650 }) {
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)}</title><style>${ISO_CSS}${PAGE_CSS.replace("__WIDTH__", String(width))}</style></head><body class="iso" data-theme="${theme}"><main class="iso-page">${body}</main>${script ? `<script type="module">${script.replace(/<\/(script)/gi, "<\\/$1")}<\/script>` : ""}</body></html>`;
+}
+const PAGE_CSS = `
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.iso-page{width:min(__WIDTH__px,100% - 32px);margin:64px auto 96px}
+`;
+const ISO_CSS = `
+.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+`;
+
+return{AZIMUTH,ELEVATION,SHADES,cameraOf,iso,towardViewer,depthOf,pathOf,joinPaths,roundedPlan,extrude,ringOf,slabOf,circleRing,cylinder,insetPlan,onTop,planOutline,lineOnTop,segment,rise,ring,pointsAt,dotGrid,corners,boxCorners,knurl,sideArc,ringSeam,sideSeam,sideRing,coil,topTicks,sideTicks,radialTicks,haloOf,axisVector,translateAlong,holdStill,topMatrix,sideMatrix,screenRise,fitProjection,solidSvg,lineSvg,dotsSvg,fadedSvg,fadeLineSvg,wireSvg,faceTextSvg,groupSvg,figureSvg,plateHtml,pageHtml,ISO_CSS}})();
+</script>
+<script>
+/* ARCHITECTURE FIGURES: interactive isometric figures (Anatomy kit, object K) shown in the "Figuras" sub-tab of Arquitectura.
+   Each entry: id, nav (button label), build() -> { html, mount(root) -> { stop() } }.
+   Every number in a readout comes from the same small model that moves the parts. */
+const FIGS=[];
+const figStill=matchMedia("(prefers-reduced-motion: reduce)");
+const figClamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const figEase=u=>u*u*(3-2*u);
+/* Frame loop for the visible figure; step(dt) runs every frame until stop() */
+function figLoop(step){
+  let raf=0,last=0,alive=true;
+  const tick=now=>{if(!alive)return;const dt=last?Math.min((now-last)/1000,1/30):1/60;last=now;step(dt);raf=requestAnimationFrame(tick)};
+  raf=requestAnimationFrame(tick);
+  return{stop(){alive=false;cancelAnimationFrame(raf)}}}
+/* Drawing helpers bound to one projection: solids, lines, dots, polygons on any face, and the shared bench parts */
+function figKit(P){
+  const k=K,at=p=>k.iso(p,P),S=(p,st)=>k.solidSvg(p,st),L=(d,st)=>k.lineSvg(d,st),D=(pts,st)=>k.dotsSvg(pts,st);
+  const box=(pl,z,h,o={})=>S(k.slabOf(pl,z,h,P,o.steps||5,o.bevel||0),{tone:o.tone||"mid",lit:o.lit,crease:o.crease});
+  const cyl=(x,y,r,z,h,o={})=>S(k.cylinder(x,y,r,z,h,P,o.steps||28,o.bevel||0),{tone:o.tone||"mid",lit:o.lit,crease:o.crease});
+  const poly=(pts,closed=true)=>k.pathOf(pts.map(at),closed);
+  const byDepth=pts=>[...pts].sort((a,b)=>k.depthOf([a[0],a[1],0],P)-k.depthOf([b[0],b[1],0],P));
+  /* Bench: halo, four feet, bevelled plate, inset groove and corner screws */
+  const base=(pl,ph,fh)=>{
+    const o=[`<path class="iso-halo" d="${k.haloOf(pl,-ph-fh,ph,P)}"/>`];
+    byDepth(k.corners(pl,22)).forEach(([x,y])=>o.push(cyl(x,y,7,-ph-fh,1.6,{tone:"lo"}),cyl(x,y,5.4,-ph-fh+1.6,fh-1.6)));
+    o.push(S(k.slabOf(pl,-ph,ph,P,8,1.6),{tone:"mid"}),L(k.planOutline(k.insetPlan(pl,5),0,P),{tone:"lo"}));
+    const sc=k.corners(pl,10);
+    o.push(L(sc.map(([x,y])=>k.ring(x,y,2.2,0,P,16)).join(""),{tone:"lo"}),D(sc.map(([x,y])=>at([x,y,0])),{size:.5}));
+    return o.join("")};
+  /* Ruler strip lying on the plate, ticks hanging from its edge */
+  const ruler=st=>{
+    const t=k.topTicks(st.x+4,st.x+st.w-4,4,5,st.y+.8,.6,[2,3.6],P);
+    return S(k.slabOf(st,0,.6,P,3),{tone:"lo",crease:"none"})+L(t.minor,{tone:"lo"})+L(t.major,{tone:"mid"})+
+      D([at([st.x+2,st.y+3.5,.6]),at([st.x+st.w-2,st.y+3.5,.6])],{size:.45})};
+  /* Machine body: bevelled box with an inset seam and four screws on top */
+  const body=(pl,z,h,o={})=>box(pl,z,h,{bevel:1,...o})+L(k.planOutline(k.insetPlan(pl,4),z+h,P),{tone:"faint"})+
+    D(k.corners(pl,7).map(([x,y])=>at([x,y,z+h])),{size:.45});
+  /* Round gauge lying on the plate: knurled rim, 50 ticks, hub; the needle is drawn by needleAt() */
+  const gauge=(x,y,r,h)=>{
+    const t=k.radialTicks(x,y,r-2.5,50,5,h,[1.1,2.4],P);
+    return cyl(x,y,r,0,h,{steps:56,bevel:.8,tone:"hi",crease:"lo"})+L(k.knurl(x,y,r,h-3,h,60,P,.3),{tone:"lo"})+
+      L(k.ring(x,y,r-1.8,h,P,56),{tone:"lo"})+L(t.minor,{tone:"lo"})+L(t.major,{tone:"mid"})+L(k.ring(x,y,1.4,h,P,16),{tone:"mid"})};
+  const needleAt=(x,y,r,h,turn)=>{const a=turn*Math.PI*2;
+    return k.lineOnTop([x-Math.sin(a)*2.6,y+Math.cos(a)*2.6],[x+Math.sin(a)*(r-3.4),y-Math.cos(a)*(r-3.4)],h+.2,P)};
+  return{k,P,at,S,L,D,box,cyl,poly,byDepth,base,ruler,body,gauge,needleAt}}
+/* Card around a figure: Fig n, title, hint and live readout in the corners; keys and caption below */
+const figPlate=(o,svg)=>K.plateHtml({fig:o.fig,title:o.title,hint:o.hint,readout:o.readout,keys:o.keys,caption:o.caption,
+  body:`<div class="iso-stage" tabindex="0" role="img" aria-label="${o.label}">${svg}</div>`});
+
+/* Point at share u (0..1) along a polyline, measured by length */
+const figAlong=(pts,u)=>{const len=pts.slice(1).map((p,i)=>Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1],(p[2]||0)-(pts[i][2]||0))),tot=len.reduce((a,b)=>a+b,0);
+  let d=figClamp(u,0,1)*tot;for(let i=0;i<len.length;i++){if(d<=len[i]||i===len.length-1){const f=len[i]?figClamp(d/len[i],0,1):0,a=pts[i],b=pts[i+1];
+    return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,(a[2]||0)+((b[2]||0)-(a[2]||0))*f]}d-=len[i]}};
+/* Fig 1 · System overview: a front-facing technical diagram (layers as containers, components as boxes, protocol and
+   default port on each connection) with small isometric icons for the devices, the servers and the database.
+   Instance names follow SAP's current terms: ASCS (central services), PAS (primary application server) and AAS
+   (additional application server). One dialog step travels the real path. Reference step of 1000 ms split by SAP's
+   official rules of thumb (Response Times: Rules of Thumb): wait time under 1 %, load time under 10 %, CPU time about
+   40 % and database time about 40 % of an average dialog response time of about 1 second. */
+FIGS.push({id:"general",nav:"Vista general",build(){
+  const W=780,H=520,k=K;
+  const box=(x,y,w,h,t,s)=>`<g class="td-box"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="td-t" x="${x+w/2}" y="${y+h/2+(s?-2:4)}">${t}</text>${s?`<text class="td-s" x="${x+w/2}" y="${y+h/2+10}">${s}</text>`:""}</g>`;
+  const cont=(x,y,w,h,t)=>`<rect class="td-cont" x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/>`+(t?`<text class="td-c" x="${x+10}" y="${y+16}">${t}</text>`:"");
+  const card=(x,y,w,h)=>`<rect class="td-card" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>`;
+  const head=(x,y,t,s,anchor)=>`<text class="td-t" x="${x}" y="${y}" style="text-anchor:${anchor||"start"};font-size:12.5px">${t}</text><text class="td-s" x="${x}" y="${y+13}" style="text-anchor:${anchor||"start"}">${s}</text>`;
+  const link=(pts,label,lx,ly,dash,anchor)=>`<path class="td-a${dash?" td-d":""}" d="M${pts.map(p=>p.join(",")).join("L")}" marker-end="url(#tdb)"/>`+
+    (label?`<text class="td-l" x="${lx}" y="${ly}"${anchor?` text-anchor="${anchor}"`:""}>${label}</text>`:"");
+  /* Isometric icon drawn with the kit inside a w x h cell placed at (x, y) */
+  const icon=(x,y,w,h,pts,draw)=>{const P=k.fitProjection(pts,w,h,{pad:3});return `<g transform="translate(${x} ${y})">${draw(figKit(P))}</g>`};
+  const pcIcon=(x,y)=>icon(x,y,76,62,[[-20,-6,0],[20,-6,0],[-20,20,0],[20,20,0],[-18,-3,34],[18,-3,34]],({box:b,cyl,poly,L,D,k,P})=>
+    b({x:-20,y:-6,w:40,d:26,r:2},0,2,{bevel:.3})+cyl(0,0,4,2,1.2)+cyl(0,0,1.8,3.2,4,{crease:"none"})+b({x:-18,y:-3,w:36,d:6,r:1.4},7.2,26,{bevel:.4,tone:"hi"})+
+    L(poly([[-15.5,3,10],[15.5,3,10],[15.5,3,30.4],[-15.5,3,30.4]]),{tone:"mid"})+
+    `<path data-part="screen" class="fg-glow" d="${poly([[-14.5,3,11],[14.5,3,11],[14.5,3,29.4],[-14.5,3,29.4]])}"/>`+
+    b({x:-16,y:8,w:32,d:9,r:1},2,1.6)+D(k.dotGrid(-13.5,10,8,2,3.6,3.6,P),{size:.3}));
+  const lapIcon=(x,y)=>icon(x,y,70,54,[[-18,-10,0],[18,-10,0],[-18,12,0],[18,12,0],[-18,-10,23],[18,-10,23]],({box:b,poly,L,D,k,P})=>
+    b({x:-18,y:-10,w:36,d:22,r:1.6},0,1.8,{bevel:.3})+D(k.dotGrid(-14.5,-2,8,3,3.8,1.8,P),{size:.3})+b({x:-18,y:-10,w:36,d:2,r:.8},1.8,21,{bevel:.3,tone:"hi"})+
+    L(poly([[-15.5,-8,4],[15.5,-8,4],[15.5,-8,20.6],[-15.5,-8,20.6]]),{tone:"mid"}));
+  const srvIcon=(x,y)=>icon(x,y,62,62,[[-13,-13,0],[13,-13,0],[-13,13,0],[13,13,0],[-13,-13,40],[13,13,40]],({box:b,poly,L,D,at,k,P})=>
+    b({x:-13,y:-13,w:26,d:26,r:2},0,40,{bevel:.6,tone:"hi"})+L(k.planOutline({x:-10,y:-10,w:20,d:20,r:1.4},40,P),{tone:"faint"})+
+    L([10,20,30].map(z=>poly([[-13,13,z],[13,13,z]],false)+poly([[13,-13,z],[13,13,z]],false)).join(""),{tone:"lo"})+
+    D([5,15,25,35].map(z=>at([-9,13,z])),{size:.5,tone:"hi"})+D([15,25,35].flatMap(z=>[at([13,-6,z]),at([13,0,z]),at([13,6,z])]),{size:.35,tone:"lo"}));
+  const dbIcon=(x,y)=>icon(x,y,78,76,[[-22,-22,0],[22,-22,0],[-22,22,0],[22,22,0],[-22,-22,31],[22,22,31]],({cyl,L,k,P})=>
+    [0,11,22].map(z=>cyl(0,0,22,z,9,{steps:44,bevel:.5,tone:"hi"})+L(k.sideArc(0,0,22,z+4.6,P,30),{tone:"faint"})).join("")+L(k.ring(0,0,17,31,P,40),{tone:"faint"}));
+  /* Application instance card: title, isometric server, entry components and its work processes */
+  const WPS=["DIA","DIA","DIA","DIA","BTC","UPD","UP2","SPO"];
+  const instance=(x,name,sub,nn,live)=>card(x,194,256,184)+head(x+12,216,name,sub)+srvIcon(x+186,196)+
+    box(x+10,268,78,30,"Dispatcher","32"+nn)+box(x+94,268,62,30,"ICM","443"+nn)+box(x+162,268,84,30,"Gateway","33"+nn)+
+    WPS.map((n,i)=>{const wx=x+10+i*30,on=live&&i===0;
+      return `<rect class="td-wp${n==="DIA"?"":" o"}" x="${wx}" y="312" width="26" height="26" rx="3.5"/>${on?`<rect class="td-fill" data-part="busy" x="${wx}" y="312" width="26" height="26" rx="3.5" style="opacity:0"/>`:""}<text class="td-wt" x="${wx+13}" y="328.5" style="font-size:7.5px">${n}</text>`}).join("")+
+    `<text class="td-s" x="${x+10}" y="356" style="text-anchor:start">work processes · solo ellos hablan con la base</text>`;
+  const svg=`<svg class="td-svg iso-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagrama general de un sistema SAP en tres capas: presentación con SAP GUI y navegador, aplicación con la instancia ASCS y las instancias PAS y AAS, y la base de datos SAP HANA.">`+
+    `<defs><marker id="tdb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1L10,5L0,9z" class="td-m"/></marker></defs>`+
+    cont(20,10,740,104,"Capa de presentación")+pcIcon(327,22)+head(411,50,"SAP GUI","PC del usuario")+lapIcon(585,24)+head(577,50,"Navegador","Fiori · Web GUI","end")+
+    box(545,120,150,28,"SAP Web Dispatcher","entrada y balanceo web")+
+    cont(20,170,740,222,"Capa de aplicación · AS ABAP")+
+    card(34,194,168,184)+head(46,216,"ASCS","servicios centrales")+srvIcon(132,196)+box(44,268,148,34,"Message server","36NN · uno por sistema")+box(44,312,148,34,"Enqueue server","bloqueos lógicos")+
+    instance(216,"PAS · instancia 00","primary application server","00",true)+instance(486,"AAS · instancia 01","additional application server","01",false)+
+    cont(20,404,740,104,"Capa de base de datos")+dbIcon(322,420)+head(410,452,"SAP HANA","una base para todo el sistema")+
+    box(552,420,196,34,"Index server","ejecuta SQL · datos en memoria")+box(552,462,196,34,"Data volume · Log volume","persistencia en disco")+
+    link([[365,86],[365,193]],"DIAG · 32NN",371,152)+link([[327,52],[118,52],[118,193]],"grupo de logon · 36NN",124,152,true)+
+    link([[620,80],[620,119]],"HTTPS",626,104)+link([[620,148],[620,193]],"443NN",626,164)+link([[545,134],[448,134],[448,193]])+
+    link([[216,329],[193,329]],"",0,0,true)+
+    link([[365,378],[365,419]],"SQL",371,400)+link([[620,378],[620,396],[386,396],[386,419]])+
+    `<circle data-part="pk" class="fg-pk" r="4.2"/></svg>`;
+  /* Real path of one dialog step: SAP GUI > dispatcher of the PAS > a dialog work process > database and back */
+  const T=[365,70],DSP=[265,283],WPP=[239,325],DBP=[365,440],R_TD=[T,[365,250],[265,250],[265,268]],R_DW=[DSP,[239,300],WPP],
+    R_WB=[WPP,[239,366],[365,366],DBP],R_WT=[WPP,[239,300],DSP,[265,250],[365,250],T];
+  const hold=p=>()=>p,run=(r,back)=>u=>figAlong(r,back?1-figEase(u):figEase(u));
+  /* [seconds on screen, position(u), ms from, ms to, label, flags: g screen glow, b work process busy] */
+  const SEG=[[.9,hold(T),0,0,"SAP GUI · el usuario envía","g"],[1.3,run(R_TD),0,0,"DIAG → dispatcher del PAS · no cuenta",""],
+    [.6,hold(DSP),0,10,"Cola del dispatcher · espera",""],[.6,run(R_DW),10,100,"Roll-in y carga del programa","b"],[.9,hold(WPP),100,300,"Work process DIA · ejecuta ABAP","b"],
+    [1,run(R_WB),300,400,"SQL → SAP HANA","b"],[1.1,hold(DBP),400,600,"Base de datos · lee y graba","b"],[1,run(R_WB,true),600,700,"Resultado → work process","b"],
+    [.9,hold(WPP),700,900,"Work process DIA · arma la respuesta","b"],[.6,hold(WPP),900,1000,"Roll-out y cierre del paso","b"],
+    [1.5,run(R_WT),1000,1000,"Respuesta → SAP GUI · no cuenta",""],[1.1,hold(T),1000,1000,"SAP GUI · pantalla lista","g"]];
+  const TOTAL=SEG.reduce((s,x)=>s+x[0],0);
+  const html=figPlate({fig:"Fig 1",title:"Vista general del sistema",hint:"Mové el mouse para recorrer el paso",readout:"SAP GUI · 0 / 1000 ms",
+    label:"Vista general de un sistema SAP y recorrido de una petición",
+    keys:[{mark:"lit",label:"La petición: un paso de diálogo de un usuario"},{mark:"blue",label:"Work process de diálogo ocupado con ese paso"},
+      {mark:"dashed",label:"Capas y consultas auxiliares: grupo de logon y bloqueos"}],
+    caption:"Un sistema SAP se reparte en tres capas. La de aplicación tiene una instancia de servicios centrales (ASCS, con el message server y el enqueue server), una instancia primaria (PAS) y, si hace falta más capacidad, instancias adicionales (AAS); todas usan la misma base de datos. SAP GUI entra por DIAG al dispatcher y, con grupos de logon, el message server reparte los usuarios entre instancias. El navegador entra por HTTPS, normalmente a través del SAP Web Dispatcher, que solo atiende tráfico web. El recorrido es un paso de diálogo de referencia de 1 segundo, según la regla práctica de la documentación de SAP: espera en la cola menor al 1 %, carga de programas menor al 10 %, procesamiento cerca del 40 % y base de datos cerca del 40 %. La red no cuenta dentro del tiempo de respuesta del servidor. NN es el número de instancia y los puertos son los valores por defecto."},svg);
+  return{html,mount(root){
+    const q=s=>root.querySelector(`[data-part="${s}"]`),pk=q("pk"),screen=q("screen"),busy=q("busy"),ro=root.querySelector("[data-readout]"),stage=root.querySelector(".iso-stage");
+    let t=0,target=0,touring=true,idle=0,glow=.12,on=0;
+    const loop=figLoop(dt=>{
+      if(touring)target=(target+dt)%TOTAL;
+      t=figStill.matches||touring?target:t+(target-t)*(1-Math.exp(-dt/.16));
+      let a=0,seg=SEG[SEG.length-1],u=1;for(const s of SEG){if(t<a+s[0]){seg=s;u=(t-a)/s[0];break}a+=s[0]}
+      const p=seg[1](u),f=v=>1-Math.exp(-dt/v);pk.setAttribute("cx",p[0].toFixed(1));pk.setAttribute("cy",p[1].toFixed(1));
+      on+=((seg[5]==="b"?.6:0)-on)*f(.12);busy.style.opacity=on.toFixed(2);
+      glow+=((seg[5]==="g"?.85:.12)-glow)*f(.2);screen.style.opacity=glow.toFixed(2);
+      const text=seg[4]+" · "+Math.round(seg[2]+(seg[3]-seg[2])*u)+" / 1000 ms";if(ro.textContent!==text)ro.textContent=text});
+    stage.onpointermove=e=>{const b=stage.getBoundingClientRect();touring=false;clearTimeout(idle);target=figClamp((e.clientX-b.left)/b.width,0,1)*TOTAL};
+    stage.onpointerleave=()=>{clearTimeout(idle);idle=setTimeout(()=>{touring=true},2200)};
+    stage.onkeydown=e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();touring=false;clearTimeout(idle);
+      let a=0;const mids=SEG.map(s=>{const v=a+s[0]/2;a+=s[0];return v}),i=mids.findIndex(v=>v>target-1e-6);
+      target=mids[figClamp((i<0?mids.length-1:i)+(e.key==="ArrowRight"?1:-1),0,mids.length-1)]};
+    return{stop(){loop.stop();clearTimeout(idle)}}}}}});
+/* Fig 2 · Application server as a flat technical diagram: real components, real containment (system > instance >
+   work processes), protocol and default port on every connection. The load model is kept: every active user sends
+   one dialog step each 10 s (think time of the SAP SD benchmark), a step holds a dialog work process for 1 s, and the
+   dispatcher queue follows the Erlang C formula (M/M/c) for the 6 dialog work processes. */
+FIGS.push({id:"servidor",nav:"Servidor de aplicación",build(){
+  const W=760,H=478,C=6,STEP=1,THINK=10,UMAX=66,WP=34;
+  const model=u=>{const a=u*STEP/THINK,rho=a/C;if(rho>=1)return{a:C,rho:1,wq:Infinity,lq:Infinity};
+    let sum=0,term=1;for(let i=0;i<C;i++){if(i)term*=a/i;sum+=term}
+    const top=term*a/C,pw=top/((1-rho)*sum+top),wq=pw*STEP/(C*(1-rho));return{a,rho,wq,lq:wq*u/THINK}};
+  /* Component box with a title and an optional second line; container with a caption; connection with a label */
+  const box=(x,y,w,h,t,s)=>`<g class="td-box"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="td-t" x="${x+w/2}" y="${y+h/2+(s?-2:4)}">${t}</text>${s?`<text class="td-s" x="${x+w/2}" y="${y+h/2+11}">${s}</text>`:""}</g>`;
+  const cont=(x,y,w,h,t)=>`<rect class="td-cont" x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/><text class="td-c" x="${x+10}" y="${y+16}">${t}</text>`;
+  const link=(pts,label,lx,ly,dash,anchor)=>`<path class="td-a${dash?" td-d":""}" d="M${pts.map(p=>p.join(",")).join("L")}" marker-end="url(#tda)"/>`+
+    (label?`<text class="td-l" x="${lx}" y="${ly}"${anchor?` text-anchor="${anchor}"`:""}>${label}</text>`:"");
+  const TYPES=[["DIA",6,232,"rdisp/wp_no_dia = 6"],["BTC",2,492,"wp_no_btc = 2"],["UPD",1,582,""],["UP2",1,622,"wp_no_vb = 1 · vb2 = 1 · spo = 1"],["SPO",1,662,""]];
+  const wps=TYPES.map(([n,c,x0,par])=>Array.from({length:c},(_,i)=>{const x=x0+i*40,dia=n==="DIA";
+    return `<g><rect class="td-wp${dia?"":" o"}" x="${x}" y="246" width="${WP}" height="${WP}" rx="4"/>${dia?`<rect class="td-fill" data-part="dia${i}" x="${x}" y="${246+WP}" width="${WP}" height="0" rx="4"/>`:""}<text class="td-wt" x="${x+WP/2}" y="267">${n}</text></g>`}).join("")+
+    `<text class="td-s" x="${x0+(c*40-6)/2}" y="295">${par}</text>`).join("");
+  const slots=Array.from({length:8},(_,i)=>`<rect class="td-slot" data-part="q${i}" x="${578+i*15}" y="194" width="11" height="12" rx="2"/>`).join("");
+  const svg=`<svg class="td-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagrama del sistema SAP: clientes, instancia de servicios centrales, instancia de aplicación con dispatcher, ICM, gateway, work processes y memoria, y la base de datos.">`+
+    `<defs><marker id="tda" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1L10,5L0,9z" class="td-m"/></marker></defs>`+
+    box(236,12,120,36,"SAP GUI","PC del usuario")+box(396,12,120,36,"Navegador","Fiori · Web GUI")+box(566,12,120,36,"Sistema externo","SAP o no SAP")+
+    cont(20,76,720,390,"Sistema SAP · un SID")+
+    cont(36,102,152,128,"Instancia ASCS")+box(46,126,132,42,"Message Server","uno por sistema · 36NN")+box(46,178,132,42,"Enqueue Server","tabla de bloqueos")+
+    `<rect class="td-cont" x="214" y="110" width="518" height="286" rx="9"/>`+cont(206,102,518,286,"Instancia de aplicación NN · puede haber varias")+
+    box(226,126,140,40,"Dispatcher","reparte el trabajo")+box(386,126,140,40,"ICM","HTTP · HTTPS · SMTP")+box(546,126,160,40,"Gateway","RFC")+
+    `<g class="td-box"><rect x="226" y="186" width="480" height="28" rx="6"/><text class="td-t" x="238" y="204" style="text-anchor:start">Cola de peticiones</text><text class="td-s" x="560" y="204" style="text-anchor:end">en espera</text></g>`+slots+
+    cont(226,228,480,74,"")+`<text class="td-c" x="236" y="241" style="font-size:8.5px">Work processes</text>`+wps+
+    box(226,316,230,48,"Memoria extendida (compartida)",`<tspan data-part="ctx">30</tspan> contextos de usuario`)+box(486,316,220,48,"Buffers","tablas · programas (PXA)")+
+    box(206,408,518,44,"Base de datos · SAP HANA","una por sistema; en ECC puede ser otra base")+
+    link([[296,48],[296,125]],"DIAG · 32NN",302,92)+link([[456,48],[456,125]],"HTTPS · 443NN",462,92)+link([[626,48],[626,125]],"RFC · 33NN",632,92)+
+    link([[236,30],[160,30],[160,125]],"grupo de logon · 36NN",154,66,true,"end")+
+    link([[296,166],[296,185]])+link([[456,166],[456,185]])+link([[626,166],[626,185]])+
+    link([[466,214],[466,227]],"el dispatcher asigna el primer work process libre",474,224)+
+    link([[471,302],[471,407]],"SQL",477,392)+link([[226,272],[198,272],[198,199],[179,199]],"bloqueos",194,286,true,"end")+
+    link([[340,302],[340,315]])+link([[596,302],[596,315]])+`</svg>`;
+  const html=figPlate({fig:"Fig 2",title:"Servidor de aplicación",hint:"Mové el mouse para cambiar la carga",readout:"30 usuarios · 3,0 de 6 DIA ocupados",
+    label:"Componentes de un sistema SAP y carga sobre los work processes",
+    keys:[{mark:"blue",label:"Work processes de diálogo ocupados y peticiones en espera"},
+      {mark:"dashed",label:"Contenedores (sistema, instancias) y consultas auxiliares (logon, bloqueos)"}],
+    caption:"Un sistema SAP (un SID) es una base de datos, una instancia de servicios centrales (ASCS) y una o más instancias de aplicación. Cada instancia tiene su dispatcher, su ICM, su gateway, su memoria y sus work processes, cuya cantidad por tipo se fija con parámetros de perfil. NN es el número de instancia y define los puertos por defecto. Modelo de carga: cada usuario activo envía un paso cada 10 segundos (benchmark SD de SAP) y cada paso ocupa un work process de diálogo durante 1 segundo; con 30 usuarios trabajan 3 de los 6 y cerca de 60 la cola crece sin límite. El contexto de cada usuario vive en la memoria compartida, por eso cualquier work process libre puede tomar su próximo paso."},svg);
+  return{html,mount(root){
+    const q=s=>root.querySelector(`[data-part="${s}"]`),ro=root.querySelector("[data-readout]"),stage=root.querySelector(".iso-stage"),
+      dia=Array.from({length:C},(_,i)=>q("dia"+i)),qs=Array.from({length:8},(_,i)=>q("q"+i)),ctx=q("ctx");
+    let u=30,target=30,touring=true,idle=0,clock=0;
+    const num=v=>v.toFixed(1).replace(".",",");
+    const loop=figLoop(dt=>{
+      if(touring){clock+=dt;target=36+27*Math.sin(clock*.45)}
+      u=figStill.matches?target:u+(target-u)*(1-Math.exp(-dt/.22));
+      const users=Math.round(u),m=model(users),waiting=Math.min(8,Math.round(m.lq));
+      dia.forEach((r,i)=>{const h=WP*figClamp(u*STEP/THINK-i,0,1);r.setAttribute("y",(246+WP-h).toFixed(1));r.setAttribute("height",h.toFixed(1))});
+      qs.forEach((r,i)=>r.classList.toggle("on",i<waiting));
+      if(ctx.textContent!==String(users))ctx.textContent=users;
+      const text=users+" usuarios · "+num(m.a)+" de 6 DIA ocupados · "+(isFinite(m.wq)?"espera "+Math.round(m.wq*1000)+" ms":"cola sin límite");
+      if(ro.textContent!==text)ro.textContent=text});
+    stage.onpointermove=e=>{const b=stage.getBoundingClientRect();touring=false;clearTimeout(idle);target=Math.round(figClamp((e.clientX-b.left)/b.width*1.2-.1,0,1)*UMAX)};
+    stage.onpointerleave=()=>{clearTimeout(idle);idle=setTimeout(()=>{touring=true;clock=Math.asin(figClamp((target-36)/27,-1,1))/.45},2200)};
+    stage.onkeydown=e=>{const d=e.key==="ArrowRight"?6:e.key==="ArrowLeft"?-6:0;if(!d)return;e.preventDefault();touring=false;clearTimeout(idle);target=figClamp(Math.round(target)+d,0,UMAX)};
+    return{stop(){loop.stop();clearTimeout(idle)}}}}}});
+/* Shared parts of the flat technical diagrams: component boxes, dashed containers, cards, headings, labelled
+   connections, and small isometric icons (PC, laptop, server, database) drawn with the kit inside a cell. */
+const TD={
+  box:(x,y,w,h,t,s,id)=>`<g class="td-box"${id?` data-part="${id}"`:""}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="td-t" x="${x+w/2}" y="${y+h/2+(s?-2:4)}">${t}</text>${s?`<text class="td-s" x="${x+w/2}" y="${y+h/2+10}">${s}</text>`:""}</g>`,
+  cont:(x,y,w,h,t)=>`<rect class="td-cont" x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/>`+(t?`<text class="td-c" x="${x+10}" y="${y+16}">${t}</text>`:""),
+  card:(x,y,w,h)=>`<rect class="td-card" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>`,
+  head:(x,y,t,s,anchor)=>`<text class="td-t" x="${x}" y="${y}" style="text-anchor:${anchor||"start"};font-size:12.5px">${t}</text><text class="td-s" x="${x}" y="${y+13}" style="text-anchor:${anchor||"start"}">${s}</text>`,
+  link:(pts,label,lx,ly,o={})=>`<path class="td-a${o.dash?" td-d":""}"${o.id?` data-part="${o.id}"`:""} d="M${pts.map(p=>p.join(",")).join("L")}" marker-end="url(#tdb)"/>`+
+    (label?`<text class="td-l" x="${lx}" y="${ly}"${o.anchor?` text-anchor="${o.anchor}"`:""}>${label}</text>`:""),
+  svg:(w,h,label,body)=>`<svg class="td-svg iso-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}"><defs><marker id="tdb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1L10,5L0,9z" class="td-m"/></marker></defs>${body}<circle data-part="pk" class="fg-pk" r="4.2" style="opacity:0"/></svg>`,
+  icon:(x,y,w,h,pts,draw)=>{const P=K.fitProjection(pts,w,h,{pad:3});return `<g transform="translate(${x} ${y})">${draw(figKit(P))}</g>`},
+  pc:(x,y)=>TD.icon(x,y,76,62,[[-20,-6,0],[20,-6,0],[-20,20,0],[20,20,0],[-18,-3,34],[18,-3,34]],({box:b,cyl,poly,L,D,k,P})=>
+    b({x:-20,y:-6,w:40,d:26,r:2},0,2,{bevel:.3})+cyl(0,0,4,2,1.2)+cyl(0,0,1.8,3.2,4,{crease:"none"})+b({x:-18,y:-3,w:36,d:6,r:1.4},7.2,26,{bevel:.4,tone:"hi"})+
+    L(poly([[-15.5,3,10],[15.5,3,10],[15.5,3,30.4],[-15.5,3,30.4]]),{tone:"mid"})+b({x:-16,y:8,w:32,d:9,r:1},2,1.6)+D(k.dotGrid(-13.5,10,8,2,3.6,3.6,P),{size:.3})),
+  lap:(x,y)=>TD.icon(x,y,70,54,[[-18,-10,0],[18,-10,0],[-18,12,0],[18,12,0],[-18,-10,23],[18,-10,23]],({box:b,poly,L,D,k,P})=>
+    b({x:-18,y:-10,w:36,d:22,r:1.6},0,1.8,{bevel:.3})+D(k.dotGrid(-14.5,-2,8,3,3.8,1.8,P),{size:.3})+b({x:-18,y:-10,w:36,d:2,r:.8},1.8,21,{bevel:.3,tone:"hi"})+
+    L(poly([[-15.5,-8,4],[15.5,-8,4],[15.5,-8,20.6],[-15.5,-8,20.6]]),{tone:"mid"})),
+  srv:(x,y)=>TD.icon(x,y,62,62,[[-13,-13,0],[13,-13,0],[-13,13,0],[13,13,0],[-13,-13,40],[13,13,40]],({box:b,poly,L,D,at,k,P})=>
+    b({x:-13,y:-13,w:26,d:26,r:2},0,40,{bevel:.6,tone:"hi"})+L(k.planOutline({x:-10,y:-10,w:20,d:20,r:1.4},40,P),{tone:"faint"})+
+    L([10,20,30].map(z=>poly([[-13,13,z],[13,13,z]],false)+poly([[13,-13,z],[13,13,z]],false)).join(""),{tone:"lo"})+
+    D([5,15,25,35].map(z=>at([-9,13,z])),{size:.5,tone:"hi"})+D([15,25,35].flatMap(z=>[at([13,-6,z]),at([13,0,z]),at([13,6,z])]),{size:.35,tone:"lo"})),
+  db:(x,y)=>TD.icon(x,y,78,76,[[-22,-22,0],[22,-22,0],[-22,22,0],[22,22,0],[-22,-22,31],[22,22,31]],({cyl,L,k,P})=>
+    [0,11,22].map(z=>cyl(0,0,22,z,9,{steps:44,bevel:.5,tone:"hi"})+L(k.sideArc(0,0,22,z+4.6,P,30),{tone:"faint"})).join("")+L(k.ring(0,0,17,31,P,40),{tone:"faint"}))};
+/* Runs a figure that has `count` selectable modes: the pointer position or the arrow keys pick one and an idle tour
+   cycles through `order`. draw(mode, seconds in this mode, dt) runs every frame and returns the length of one cycle. */
+function tdModes(root,count,draw,order){
+  const stage=root.querySelector(".iso-stage"),seq=order||Array.from({length:count},(_,i)=>i);
+  let mode=seq[0],t=0,touring=true,idle=0,runs=0;
+  const loop=figLoop(dt=>{t+=dt;if(t>=draw(mode,t,dt)){t=0;if(touring)mode=seq[++runs%seq.length]}});
+  const pick=i=>{if(i!==mode){mode=i;t=0}};
+  stage.onpointermove=e=>{const b=stage.getBoundingClientRect();touring=false;clearTimeout(idle);pick(figClamp(Math.floor((e.clientX-b.left)/b.width*count),0,count-1))};
+  stage.onpointerleave=()=>{clearTimeout(idle);idle=setTimeout(()=>{touring=true},2600)};
+  stage.onkeydown=e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();touring=false;clearTimeout(idle);pick(figClamp(mode+d,0,count-1))};
+  return{stop(){loop.stop();clearTimeout(idle)}}}
+/* Moves the packet dot along a 2D route; u outside 0..1 hides it */
+const tdPacket=(pk,route,u)=>{if(u<0||u>1){pk.style.opacity=0;return}const p=figAlong(route,figEase(u));pk.style.opacity=1;pk.setAttribute("cx",p[0].toFixed(1));pk.setAttribute("cy",p[1].toFixed(1))};
+
+/* Fig 3 · Client (MANDT): the real table layout. One client-dependent table (BKPF) with 12 rows whose first key field
+   is MANDT (2 rows in client 000, 7 in 100, 3 in 200) next to a table without a client field (TRDIR). The logon client
+   decides which rows a SELECT returns, because ABAP SQL adds the client condition by itself. */
+FIGS.push({id:"mandante",nav:"Mandante",build(){
+  const W=780,H=452,CL=[["000","referencia de SAP",2],["100","productivo",7],["200","pruebas",3]],RH=17,TX=250,TY=84;
+  const ROWS=CL.flatMap(([c,,n],ci)=>Array.from({length:n},(_,i)=>({c,ci,doc:String(1900000001+ci*1000+i)}))),PROGS=["SAPMV45A","SAPLMIGO","SAPMM06E","RFBIBL00","RSUSR003"];
+  const row=(r,i)=>`<g class="td-row" data-part="r${i}"><rect x="${TX}" y="${TY+22+i*RH}" width="250" height="${RH-2}" rx="3"/><text x="${TX+10}" y="${TY+33+i*RH}">${r.c}</text><text x="${TX+64}" y="${TY+33+i*RH}">1000</text><text x="${TX+116}" y="${TY+33+i*RH}">${r.doc}</text><text x="${TX+204}" y="${TY+33+i*RH}">2026</text></g>`;
+  const svg=TD.svg(W,H,"Tabla BKPF con el campo MANDT como primera clave y doce filas de tres mandantes, junto a la tabla TRDIR sin campo de mandante.",
+    TD.cont(20,10,740,432,"Sistema SAP · un SID · una sola base de datos")+
+    TD.pc(40,36)+TD.head(122,62,"Logon","elige un mandante")+
+    CL.map(([c,d],i)=>TD.box(36,112+i*42,180,34,"Mandante "+c,d,"c"+i)).join("")+
+    TD.cont(36,250,180,118,"Lo que ejecuta ABAP")+`<text class="td-code" x="48" y="290">SELECT * FROM bkpf</text><text class="td-code" x="48" y="308">WHERE mandt = '<tspan data-part="sql">100</tspan>'</text>`+
+    `<text class="td-s" x="48" y="332" style="text-anchor:start">la condición de mandante la</text><text class="td-s" x="48" y="344" style="text-anchor:start">agrega ABAP SQL, no el programa</text>`+
+    TD.cont(236,56,278,292,"Dependiente de mandante · BKPF")+
+    `<text class="td-th" x="${TX+10}" y="${TY+12}">MANDT</text><text class="td-th" x="${TX+64}" y="${TY+12}">BUKRS</text><text class="td-th" x="${TX+116}" y="${TY+12}">BELNR</text><text class="td-th" x="${TX+204}" y="${TY+12}">GJAHR</text>`+
+    ROWS.map(row).join("")+
+    TD.cont(534,56,212,150,"Sin campo de mandante · TRDIR")+`<text class="td-th" x="548" y="96">NAME (programa)</text>`+
+    PROGS.map((p,i)=>`<g class="td-row on"><rect x="544" y="${106+i*RH}" width="192" height="${RH-2}" rx="3"/><text x="554" y="${117+i*RH}">${p}</text></g>`).join("")+
+    TD.box(534,218,212,40,"Repositorio y diccionario","programas, tablas, estructuras")+TD.box(534,266,212,40,"Parámetros de perfil","valen para todo el sistema")+
+    TD.db(250,356)+TD.head(336,392,"SAP HANA","todas las filas están en la misma tabla física")+
+    TD.link([[216,309],[226,309],[226,200],[235,200]])+TD.link([[375,348],[375,357]])+TD.link([[640,306],[640,400],[520,400]],"",0,0,{dash:true}));
+  const html=figPlate({fig:"Fig 3",title:"Mandante",hint:"Mové el mouse para elegir el mandante",readout:"Mandante 100 · ve 7 de 12 filas",
+    label:"Separación de datos por mandante",
+    keys:[{mark:"green",label:"Filas del mandante de logon: las únicas que devuelve un SELECT"},{mark:"dim",label:"Filas de los otros mandantes: misma tabla, pero no se ven"},
+      {mark:"dashed",label:"Tablas sin campo de mandante: iguales para todos"}],
+    caption:"Una misma tabla, BKPF, con 12 filas: 2 del mandante 000, 7 del 100 y 3 del 200. MANDT es el primer campo de la clave y ABAP SQL agrega solo la condición del mandante de logon en cada lectura, así que para quien entró al 100 las otras 5 filas no existen. Las tablas sin campo de mandante, como TRDIR (programas), son las mismas para todos, igual que los parámetros de perfil. Un programa puede leer otro mandante de forma explícita, por eso importa quién puede desarrollar. Los números de documento son de ejemplo."},svg);
+  return{html,mount(root){
+    const q=s=>root.querySelector(`[data-part="${s}"]`),ro=root.querySelector("[data-readout]"),rows=ROWS.map((r,i)=>q("r"+i)),chips=CL.map((_,i)=>q("c"+i)),sql=q("sql");
+    let shown=-1;
+    return tdModes(root,3,mode=>{if(mode!==shown){shown=mode;
+      rows.forEach((g,i)=>{g.classList.toggle("on",ROWS[i].ci===mode);g.classList.toggle("off",ROWS[i].ci!==mode)});
+      chips.forEach((g,i)=>g.classList.toggle("on",i===mode));sql.textContent=CL[mode][0];
+      ro.textContent="Mandante "+CL[mode][0]+" · ve "+CL[mode][2]+" de "+ROWS.length+" filas · TRDIR: "+PROGS.length+" de "+PROGS.length}
+      return 2.8},[1,2,1,0])}}}});
+
+/* Fig 4 · Database and table buffer: where a read really goes. A buffered table (T001) is served from the table buffer
+   in the instance's shared memory; an unbuffered one (BKPF) needs a round trip to the database. A write always goes
+   to the database and is recorded in DDLOG; the other instances refresh their buffers when they synchronise, every
+   120 s by default (rdisp/bufreftime). Typical times: about 0.1 ms from the buffer, about 5 ms from the database. */
+FIGS.push({id:"base",nav:"Base de datos",build(){
+  const W=780,H=440,SYNC=120;
+  const slots=(x,y,id)=>[0,1,2,3].map(i=>`<g class="td-slot2 on" data-part="${id}${i}"><rect x="${x+i*33}" y="${y}" width="29" height="20" rx="3"/><text x="${x+i*33+14.5}" y="${y+13.5}">T001</text></g>`).join("");
+  const svg=TD.svg(W,H,"Dos instancias de aplicación, cada una con su buffer de tablas, y la base de datos con las tablas T001, BKPF y DDLOG.",
+    TD.cont(20,10,360,222,"Instancia de aplicación · PAS")+TD.srv(306,14)+TD.box(40,92,140,42,"Work process DIA","ejecuta el programa","wp")+
+    TD.card(214,74,150,82)+`<text class="td-t" x="289" y="94">Buffer de tablas</text><text class="td-s" x="289" y="106">memoria compartida</text>`+slots(224,118,"a")+
+    TD.cont(400,10,360,222,"Otra instancia · AAS")+TD.srv(686,14)+
+    TD.card(420,74,150,82)+`<text class="td-t" x="495" y="94">Buffer de tablas</text><text class="td-s" x="495" y="106"><tspan data-part="sync">copias al día</tspan></text>`+slots(430,118,"b")+
+    TD.box(596,92,146,42,"Work process DIA","lee su propio buffer")+
+    TD.cont(20,268,740,160,"Base de datos · SAP HANA")+TD.db(36,312)+TD.head(122,348,"SAP HANA","la única copia segura")+
+    TD.box(250,318,150,44,"T001","sociedades · con buffer","t001")+TD.box(418,318,150,44,"BKPF","documentos · sin buffer","bkpf")+TD.box(586,318,160,44,"DDLOG","registro de cambios","ddlog")+
+    TD.link([[180,113],[213,113]],"≈ 0,1 ms",182,84,{id:"l0"})+TD.link([[110,134],[110,290],[325,290],[325,317]],"SQL · ≈ 5 ms",116,256,{id:"l1"})+
+    TD.link([[110,290],[493,290],[493,317]],"",0,0,{id:"l2"})+
+    TD.link([[666,317],[666,250],[495,250],[495,157]],"sincronización cada "+SYNC+" s · rdisp/bufreftime",660,246,{dash:true,anchor:"end",id:"l3"})+
+    TD.link([[596,113],[571,113]]));
+  const MODES=[{name:"Lectura con buffer",table:"T001",ms:.1,route:[[110,113],[213,113],[289,128]],link:"l0",target:null},
+    {name:"Lectura sin buffer",table:"BKPF",ms:5,route:[[110,134],[110,290],[493,290],[493,330]],link:"l2",target:"bkpf"},
+    {name:"Grabación",table:"T001",ms:5,route:[[110,134],[110,290],[325,290],[325,330]],link:"l1",target:"t001",write:true}];
+  const html=figPlate({fig:"Fig 4",title:"Base de datos y buffer de tablas",hint:"Mové el mouse: con buffer, sin buffer o grabar",readout:"Lectura con buffer · T001 · 0,1 ms",
+    label:"Lecturas con y sin buffer de tablas y grabación en la base",
+    keys:[{mark:"lit",label:"La lectura o grabación del work process"},{mark:"blue",label:"Copias válidas en el buffer de tablas"},
+      {mark:"dashed",label:"Sincronización de buffers entre instancias"}],
+    caption:"Una tabla con buffer, como T001, se lee de una copia en la memoria compartida de la instancia: alrededor de 0,1 ms. Una tabla sin buffer, como BKPF, obliga a ir hasta la base: alrededor de 5 ms, entre 10 y 100 veces más; cien lecturas son 10 ms contra 500 ms. Una grabación va siempre a la base y queda registrada en DDLOG; las otras instancias siguen leyendo su copia vieja hasta que sincronizan sus buffers, cada 120 segundos por defecto. Por eso solo se guardan en buffer tablas chicas que cambian poco, como las de configuración. Los tiempos son valores típicos."},svg);
+  return{html,mount(root){
+    const q=s=>root.querySelector(`[data-part="${s}"]`),ro=root.querySelector("[data-readout]"),pk=q("pk"),sync=q("sync"),
+      a=[0,1,2,3].map(i=>q("a"+i)),b=[0,1,2,3].map(i=>q("b"+i)),links=["l0","l1","l2","l3"].map(q),boxes=["t001","bkpf","ddlog"].map(q);
+    const num=v=>String(v).replace(".",",");
+    return tdModes(root,3,(mode,t)=>{const m=MODES[mode],far=mode>0,go=far?1.3:.6,dwell=far?.8:.4,total=m.write?go*2+dwell+3.2:go*2+dwell+.8;
+      tdPacket(pk,m.route,t<go?t/go:t<go+dwell?1:t<go*2+dwell?1-(t-go-dwell)/go:-1);
+      const done=t>=go,stale=m.write&&done,wait=Math.max(0,SYNC-Math.round((t-go)/(total-go-.4)*SYNC)),synced=stale&&wait===0;
+      links.forEach((l,i)=>l.classList.toggle("on",["l0","l1","l2","l3"][i]===m.link||(i===3&&stale)));
+      boxes.forEach((g,i)=>g.classList.toggle("on",(m.target===["t001","bkpf","ddlog"][i]&&done&&t<go+dwell+.4)||(i===2&&stale&&!synced)));
+      a.forEach(g=>g.classList.toggle("on",true));b.forEach(g=>g.classList.toggle("on",!stale||synced));
+      sync.textContent=stale&&!synced?"copia vieja · sincroniza en "+wait+" s":"copias al día";
+      const text=m.write?"Grabación · T001 · va a la base · la otra instancia se entera en hasta "+SYNC+" s":m.name+" · "+m.table+" · "+num(m.ms)+" ms · 100 lecturas = "+num(m.ms*100)+" ms";
+      if(ro.textContent!==text)ro.textContent=text;return total},[0,1,2])}}}});
+
+/* Fig 5 · Presentation layer: which client reaches which server component, with protocol and default port. The ports
+   derive from the instance number NN (click to change it): dispatcher 32NN, gateway 33NN, message server 36NN,
+   ICM HTTP 80NN and HTTPS 443NN. SAProuter, when used, listens on 3299. */
+FIGS.push({id:"presentacion",nav:"Presentación",build(){
+  const W=780,H=430,two=n=>String(n).padStart(2,"0"),port=(id,base)=>`${base}<tspan data-part="${id}">00</tspan>`;
+  const svg=TD.svg(W,H,"Clientes SAP GUI, SAP Business Client y navegador conectados al message server, al dispatcher, al gateway y al ICM de un sistema SAP.",
+    TD.cont(20,10,740,112,"Capa de presentación · clientes")+TD.pc(40,34)+TD.head(122,62,"SAP GUI","Windows · Java")+
+    TD.box(316,48,150,40,"SAP Business Client","GUI y web en una ventana")+TD.lap(566,38)+TD.head(646,62,"Navegador","Fiori · Web GUI")+
+    TD.box(40,160,150,32,"SAProuter","opcional · puerto 3299")+TD.box(552,160,160,32,"SAP Web Dispatcher","entrada y balanceo web")+
+    TD.cont(20,250,740,168,"Sistema SAP · instancia NN = "+`<tspan data-part="nn">00</tspan>`)+
+    TD.cont(34,278,176,126,"ASCS")+TD.box(44,318,156,46,"Message server",port("p36","36"),"ms")+
+    TD.cont(222,278,524,126,"Instancia de aplicación")+TD.srv(680,282)+
+    TD.box(236,318,150,46,"Dispatcher","DIAG · "+port("p32","32"),"dsp")+TD.box(400,318,130,46,"Gateway","RFC · "+port("p33","33"))+
+    TD.box(544,318,130,46,"ICM","HTTPS · "+port("p443","443"),"icm")+`<text class="td-s" x="609" y="382">HTTP · ${port("p80","80")}</text>`+
+    TD.link([[96,98],[96,159]],"",0,0,{id:"d0"})+TD.link([[130,192],[130,222],[311,222],[311,317]],"DIAG",318,238,{id:"d1"})+
+    TD.link([[80,192],[80,277]],"grupo de logon",86,238,{dash:true,id:"m0"})+
+    TD.link([[632,92],[632,159]],"HTTPS",638,132,{id:"h0"})+TD.link([[632,192],[632,222],[609,222],[609,317]],"",0,0,{id:"h1"})+
+    TD.link([[360,88],[360,317]],"DIAG",366,150)+TD.link([[430,88],[430,206],[580,206],[580,317]],"HTTPS",436,150)+
+    TD.link([[465,404],[465,366]],"otros sistemas · RFC",472,398,{dash:true}));
+  const R_D=[[96,98],[96,176],[130,192],[130,222],[311,222],[311,330]],R_M=[[96,98],[96,176],[80,192],[80,330]],R_H=[[632,92],[632,222],[609,222],[609,330]];
+  const MODES=[{name:"SAP GUI · DIAG al dispatcher",legs:[R_D],on:["d0","d1"],box:["dsp"],port:n=>"puerto 32"+two(n)},
+    {name:"SAP GUI con grupo de logon",legs:[R_M,R_D],on:["d0","m0","d1"],box:["ms","dsp"],port:n=>"message server 36"+two(n)+" → dispatcher 32"+two(n)},
+    {name:"Navegador · HTTPS al ICM",legs:[R_H],on:["h0","h1"],box:["icm"],port:n=>"puerto 443"+two(n)}];
+  const html=figPlate({fig:"Fig 5",title:"Capa de presentación",hint:"Mové: conexión · clic: instancia",readout:"SAP GUI · DIAG al dispatcher · puerto 3200",
+    label:"Cómo llegan los clientes al servidor de aplicación",
+    keys:[{mark:"lit",label:"La conexión elegida y la petición que viaja por ella"},{mark:"dashed",label:"Consulta al message server y conexiones desde otros sistemas"}],
+    caption:"SAP GUI habla con el dispatcher por el protocolo DIAG; si entra por un grupo de logon, primero le pregunta al message server a qué instancia ir. El navegador (Fiori, Web GUI) entra por HTTPS al ICM, normalmente a través del SAP Web Dispatcher. SAP Business Client usa los dos caminos. Si hay un SAProuter delante, las conexiones de SAP GUI pasan por su puerto 3299. Los puertos por defecto salen del número de instancia NN: dispatcher 32NN, gateway 33NN, message server 36NN (con el número de la instancia ASCS), ICM 80NN para HTTP y 443NN para HTTPS. Conociendo NN se sabe qué puertos debería dejar pasar el firewall."},svg);
+  return{html,mount(root){
+    const q=s=>root.querySelector(`[data-part="${s}"]`),ro=root.querySelector("[data-readout]"),pk=q("pk"),stage=root.querySelector(".iso-stage"),
+      ids=["d0","d1","m0","h0","h1"],links=ids.map(q),bx=["ms","dsp","icm"],boxes=bx.map(q),ports=["p32","p33","p36","p80","p443","nn"].map(q);
+    let nn=0,shown="";
+    const run=tdModes(root,3,(mode,t)=>{const m=MODES[mode],LEG=1.5,li=Math.min(m.legs.length-1,Math.floor(t/LEG));
+      tdPacket(pk,m.legs[li],t<m.legs.length*LEG?(t-li*LEG)/LEG:-1);
+      const key=mode+"/"+nn;if(key!==shown){shown=key;links.forEach((l,i)=>l.classList.toggle("on",m.on.includes(ids[i])));
+        boxes.forEach((g,i)=>g.classList.toggle("on",m.box.includes(bx[i])));ports.forEach(p=>{p.textContent=two(nn)});
+        ro.textContent=m.name+" · "+m.port(nn)+" · instancia "+two(nn)}
+      return m.legs.length*LEG+.8});
+    stage.onclick=()=>{nn=(nn+1)%10};
+    return run}}}});
+
+/* Fig 6 · Fiori: the real chain behind a tile. The launchpad shows the tiles the user's roles give (4, 5 or 3 of 12
+   in this model); the app runs in the browser and calls an OData service on SAP Gateway, which checks the start
+   authorisation (S_SERVICE for OData V2) before the backend runs the ABAP logic with the business authorisations. */
+FIGS.push({id:"fiori",nav:"Fiori",build(){
+  const W=780,H=452,APPS=12,ROLES=[{name:"Comprador",tiles:[0,1,2,5]},{name:"Contador",tiles:[3,4,6,7,8]},{name:"Auditor",tiles:[1,4,9]}];
+  const tx=i=>266+(i%4)*52,ty=i=>40+Math.floor(i/4)*44,tile=i=>`<rect class="td-tile" data-part="t${i}" x="${tx(i)}" y="${ty(i)}" width="44" height="36" rx="5"/>`;
+  const svg=TD.svg(W,H,"El launchpad de Fiori con doce mosaicos en el navegador, SAP Gateway con catálogos, servicio OData y permiso de inicio, y el backend con la lógica ABAP y la base de datos.",
+    TD.cont(20,10,476,176,"Navegador · SAP Fiori launchpad")+TD.lap(36,44)+TD.head(36,118,"App SAPUI5","corre en el navegador")+
+    Array.from({length:APPS},(_,i)=>tile(i)).join("")+
+    TD.cont(512,10,248,176,"Rol del usuario (PFCG)")+ROLES.map((r,i)=>TD.box(526,40+i*46,220,38,r.name,r.tiles.length+" de "+APPS+" mosaicos","role"+i)).join("")+
+    TD.cont(20,204,740,98,"SAP Gateway · frontend server")+TD.box(34,232,206,52,"Catálogos y páginas","contenido del launchpad del rol","cat")+
+    TD.box(290,232,180,52,"Servicio OData","activo en /IWFND/MAINT_SERVICE","odata")+TD.box(526,232,220,52,"Permiso de inicio","objeto S_SERVICE · OData V2","chk")+
+    TD.cont(20,320,740,122,"Backend · S/4HANA")+TD.db(36,350)+TD.head(122,386,"SAP HANA","base de datos")+
+    TD.box(290,352,180,52,"Lógica ABAP · vistas CDS","la misma que la transacción","abap")+TD.box(526,352,220,52,"Autorizaciones de negocio","objetos de la transacción","auth")+
+    TD.link([[137,231],[137,187]],"define los mosaicos",144,214)+TD.link([[380,187],[380,231]],"OData · HTTPS",387,214,{id:"f0"})+
+    TD.link([[470,258],[525,258]],"",0,0,{id:"f1"})+TD.link([[380,284],[380,351]],"",0,0,{id:"f2"})+TD.link([[470,378],[525,378]],"",0,0,{id:"f3"})+
+    TD.link([[289,378],[206,378]],"SQL",250,372,{id:"f4"})+TD.link([[636,186],[636,195],[230,195],[230,231]],"",0,0,{dash:true}));
+  const html=figPlate({fig:"Fig 6",title:"Fiori",hint:"Mové el mouse para cambiar de rol",readout:"Rol Comprador · ve 4 de 12 mosaicos",
+    label:"Launchpad de Fiori, SAP Gateway y backend",
+    keys:[{mark:"lit",label:"El mosaico que se toca y la petición OData que genera"},{mark:"blue",label:"Mosaicos que da el rol"},
+      {mark:"dim",label:"Mosaicos que el rol no tiene"}],
+    caption:"El launchpad muestra los mosaicos de las páginas (o grupos) asignadas a los roles del usuario, y los catálogos del rol definen qué apps puede usar: aquí 4, 5 o 3 de 12 según el rol. Al tocar un mosaico, la app corre en el navegador y pide los datos por un servicio OData; SAP Gateway la deja pasar si el usuario puede iniciar ese servicio (S_SERVICE en OData V2) y el backend ejecuta la lógica ABAP verificando las autorizaciones de negocio de siempre. Que un mosaico no aparezca no bloquea el servicio: lo que protege los datos son las dos verificaciones, no el launchpad. En S/4HANA el frontend suele estar embebido en el mismo sistema."},svg);
+  return{html,mount(root){
+    const q=s=>root.querySelector(`[data-part="${s}"]`),ro=root.querySelector("[data-readout]"),pk=q("pk"),tiles=Array.from({length:APPS},(_,i)=>q("t"+i)),
+      roles=ROLES.map((_,i)=>q("role"+i)),ids=["f0","f1","f2","f3","f4"],links=ids.map(q),bx=["odata","chk","abap","auth"],boxes=bx.map(q);
+    /* [seconds, label, active links, active boxes] for one request */
+    const SEG=[[.7,"toca un mosaico · carga la app",[],[]],[1,"petición OData → SAP Gateway",["f0"],["odata"]],[.9,"Gateway verifica S_SERVICE",["f1"],["odata","chk"]],
+      [1,"pasa al backend · lógica ABAP",["f2"],["abap"]],[.9,"backend verifica autorizaciones de negocio",["f3"],["abap","auth"]],[1,"lee la base de datos",["f4"],["abap"]],
+      [1.4,"respuesta → app",["f2","f0"],[]],[.8,"datos en pantalla",[],[]]],TOTAL=SEG.reduce((s,x)=>s+x[0],0);
+    let shown="";
+    return tdModes(root,3,(mode,t)=>{const R=ROLES[mode],p=R.tiles[0],T=[tx(p)+22,ty(p)+18],O=[380,258];
+      const ROUTES=[null,[T,[380,176],O],[O,[636,258]],[[636,258],O,[380,378]],[[380,378],[636,378]],[[636,378],[380,378],[206,378]],[[206,378],[380,378],O,[380,176],T],null];
+      let a=0,si=SEG.length-1,u=1;for(let i=0;i<SEG.length;i++){if(t<a+SEG[i][0]){si=i;u=(t-a)/SEG[i][0];break}a+=SEG[i][0]}
+      if(ROUTES[si])tdPacket(pk,ROUTES[si],u);else tdPacket(pk,[T,T],si===0?.5:-1);
+      const key=mode+"/"+si;if(key!==shown){shown=key;const s=SEG[si];
+        tiles.forEach((el,i)=>{el.classList.toggle("on",R.tiles.includes(i));el.classList.toggle("press",i===p&&si===0)});
+        roles.forEach((g,i)=>g.classList.toggle("on",i===mode));links.forEach((l,i)=>l.classList.toggle("on",s[2].includes(ids[i])));
+        boxes.forEach((g,i)=>g.classList.toggle("on",s[3].includes(bx[i])));
+        ro.textContent="Rol "+R.name+" · ve "+R.tiles.length+" de "+APPS+" mosaicos · "+s[1]}
+      return TOTAL})}}}});
+/* FIGS:END (new figures are added above this line) */
+</script>
 <script>
 const MODS=[
 {id:"IT",name:"IT / BASIS",lab:"IT / BASIS",d:"Seguridad y administración",i:"server"},
@@ -261,7 +1365,24 @@ const T0=[
 ["PA0002","HR","Datos personales","MANDT,PERNR,SUBTY,OBJPS,SPRPS,ENDDA,BEGDA,SEQNR","PA0001"],
 ["PA0008","HR","Retribución básica","MANDT,PERNR,SUBTY,OBJPS,SPRPS,ENDDA,BEGDA,SEQNR","PA0001"],
 ["PA0105","HR","Comunicación (usuario SAP)","MANDT,PERNR,SUBTY,OBJPS,SPRPS,ENDDA,BEGDA,SEQNR","PA0001"],
-["T528T","HR","Textos de puestos","MANDT,SPRSL,OTYPE,PLANS,ENDDA","PA0001"]
+["T528T","HR","Textos de puestos","MANDT,SPRSL,OTYPE,PLANS,ENDDA","PA0001"],
+["T569V","HR","Registro de gestión de nómina","MANDT,ABKRS,VWSAZ","HR"],
+["HRPY_RGDIR","HR","Directorio de resultados de nómina","MANDT,PERNR,SEQNR","PA0001"],
+["PEVST","HR","Ejecuciones de contabilización de nómina","MANDT,TYPE,RUNID","HR"],
+["PPDHD","HR","Traspaso a contabilidad: cabecera de documento","CLIENT,DOCNUM","PEVST"],
+["AFRU","PP","Notificaciones de la orden","MANDT,RUECK,RMZHL","AFKO"],
+["COBRB","CO","Norma de liquidación: reglas de reparto","MANDT,OBJNR,BUREG,LFDNR","AUFK"],
+["IKPF","MM","Cabecera doc. de inventario físico","MANDT,IBLNR,GJAHR","MM"],
+["ISEG","MM","Posición doc. de inventario físico","MANDT,IBLNR,GJAHR,ZEILI","IKPF"],
+["QAMR","QM","Resultados de características","MANDANT,PRUEFLOS,VORGLFNR,MERKNR","QALS"],
+["T012","FI","Bancos propios","MANDT,BUKRS,HBKID","T001"],
+["T012K","FI","Cuentas de bancos propios","MANDT,BUKRS,HBKID,HKTID","T012"],
+["FEBKO","FI","Extracto bancario: cabecera","MANDT,ANWND,ABSND,AZIDT,EMKEY","FI"],
+["FEBEP","FI","Extracto bancario: posiciones","MANDT,KUKEY,ESNUM","FEBKO"],
+["REGUH","FI","Pagos del programa de pagos","MANDT,LAUFD,LAUFI,XVORL,ZBUKR,LIFNR,KUNNR,EMPFG,VBLNR","FI"],
+["REGUP","FI","Partidas pagadas por el programa de pagos","MANDT,LAUFD,LAUFI,XVORL,ZBUKR,LIFNR,KUNNR,EMPFG,VBLNR,BUKRS,BELNR,GJAHR,BUZEI","REGUH"],
+["EBAN","MM","Solicitud de pedido","MANDT,BANFN,BNFPO","MM"],
+["T001B","FI","Períodos contables permitidos","MANDT,RRCTY,BUKRS,MKOAR,BKONT","T001"]
 ];
 // relaciones de datos: tabla, tabla, campo de unión
 const E0=[
@@ -326,11 +1447,30 @@ const TX0=[
 "IW38|PM|Lista de órdenes de mantenimiento|Mantenimiento|AUFK,AFIH",
 "QA01|QM|Crear lote de inspección|Calidad|QALS","QA02|QM|Modificar lote de inspección|Calidad|QALS","QA03|QM|Visualizar lote de inspección|Calidad|QALS",
 "QE01|QM|Registrar resultados|Calidad|QALS,QAMV","QA11|QM|Decisión de empleo|Calidad|QALS,QAVE","QA32|QM|Lista de lotes de inspección|Calidad|QALS","QM01|QM|Crear aviso de calidad|Calidad|QMEL",
+"PA03|HR|Registro de gestión de nómina|Nómina|T569V|Estado del área de nómina (liberada, corrección, fin de nómina). Con la nómina liberada quedan bloqueados los datos maestros del período.",
+"PC00_M99_CALC|HR|Ejecutar nómina (versión internacional)|Nómina|HRPY_RGDIR|El tcode cambia según el país: PC00_Mnn_CALC, donde nn es el código de país (99 = internacional). Los resultados quedan en el cluster PCL2; HRPY_RGDIR es su directorio.",
+"PC00_M99_CIPE|HR|Crear ejecución de contabilización de nómina|Nómina|PEVST,PPDHD|Las ejecuciones se revisan, liberan y contabilizan con PCP0.",
+"PCP0|HR|Tratar ejecuciones de contabilización de nómina|Nómina|PEVST,PPDHD",
+"KO88|CO|Liquidación real de orden|Costos|AUFK,COBRB,COBK,COEP|Liquida una orden individual según su norma de liquidación. Para órdenes de producción en masa se usa CO88.",
+"MI01|MM|Crear documento de inventario físico|Inventario|IKPF,ISEG",
+"MI04|MM|Registrar recuento de inventario|Inventario|IKPF,ISEG",
+"MI20|MM|Lista de diferencias de inventario|Inventario|IKPF,ISEG",
+"MI07|MM|Contabilizar diferencias de inventario|Inventario|IKPF,ISEG,MKPF,MSEG|Genera documento de material con movimientos 701 (sobrante) y 702 (faltante).",
+"IW41|PM|Notificar orden de mantenimiento|Mantenimiento|AFRU,AFVC",
+"FI12|FI|Bancos propios y cuentas bancarias|Tesorería|T012,T012K|S/4HANA: los bancos propios se mantienen con FI12_HBANK y las cuentas con la app Manage Bank Accounts; las cuentas pasan a la tabla FCLM_BAM_ACLINK2.",
+"FF_5|FI|Cargar extracto bancario electrónico|Tesorería|FEBKO,FEBEP",
+"FEBAN|FI|Tratamiento posterior del extracto bancario|Tesorería|FEBKO,FEBEP,BKPF",
+"F-03|FI|Compensar cuenta de mayor|Tesorería|BKPF,BSEG",
+"KB11N|CO|Traslado manual de costos|Costos|COBK,COEP",
+"KSU5|CO|Ejecutar subreparto real|Costos|COBK,COEP|Reparto de costos entre centros de coste al cierre de período, según ciclos definidos.",
 "SU01|IT|Mantenimiento de usuarios|Seguridad|USR02,USR21,USR04,AGR_USERS","SU01D|IT|Visualizar usuario|Seguridad|USR02,USR21,USR04,AGR_USERS","SU10|IT|Mantenimiento masivo de usuarios|Seguridad|USR02,USR04,AGR_USERS",
 "PFCG|IT|Mantenimiento de roles|Seguridad|AGR_DEFINE,AGR_1251,AGR_USERS,AGR_PROF|Ver el contenido de autorizaciones de un rol.","SUIM|IT|Sistema de información de autorizaciones|Seguridad|USR02,AGR_USERS,AGR_1251,CDHDR,CDPOS","SU21|IT|Objetos de autorización|Seguridad|TOBJ","PFUD|IT|Comparación masiva de usuarios (roles)|Seguridad|AGR_USERS,UST04",
 "SU53|IT|Verificar autorizaciones faltantes|Seguridad|","SM19|IT|Configuración del Security Audit Log|Seguridad|","SM20|IT|Análisis del Security Audit Log|Seguridad|",
 "SM37|IT|Resumen de jobs de fondo|Administración|TBTCO,TBTCP","SM36|IT|Definir job de fondo|Administración|TBTCO,TBTCP","SM59|IT|Destinos RFC|Administración|RFCDES","SCC4|IT|Configuración de mandantes|Administración|T000",
-"SM21|IT|Log del sistema|Administración|","ST22|IT|Volcados ABAP (dumps)|Administración|","SM50|IT|Resumen de procesos|Administración|",
+"SM21|IT|Log del sistema|Administración|","ST22|IT|Volcados ABAP (dumps)|Administración|","SM50|IT|Resumen de procesos|Administración|","SM66|IT|Work processes de todo el sistema|Administración|","SM51|IT|Instancias del sistema (servidores)|Administración|","SM04|IT|Usuarios conectados|Administración|","SM12|IT|Bloqueos lógicos (enqueue)|Administración|","SM13|IT|Requests de actualización (update)|Administración|",
+"SP01|IT|Órdenes de spool (salidas de impresión)|Administración|","SMICM|IT|Monitor del ICM|Administración|","SMGW|IT|Monitor del gateway|Administración|","SMMS|IT|Monitor del message server|Administración|","SMLG|IT|Grupos de logon|Administración|","SICF|IT|Servicios web (ICF)|Administración||Servicios HTTP activos del sistema.",
+"RZ10|IT|Mantenimiento de perfiles|Administración||Cambia los parámetros de perfil (requiere reinicio para la mayoría).","RZ11|IT|Consulta de parámetros de perfil|Administración||Valor vigente y documentación de un parámetro.","DBACOCKPIT|IT|Cockpit de administración de la base de datos|Administración|",
+"/UI2/FLP|IT|Abrir el SAP Fiori Launchpad|Fiori|","/UI2/FLPD_CUST|IT|Launchpad Designer (catálogos y mosaicos)|Fiori||En versiones nuevas lo reemplaza el Launchpad Content Manager.","/UI2/FLPCM_CUST|IT|Launchpad Content Manager|Fiori|","/IWFND/MAINT_SERVICE|IT|Activar y mantener servicios OData (V2)|Fiori|","/IWFND/ERROR_LOG|IT|Log de errores de SAP Gateway|Fiori|",
 "SE09|IT|Organizador de transportes|Transportes|E070,E071","SE10|IT|Organizador de transportes (customizing)|Transportes|E070,E071","STMS|IT|Sistema de gestión de transportes|Transportes|","SE06|IT|Opción de modificación del sistema|Transportes||En PRD el sistema debería figurar como no modificable.",
 "SE11|IT|Diccionario ABAP|Desarrollo|DD02L,DD03L|Ver la relación entre tablas.","SE16N|IT|Visualizar contenido de tablas|Desarrollo|DD02L,DD03L,SE16N_CD_KEY,SE16N_CD_DATA|Las modificaciones hechas con SE16N quedan en SE16N_CD_KEY y SE16N_CD_DATA.","SE38|IT|Editor ABAP|Desarrollo|TRDIR|Ver el código fuente de un programa. Comparar QA vs PRD: Utilidades › Versiones › Gestión de versiones › Traer versiones remotas (añadir PRD) › seleccionar líneas QA + PRD › Comparar reportes.","SE80|IT|Object Navigator|Desarrollo|TADIR,TRDIR","SE93|IT|Mantenimiento de códigos de transacción|Desarrollo|TSTC|Ver qué programa ejecuta una transacción.",
 "SE16|IT|Visualizar y descargar tablas|Desarrollo||Descargar y visualizar tablas.","SE51|IT|Screen Painter (dynpros)|Desarrollo||Vistas de campos de pantalla.",
@@ -373,6 +1513,11 @@ wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6
 check:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
 server:'<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
 scale:'<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/>',
+screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/>',
+db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+tiles:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
+route:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7.5"/>',
 people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/>'};
 
 const txOf=id=>TX.filter(t=>t.t.includes(id));
@@ -380,7 +1525,7 @@ const tabBlock=l=>l.map(x=>{const r=T.find(q=>q[0]===x);return r?`<div style="ma
 const joinsOf=l=>E.filter(e=>l.includes(e[0])&&l.includes(e[1])).map(e=>`<li>${e[0]} – ${e[1]} <span class="mut">vía ${e[2]}</span></li>`).join("");
 const txl=(l,sm)=>l.map(t=>`<a class="l" data-tx="${t.c}">${t.c}</a> <span class="mut">${sm?t.m+" · ":""}${t.d} · ${t.p}</span>`).join("<br>");
 const X=[48,238,418,598];
-const PROCS=["Maestros","P2P","Inventario","O2C","R2R","A2R","Costos","Producción","Mantenimiento","Calidad","Seguridad","Administración","Transportes","Desarrollo","Workflow","Acceso GRC","Logs GRC"];
+const PROCS=["Maestros","Nómina","P2P","Inventario","O2C","R2R","Tesorería","A2R","Costos","Producción","Mantenimiento","Calidad","Seguridad","Administración","Transportes","Desarrollo","Workflow","Fiori","Acceso GRC","Logs GRC"];
 // Procesos con sigla en inglés: [nombre en español, significado]
 const PN={P2P:["Compra a pago","Procure-to-Pay: de la solicitud de compra al pago al proveedor."],
 O2C:["Pedido a cobro","Order-to-Cash: del pedido del cliente al cobro."],
@@ -388,7 +1533,14 @@ R2R:["Registro a reporte","Record-to-Report: de la contabilización al cierre y 
 A2R:["Alta a baja","Acquire-to-Retire: ciclo de vida del activo fijo, del alta a la baja."],
 ROL:["Gestión de roles","Crear o modificar un rol, generar su perfil y transportarlo a PRD."],
 ACC:["Gestión de accesos","Alta de usuario y asignación de roles y perfiles."],
-CHG:["Gestión de cambios","Modificar un programa y llevarlo a PRD por transporte."]};
+CHG:["Gestión de cambios","Modificar un programa y llevarlo a PRD por transporte."],
+H2R:["Contratación a baja","Hire-to-Retire: del alta del empleado a la nómina, su contabilización y la baja."],
+PLP:["Planificación a producción","Plan-to-Produce: de la planificación de necesidades a la orden, la fabricación y su liquidación."],
+INV:["Inventario físico","Toma de inventario: documento, recuento, diferencias y contabilización del ajuste."],
+MNT:["Mantenimiento de planta","Del aviso de avería a la orden, su ejecución, el cierre técnico y la liquidación de costos."],
+CAL:["Inspección de calidad","Del lote de inspección al registro de resultados, la decisión de empleo y el aviso de calidad."],
+TES:["Tesorería y bancos","Bancos propios, pagos, extracto bancario y conciliación de las cuentas bancarias."],
+COS:["Costos y cierre de CO","Imputación de costos, repartos del cierre de período y liquidación de órdenes."]};
 // Notas por tabla (tus apuntes)
 const NOTES={
 USR02:"Lista de usuarios: creación, tipo, fecha de último logon y estado (bloqueado/activo). Campos obligatorios (tu lista): BNAME, UFLA, GLTGB, USTYP, CLASS, TRDAT.",
@@ -471,10 +1623,11 @@ CSKA:{d:"Cuenta de mayor (FS00)",n:"Las clases de coste se crean como cuentas de
 };
 const S4E=[["ACDOCA","BKPF","RBUKRS + BELNR + GJAHR"],["BUT000","LFA1","PARTNER (vía CVI)"],["BUT000","KNA1","PARTNER (vía CVI)"],["MATDOC","EKPO","EBELN + EBELP"],["MATDOC","MARA","MATNR"]];
 const S4OUT=["XK01","XK02","XK03","VD01","VD02","VD03"];
+/* En S/4HANA, cambia las tablas reemplazadas por las nuevas (MKPF/MSEG → MATDOC) */
+const mapT=l=>{if(sys!=="s4")return l;const o=[];l.forEach(x=>((S4R[x]&&S4R[x].to)||[x]).forEach(y=>{if(!o.includes(y))o.push(y)}));return o};
 function applySys(){
  if(sys!=="s4"){T=T0;E=E0;TX=TX0;return}
  T=[...T0,...S4A];E=[...E0,...S4E];
- const mapT=l=>{const o=[];l.forEach(x=>((S4R[x]&&S4R[x].to)||[x]).forEach(y=>{if(!o.includes(y))o.push(y)}));return o};
  TX=[...TX0.filter(t=>!S4OUT.includes(t.c)).map(t=>({...t,t:mapT(t.t)})),{c:"BP",m:"MM",d:"Business Partner: proveedor y cliente",p:"Maestros",t:["BUT000","LFA1","KNA1"]}]}
 /* CONTROLES estándar: se muestran dentro de su proceso (vista Procesos), entre los pasos que protegen.
    spro: [ruta del menú SPRO, transacción directa]; tabs: [código, descripción, claves (solo si la tabla no está en el mapa), nota] */
@@ -563,7 +1716,46 @@ const FLOWS=[
 {id:"R2R",m:"FI",i:"book",steps:[["Registro","Contabilización manual","FI","FB01"],["Revisión","Partidas de cuentas de mayor","FI","FAGLL03"],
  ["Saldos","Saldos de cuentas de mayor","FI","FS10N"],["Cierre","Apertura y cierre de períodos","FI","OB52"]]},
 {id:"A2R",m:"AA",i:"bldg",steps:[["Alta","Maestro de activo fijo","AA","AS01"],["Adquisición","Alta desde factura de proveedor","AA","F-90"],
- ["Depreciación","Ejecución de depreciación","AA","AFAB"],["Valores","Explorador de activos","AA","AW01N"],["Baja","Baja por desguace","AA","ABAVN"]]}
+ ["Depreciación","Ejecución de depreciación","AA","AFAB"],["Valores","Explorador de activos","AA","AW01N"],["Baja","Baja por desguace","AA","ABAVN"]]},
+{id:"H2R",m:"HR",i:"people",steps:[["Contratación","Acción de personal: alta del empleado","HR","PA40",,["PA0000","PA0001"]],
+ ["Datos maestros","Mantener infotipos: datos personales y retribución","HR","PA30",,["PA0002","PA0008"]],
+ ["Liberar nómina","Registro de gestión: liberar el período de nómina","HR","PA03"],
+ ["Cálculo nómina","Ejecución de la nómina","HR","PC00_M99_CALC"],
+ ["Contabilización","Traspaso de la nómina a contabilidad","HR","PC00_M99_CIPE"],
+ ["Baja","Acción de personal: baja del empleado","HR","PA40",,["PA0000"]]]},
+{id:"PLP",m:"PP",i:"fact",steps:[["Planificación","Lista de stock y necesidades (resultado del MRP)","PP","MD04"],
+ ["Orden producción","Crear y liberar la orden de producción","PP","CO01"],
+ ["Consumo material","Salida de componentes a la orden (mov. 261)","MM","MIGO",,["MKPF","MSEG","RESB"]],
+ ["Confirmación","Notificar operaciones, cantidades y tiempos","PP","CO15",,["AFRU","AFVC"]],
+ ["Entrada producto","Entrada del producto terminado (mov. 101)","MM","MIGO",,["MKPF","MSEG","AFPO"]],
+ ["Liquidación","Liquidar la orden: desvíos a stock o a resultados","CO","KO88"]]},
+{id:"INV",m:"MM",i:"box",steps:[["Doc. inventario","Crear el documento de inventario físico","MM","MI01"],
+ ["Recuento","Registrar el recuento","MM","MI04"],
+ ["Diferencias","Lista de diferencias: recuento contra stock teórico","MM","MI20"],
+ ["Contabilizar","Contabilizar las diferencias (mov. 701/702)","MM","MI07"],
+ ["Revisión","Documentos de material del ajuste","MM","MB51"]]},
+{id:"MNT",m:"PM",i:"wrench",steps:[["Aviso","Aviso de mantenimiento","PM","IW21"],
+ ["Orden","Orden de mantenimiento a partir del aviso","PM","IW31"],
+ ["Liberación","Planificar y liberar la orden","PM","IW32",,["AUFK","AFIH","RESB"]],
+ ["Confirmación","Notificar horas y trabajos realizados","PM","IW41"],
+ ["Cierre técnico","Cierre técnico de la orden","PM","IW32",,["AUFK","AFIH"]],
+ ["Liquidación","Liquidar los costos de la orden al receptor","CO","KO88"]]},
+{id:"CAL",m:"QM",i:"check",steps:[["Entrada mercancía","Entrada de mercancías que genera el lote de inspección","MM","MIGO",,["MKPF","MSEG","QALS"]],
+ ["Lote inspección","Lotes de inspección pendientes","QM","QA32"],
+ ["Resultados","Registrar resultados de la inspección","QM","QE01"],
+ ["Decisión empleo","Decisión de empleo y traspaso del stock","QM","QA11"],
+ ["Aviso calidad","Aviso de calidad por defectos","QM","QM01"]]},
+{id:"TES",m:"FI",i:"coin",steps:[["Banco propio","Bancos propios y cuentas bancarias","FI","FI12"],
+ ["Pago","Pago automático a proveedores","FI","F110",,["REGUH","REGUP","BKPF"]],
+ ["Extracto","Cargar el extracto bancario electrónico","FI","FF_5"],
+ ["Postproceso","Tratamiento posterior de las partidas del extracto","FI","FEBAN"],
+ ["Compensación","Compensar la cuenta bancaria transitoria","FI","F-03"],
+ ["Conciliación","Partidas abiertas de la cuenta bancaria transitoria","FI","FAGLL03"]]},
+{id:"COS",m:"CO",i:"pie",steps:[["Centro de coste","Maestro de centros de coste","CO","KS01"],
+ ["Traslado","Traslado manual de costos entre objetos","CO","KB11N"],
+ ["Subreparto","Ciclo de subreparto real en el cierre de período","CO","KSU5"],
+ ["Liquidación","Liquidación de órdenes internas","CO","KO88"],
+ ["Análisis","Partidas reales por centro de coste","CO","KSB1"]]}
 ].map(f=>({...f,lab:f.id,name:PN[f.id][0],d:PN[f.id][0]}));
 let SEQ=[];
 function flowNodes(){
@@ -573,7 +1765,7 @@ function flowNodes(){
     f.steps.forEach((s,i)=>{const id=f.id+"·"+(i+1),t=TX.find(x=>x.c===s[3]);
       add({id,t:(i+1)+". "+s[0],st:true,fl:f.id,m:s[2],d:s[2]+" · "+s[1],k:[s[0],s[1],s[3]],p:f.id,w:150,h:36});
       /* la misma transacción puede repetirse en varios pasos: el id del nodo lleva el paso; s[5] = tablas propias del paso */
-      if(t){const tid=id+"·"+t.c,tb=s[5]||t.t;r.push({id:tid,t:t.c,c:t.c,tx:true,tb,fl:f.id,m:t.m,d:t.d,k:[t.c,t.p,...tb],p:id,w:150,h:36});
+      if(t){const tid=id+"·"+t.c,tb=s[5]?mapT(s[5]):t.t;r.push({id:tid,t:t.c,c:t.c,tx:true,tb,fl:f.id,m:t.m,d:t.d,k:[t.c,t.p,...tb],p:id,w:150,h:36});
         tb.forEach(x=>r.push({id:id+"·"+x,t:x,ft:x,fl:f.id,m:t.m,d:tdesc(x)||"ver SE11",k:[x,tdesc(x)],p:tid,w:150,h:36}))}
       const c=s[4]&&ctlOf(s[4]);
       if(c){const cid=f.id+"·"+c.id;
@@ -592,6 +1784,233 @@ function flowDetail(n){
     `<div style="margin-top:10px"><span class="mut">Cómo analizarlo:</span>${ul(c.rev)}</div>`}
   if(n.ft){const r=T.find(x=>x[0]===n.ft);return `<b style="color:${col(n.m)}">${f.id}</b> · <b>${n.ft}</b> – ${n.d}${r?tabBlock([n.ft]):`<div class="mut" style="margin-top:8px">Tabla no incluida en el mapa por módulo; verificar en SE11.</div>`}`}
   return ""}
+/* ARQUITECTURA: láminas con los componentes técnicos de SAP. Cada lámina = raíz + nodos en una grilla de 3 columnas
+   (c = columna 1 a 3, r = fila), agrupados en bandas [título, fila desde, fila hasta, color], unidos por flechas
+   [desde, hasta, etiqueta, tipo: v = flecha hacia abajo (por defecto), h = flecha a la derecha, l = línea sin flecha].
+   tour = recorrido animado paso a paso [nodo, explicación]. ecc = textos que cambian cuando el sistema es ECC. */
+const ARCH=[
+{id:"SRV",lab:"Servidor",name:"Arquitectura de 3 capas",d:"Cliente-servidor en 3 capas",m:"IT",i:"server",
+ intro:"SAP es cliente-servidor en tres capas: la presentación muestra las pantallas, el servidor de aplicación ABAP ejecuta los programas y la base de datos guarda todo. Los usuarios nunca hablan directo con la base.",
+ pts:["Cada capa tiene su propia seguridad: red y cifrado en la presentación, autorizaciones y parámetros en la aplicación, usuarios propios en la base de datos.",
+  "Quién administra cada capa (Basis, base de datos, sistema operativo) y si esas funciones están separadas."],
+ bands:[["Presentación",0,0,"FI"],["Aplicación · instancia ABAP",1,2,"IT"],["Base de datos",3,3,"MM"],["Servicios centrales (ASCS) y configuración",4,4,"IT"]],
+ nodes:[
+ {k:"NAV",c:1,r:0,m:"FI",t:"Navegador",d:"Fiori y Web GUI · HTTPS",body:"Las apps Fiori y el Web GUI entran por HTTPS. Del lado del servidor las recibe el ICM.",nav:[["arq","UI","Lámina: Presentación"],["arq","FIO","Lámina: Fiori"]]},
+ {k:"GUI",c:2,r:0,m:"FI",t:"SAP GUI",d:"Cliente de escritorio · DIAG",body:"Cliente clásico instalado en la PC. Habla con el servidor por el protocolo DIAG: la pantalla se arma en el servidor y el SAP GUI solo la muestra.",
+  pts:["Las conexiones disponibles salen del SAP Logon (servidor, instancia o grupo de logon).","Cifrado de la conexión con SNC."],nav:[["arq","UI","Lámina: Presentación"]]},
+ {k:"EXT",c:3,r:0,m:"FI",t:"Sistemas externos",d:"RFC · IDoc · servicios web",body:"Otros sistemas SAP y no SAP se conectan por RFC, IDoc o servicios web. Las interfaces usan usuarios técnicos, no personas.",
+  pts:["Destinos RFC con usuario y contraseña guardados: qué usuario usan y qué permisos tiene.","Usuarios técnicos (tipo Sistema o Comunicación) con perfiles amplios como SAP_ALL."],tx:["SM59","SU01"],tab:["RFCDES","USR02"]},
+ {k:"ICM",c:1,r:1,t:"ICM",d:"Entrada web · HTTP(S), SMTP",body:"Internet Communication Manager: recibe las peticiones web (HTTP, HTTPS, SMTP) y las entrega a un work process de diálogo.",
+  pts:["Servicios web activos (SICF): deberían estar activos solo los que se usan.","HTTPS obligatorio: HTTP desactivado o redirigido."],tx:["SMICM","SICF"]},
+ {k:"DISP",c:2,r:1,t:"Dispatcher",d:"Reparte el trabajo",body:"Cada instancia tiene un dispatcher: recibe las peticiones, las pone en cola y las asigna al primer work process libre del tipo que corresponde.",tx:["SM50","SM51","SM66"]},
+ {k:"GW",c:3,r:1,t:"Gateway",d:"Entrada RFC",body:"Atiende la comunicación RFC entre sistemas, entrante y saliente.",
+  pts:["Listas de control del gateway (secinfo y reginfo): definen qué programas externos pueden conectarse o registrarse."],tx:["SMGW","SM59"]},
+ {k:"WPD",c:1,r:2,t:"WP Diálogo",d:"DIA · pantallas e interacción",body:"Ejecuta los pasos de diálogo de los usuarios (cada pantalla que viaja al servidor) y también las llamadas RFC y web.",tx:["SM50","SM04"]},
+ {k:"WPB",c:2,r:2,t:"WP Fondo",d:"BTC · jobs programados",body:"Ejecuta los jobs de fondo: programas que corren sin un usuario delante (interfaces, cierres, procesos masivos).",
+  pts:["Quién puede programar y liberar jobs.","Con qué usuario corre cada paso del job (TBTCP): un job puede heredar permisos que su creador no tiene."],tx:["SM36","SM37"],tab:["TBTCO","TBTCP"]},
+ {k:"WPU",c:3,r:2,t:"WP Update · Spool",d:"UPD · SPO",body:"Update graba en la base los cambios que la transacción deja pendientes al guardar (V1 crítico, V2 secundario). Spool maneja las salidas de impresión.",
+  pts:["Updates abortados (SM13): un documento puede haber quedado a medio grabar.","Las salidas de spool pueden contener datos sensibles (SP01)."],tx:["SM13","SP01","SP02"]},
+ {k:"DB",c:2,r:3,m:"MM",t:"SAP HANA",d:"Base de datos · SQL",body:"Todos los work processes leen y graban acá. En S/4HANA la base es siempre SAP HANA.",
+  ecc:{t:"Base de datos",d:"AnyDB o HANA · SQL",body:"Todos los work processes leen y graban acá. En ECC la base puede ser Oracle, IBM Db2, SQL Server, MaxDB, ASE o HANA."},
+  pts:["El acceso directo a la base, por fuera de SAP, se salta las autorizaciones y los logs de cambios de SAP."],tx:["DBACOCKPIT"],nav:[["arq","HANA","Lámina: Base de datos"]]},
+ {k:"MS",c:1,r:4,t:"Message Server",d:"Balanceo de logon",body:"Uno por sistema. Conoce todas las instancias y, cuando se entra por grupo de logon, deriva al usuario a la que está respondiendo mejor (tiempo de respuesta y usuarios conectados).",tx:["SMMS","SMLG","SM51"]},
+ {k:"ENQ",c:2,r:4,t:"Enqueue Server",d:"Bloqueos lógicos",body:"Administra la tabla de bloqueos: mientras alguien edita un objeto (un pedido, un proveedor), nadie más puede modificarlo.",
+  pts:["Bloqueos viejos colgados y quién puede borrarlos a mano (SM12)."],tx:["SM12"]},
+ {k:"PAR",c:3,r:4,t:"Parámetros de perfil",d:"Configuración del sistema",body:"Los perfiles (DEFAULT y de instancia) definen la memoria, la cantidad de work processes y la política de seguridad del sistema.",
+  pts:["Contraseñas: login/min_password_lng, login/password_expiration_time, login/fails_to_user_lock.","Usuario SAP*: login/no_automatic_user_sapstar = 1.","Valores vigentes: RZ11 o el reporte RSPARAM (con SA38)."],tx:["RZ10","RZ11"]}],
+ edges:[["NAV","ICM","HTTPS"],["GUI","DISP","DIAG"],["EXT","GW","RFC"],["ICM","DISP","","l"],["DISP","GW","","l"],["DISP","WPD"],["DISP","WPB"],["DISP","WPU"],["WPD","DB","SQL"],["WPB","DB"],["WPU","DB"]],
+ tour:{t:"qué pasa al ejecutar una transacción",steps:[
+  ["GUI","El usuario abre una transacción (por ejemplo ME21N). El SAP GUI manda la petición por DIAG."],
+  ["MS","Si entró por grupo de logon, antes el message server eligió la instancia que mejor está respondiendo."],
+  ["DISP","El dispatcher de esa instancia recibe la petición y la pone en cola."],
+  ["WPD","Un work process de diálogo libre ejecuta el programa ABAP de la transacción."],
+  ["DB","El programa lee con SQL los datos que necesita."],
+  ["ENQ","Antes de modificar, pide un bloqueo lógico del documento."],
+  ["WPU","Al guardar, un work process de update graba los cambios."],
+  ["DB","Los datos quedan confirmados en la base (commit) y se libera el bloqueo."]]}},
+{id:"UI",lab:"Presentación",name:"Capa de presentación",d:"Cómo se entra a SAP",m:"FI",i:"screen",
+ intro:"Hay tres formas de entrar: SAP GUI, Business Client y Fiori Launchpad. Cambia la pantalla y el camino, pero todas terminan en el mismo servidor y con las mismas autorizaciones del usuario.",
+ pts:["Restringir una interfaz no restringe el acceso: lo que manda son las autorizaciones del usuario en el servidor."],
+ bands:[["Interfaces de usuario",0,0,"FI"],["Cómo viaja",1,1,"FI"],["Destino",2,2,"IT"]],
+ nodes:[
+ {k:"GUI",c:1,r:0,t:"SAP GUI",d:"Windows · Java",body:"Cliente de escritorio clásico. Muestra las transacciones tal como las arma el servidor.",
+  pts:["SAP GUI Scripting (parámetro sapgui/user_scripting): permite automatizar pantallas, debería estar controlado."]},
+ {k:"BC",c:2,r:0,t:"Business Client",d:"Antes NWBC",body:"Cliente de escritorio que junta en una sola ventana transacciones SAP GUI y contenido web (Web Dynpro, Fiori Launchpad). Es la entrada habitual a GRC Access Control.",tx:["NWBC"]},
+ {k:"FLP",c:3,r:0,m:"PP",t:"Fiori Launchpad",d:"Entrada web por roles",body:"Página de inicio en el navegador: cada usuario ve los mosaicos (apps) que le dan sus roles.",tx:["/UI2/FLP"],nav:[["arq","FIO","Lámina: Fiori"]]},
+ {k:"DIAG",c:1,r:1,t:"DIAG",d:"Protocolo de SAP GUI",body:"Protocolo propio de SAP entre el SAP GUI y el dispatcher. Por defecto viaja comprimido, no cifrado.",
+  pts:["SNC (Secure Network Communications) activo: cifra la conexión y habilita el single sign-on."]},
+ {k:"WG",c:2,r:1,t:"Web GUI",d:"SAP GUI for HTML",body:"Las transacciones clásicas mostradas en el navegador, sin instalar nada. Es lo que se abre cuando un mosaico de Fiori lanza una transacción."},
+ {k:"HTTP",c:3,r:1,m:"PP",t:"HTTPS · OData",d:"Protocolo web",body:"Las apps Fiori leen y graban datos con servicios OData sobre HTTPS.",pts:["Solo HTTPS, con certificados vigentes."],tx:["SICF","SMICM"]},
+ {k:"AS",c:2,r:2,m:"IT",t:"Servidor ABAP",d:"Dispatcher · ICM",body:"Las tres interfaces terminan en el mismo servidor de aplicación y pasan por las mismas verificaciones de autorización.",nav:[["arq","SRV","Lámina: Servidor"]]}],
+ edges:[["GUI","DIAG"],["BC","DIAG"],["BC","WG"],["FLP","WG"],["FLP","HTTP"],["DIAG","AS"],["WG","AS"],["HTTP","AS"]],
+ tour:{t:"una misma transacción, distintos caminos",steps:[
+  ["GUI","Desde SAP GUI, la transacción viaja por DIAG…"],
+  ["DIAG","…directo al dispatcher del servidor."],
+  ["AS","El servidor ejecuta y verifica las autorizaciones del usuario."],
+  ["FLP","Desde Fiori Launchpad, un mosaico puede abrir una app Fiori…"],
+  ["HTTP","…que habla con el servidor por OData sobre HTTPS…"],
+  ["WG","…o una transacción clásica, que se muestra en Web GUI."],
+  ["AS","En todos los casos el servidor aplica las mismas autorizaciones."]]}},
+{id:"MAN",lab:"Mandante",name:"Mandante (client)",d:"Un sistema, varios mandantes",m:"SD",i:"layers",
+ intro:"Un sistema SAP se divide en mandantes: cada uno es una empresa lógica con sus propios datos, configuración y usuarios. Lo técnico (programas y parámetros) es compartido por todos.",
+ pts:["El alcance de una revisión es el sistema completo, no solo el mandante productivo: los demás mandantes comparten programas y parámetros con él."],
+ bands:[["Mandantes del sistema",0,0,"SD"],["Propio de cada mandante",1,1,"SD"],["Compartido por todo el sistema",2,2,"IT"]],
+ nodes:[
+ {k:"C000",c:1,r:0,t:"Mandante 000",d:"Referencia de SAP",body:"Viene con la instalación. Se usa para tareas técnicas (parches, upgrades), no para operar el negocio.",
+  pts:["Usuarios SAP* y DDIC del 000: contraseña cambiada y uso restringido.","Nadie debería trabajar en el 000 en el día a día."]},
+ {k:"CPRD",c:2,r:0,t:"Mandante productivo",d:"Ejemplo: 100",body:"Donde opera el negocio. Su rol y sus protecciones se definen en SCC4 y quedan guardados en T000.",
+  pts:["Rol del mandante = Productivo (T000-CCCATEGORY = P).","Sin cambios directos de customizing ni de repositorio (CCCORACTIV y CCNOCLIIND).","Protegido contra copia y sobrescritura (CCCOPYLOCK)."],
+  tx:["SCC4"],tab:["T000"],nav:[["flow","CHG·CT·PRD","Control: PRD cerrado"]]},
+ {k:"COTR",c:3,r:0,t:"Otros mandantes",d:"Pruebas · capacitación",body:"En el mismo sistema puede haber otros mandantes: de prueba, de capacitación o heredados de la instalación.",
+  ecc:{d:"001 · 066 · pruebas",body:"En ECC suelen existir el 001 (copia del 000) y el 066 (EarlyWatch), además de mandantes de prueba o capacitación."},
+  pts:["Mandantes sin uso: deberían estar bloqueados o borrados; sus usuarios estándar siguen siendo una puerta de entrada.","Usuario EARLYWATCH del mandante 066, si existe."]},
+ {k:"DAT",c:1,r:1,t:"Datos de negocio",d:"Maestros y movimientos",body:"Proveedores, materiales, pedidos, asientos. Cada mandante tiene los suyos: lo que se carga en uno no se ve en otro.",
+  pts:["Las tablas dependientes de mandante tienen el mandante como primer campo clave (casi siempre MANDT; en ACDOCA es RCLNT)."],tab:["EKKO","BKPF"]},
+ {k:"CUS",c:2,r:1,t:"Customizing",d:"Configuración del negocio",body:"La mayor parte de la configuración (SPRO) vale solo para el mandante donde se hizo, y viaja en órdenes customizing.",nav:[["arq","LAND","Lámina: Paisaje de sistemas"]]},
+ {k:"USR",c:3,r:1,t:"Usuarios y roles",d:"Por mandante",body:"Cada mandante tiene sus propios usuarios y asignaciones de roles: un usuario del 100 no existe en el 000.",
+  pts:["Revisar usuarios y perfiles críticos en todos los mandantes, no solo en el productivo.","Usuarios estándar: SAP* y DDIC en cada mandante, TMSADM en el 000, SAPCPIC. El reporte RSUSR003 muestra si conservan la contraseña por defecto.","SAP* debería existir y estar bloqueado en todos los mandantes."],
+  tx:["SU01","SUIM"],tab:["USR02","AGR_USERS"],nav:[["flow","ACC","Proceso: Gestión de accesos"]]},
+ {k:"REP",c:1,r:2,m:"IT",t:"Repositorio",d:"Programas y diccionario",body:"Programas ABAP, tablas y estructuras son únicos para todo el sistema: un cambio impacta en todos los mandantes.",tx:["SE38","SE11"],tab:["TRDIR","DD02L"]},
+ {k:"XCUS",c:2,r:2,m:"IT",t:"Customizing global",d:"Independiente de mandante",body:"Configuración en tablas sin campo de mandante (por ejemplo, los calendarios de fábrica). Se cambia una vez y vale para todos los mandantes."},
+ {k:"SYS",c:3,r:2,m:"IT",t:"Parámetros globales",d:"Perfiles · SE06",body:"La política de contraseñas y la opción de modificación del sistema valen para todos los mandantes.",tx:["RZ11","SE06"],nav:[["arq","SRV·PAR","Parámetros de perfil"]]}],
+ edges:[["CPRD","DAT"],["CPRD","CUS"],["CPRD","USR"]],
+ tour:{t:"qué es propio y qué es compartido",steps:[
+  ["CPRD","Una persona entra al mandante productivo…"],
+  ["USR","…con un usuario que existe solo en ese mandante."],
+  ["DAT","Ve y carga datos solo de ese mandante."],
+  ["CUS","La configuración del negocio también es propia del mandante."],
+  ["REP","Pero los programas son los mismos para todos los mandantes."],
+  ["SYS","Y los parámetros de seguridad valen para todo el sistema."],
+  ["C000","Por eso el 000 y los demás mandantes también importan: comparten sistema con el productivo."]]}},
+{id:"HANA",lab:"Base de datos",name:"SAP HANA",d:"Base de datos en memoria",m:"MM",i:"db",
+ intro:"SAP HANA guarda los datos en memoria (RAM) y por columnas, por eso calcula totales al vuelo en lugar de mantener tablas de totales. Para no perder nada, registra cada cambio en disco.",
+ ecc:{intro:"S/4HANA corre siempre sobre SAP HANA. ECC puede usar otra base (Oracle, IBM Db2, SQL Server, MaxDB, ASE) o también HANA; esta lámina describe HANA."},
+ pts:["Usuarios propios de la base (por ejemplo SYSTEM): quién los tiene y si SYSTEM está desactivado para el uso diario.","Auditoría de HANA activa y con políticas definidas: los cambios hechos directo en la base no quedan en los logs de SAP.","Quién puede entrar a la base por fuera de SAP (SAP HANA Cockpit, SQL)."],
+ bands:[["Acceso a los datos",0,0,"IT"],["En memoria (RAM)",1,1,"MM"],["Persistencia en disco",2,2,"MM"]],
+ nodes:[
+ {k:"SQL",c:1,r:0,m:"IT",t:"SQL desde ABAP",d:"ABAP SQL (Open SQL)",body:"Los programas ABAP piden y graban datos con SQL; el servidor de aplicación lo traduce para la base.",nav:[["arq","SRV","Lámina: Servidor"]]},
+ {k:"CDS",c:2,r:0,m:"IT",t:"Vistas CDS",d:"Modelo de datos virtual",body:"Vistas definidas en ABAP que calculan dentro de la base (totales, uniones). Las apps Fiori y los reportes de S/4HANA leen de acá."},
+ {k:"COMP",c:3,r:0,m:"IT",t:"Compatibilidad",d:"Tablas viejas como vista",body:"En S/4HANA varias tablas clásicas ya no guardan datos. Algunas pasaron a ser vistas con el mismo nombre (BSIS, BSAS); en otras, como MKPF y MSEG, las lecturas se redirigen a vistas sobre MATDOC. Así los programas viejos siguen funcionando.",
+  ecc:{body:"En ECC las tablas clásicas (BSIS, BSAS, MKPF, MSEG…) son tablas reales. Las vistas de compatibilidad aparecen recién en S/4HANA."},
+  pts:["Para extraer datos conviene leer la tabla real (ACDOCA, MATDOC) y no la vista de compatibilidad."],tab:["ACDOCA","MATDOC","MKPF","MSEG"]},
+ {k:"COL",c:1,r:1,t:"Column store",d:"Tablas por columnas",body:"Guarda cada columna junta y comprimida: sumar o filtrar millones de filas es muy rápido. Casi todas las tablas de negocio están acá.",tab:["ACDOCA","MATDOC"]},
+ {k:"DELTA",c:2,r:1,t:"Delta merge",d:"Delta → Main",body:"Lo nuevo se graba en un área delta pensada para escribir rápido. Cada tanto, el delta merge lo pasa al área principal, comprimida y optimizada para leer."},
+ {k:"ROW",c:3,r:1,t:"Row store",d:"Tablas por filas",body:"Almacenamiento clásico fila por fila, para tablas chicas de sistema que se escriben mucho."},
+ {k:"DATA",c:1,r:2,t:"Data volume",d:"Savepoints a disco",body:"Cada pocos minutos (savepoint), HANA baja a disco el estado de la memoria."},
+ {k:"LOG",c:2,r:2,t:"Log volume",d:"Redo log",body:"Cada cambio confirmado se escribe en el log en disco. Si el servidor se cae, HANA se recupera con el último savepoint más el log."},
+ {k:"BKP",c:3,r:2,t:"Backups",d:"Datos y logs",body:"Copias del data volume y de los logs para poder restaurar a un punto en el tiempo.",pts:["Backups programados y monitoreados, con pruebas de restauración.","Backups cifrados y con acceso restringido: contienen todos los datos."],tx:["DBACOCKPIT"]}],
+ edges:[["SQL","COL"],["CDS","COL"],["COMP","COL"],["COL","DELTA","","l"],["COL","DATA"],["DELTA","LOG"],["ROW","LOG"],["LOG","BKP","","l"]],
+ tour:{t:"qué pasa al grabar un documento",steps:[
+  ["SQL","Un programa ABAP graba un documento con SQL."],
+  ["COL","La tabla (por ejemplo ACDOCA) vive en el column store, en memoria."],
+  ["DELTA","La fila nueva entra al área delta, pensada para escribir rápido."],
+  ["LOG","Al confirmar (commit), el cambio se escribe en el log en disco: ya no se pierde."],
+  ["DATA","En el próximo savepoint, el estado de la memoria baja al data volume."],
+  ["BKP","Los backups copian datos y logs para poder restaurar."],
+  ["CDS","Para leer, las vistas CDS calculan sobre las columnas, sin tablas de totales."]]}},
+{id:"FIO",lab:"Fiori",name:"SAP Fiori",d:"Launchpad, apps y OData",m:"PP",i:"tiles",
+ intro:"Fiori es la interfaz web de SAP. La pantalla corre en el navegador (SAPUI5) y habla con el servidor por servicios OData. En S/4HANA es la interfaz estándar y el frontend suele estar embebido en el mismo sistema.",
+ ecc:{intro:"Fiori es la interfaz web de SAP. La pantalla corre en el navegador (SAPUI5) y habla con el servidor por servicios OData. En ECC hace falta un servidor frontend con SAP Gateway y hay menos apps disponibles."},
+ pts:["Fiori no reemplaza las autorizaciones: cada app termina validando los mismos objetos de autorización que la transacción equivalente.","Despliegue embebido (frontend dentro del mismo S/4HANA) o hub (servidor frontend separado): cambia dónde se revisan roles y servicios."],
+ bands:[["Frontend (lo que corre en el navegador)",0,0,"PP"],["Contenido del launchpad y SAP Gateway",1,1,"PP"],["Backend",2,2,"IT"]],
+ nodes:[
+ {k:"NAV",c:1,r:0,t:"Navegador",d:"PC, tablet o celular",body:"El usuario entra por HTTPS a la dirección del launchpad. Delante de los servidores suele haber un SAP Web Dispatcher que recibe y reparte las conexiones."},
+ {k:"FLP",c:2,r:0,t:"Fiori Launchpad",d:"Página de inicio",body:"Arma la página de inicio de cada usuario con sus mosaicos, agrupados en espacios y páginas (o grupos, en versiones anteriores).",tx:["/UI2/FLP"]},
+ {k:"APP",c:3,r:0,t:"App Fiori",d:"SAPUI5 · HTML5",body:"Aplicación web que se descarga al navegador. Hay apps transaccionales, analíticas y de consulta de objetos; un mosaico también puede abrir una transacción clásica en Web GUI o una pantalla Web Dynpro.",nav:[["arq","UI·WG","Web GUI"]]},
+ {k:"CAT",c:1,r:1,t:"Catálogos y roles",d:"Qué mosaicos ve cada uno",body:"Las apps se agrupan en catálogos, y los catálogos se asignan a roles en PFCG. El usuario ve las apps de los catálogos de sus roles.",
+  pts:["Ver un mosaico no alcanza para ejecutar: también hacen falta las autorizaciones del backend.","Y al revés: sin mosaico, un servicio OData puede seguir accesible si el usuario tiene la autorización para iniciarlo."],
+  tx:["PFCG","/UI2/FLPD_CUST","/UI2/FLPCM_CUST"],tab:["AGR_USERS","AGR_1251"],nav:[["flow","ROL","Proceso: Gestión de roles"]]},
+ {k:"ODATA",c:2,r:1,t:"Servicio OData",d:"SAP Gateway",body:"Cada app lee y graba datos llamando a servicios OData que publica SAP Gateway.",pts:["Cada servicio OData es una puerta de entrada a datos: importa cuáles están activos y quién puede iniciarlos."]},
+ {k:"ACT",c:3,r:1,t:"Activación",d:"Servicios activos",body:"Un servicio OData funciona solo si está activado en SAP Gateway y su nodo ICF está activo.",pts:["Servicios activos: solo los que se usan (OData V2 en /IWFND/MAINT_SERVICE; OData V4 en /IWFND/V4_ADMIN).","Errores de servicios y de autorización: /IWFND/ERROR_LOG."],tx:["/IWFND/MAINT_SERVICE","SICF","/IWFND/ERROR_LOG"]},
+ {k:"AUTH",c:1,r:2,m:"IT",t:"Autorizaciones",d:"S_SERVICE + negocio",body:"Para ejecutar una app el usuario necesita permiso para iniciar su servicio OData (objeto S_SERVICE en OData V2) y, además, las autorizaciones de negocio de siempre.",
+  pts:["S_SERVICE con asterisco: permite iniciar cualquier servicio.","Autorizaciones faltantes de un usuario: SU53."],tx:["SUIM","SU53","PFCG"]},
+ {k:"ABAP",c:2,r:2,m:"IT",t:"Lógica ABAP y CDS",d:"Backend",body:"El servicio OData llama a la lógica de negocio en ABAP y a las vistas CDS, que resuelven la consulta o la grabación con las mismas validaciones que una transacción.",nav:[["arq","HANA·CDS","Vistas CDS"]]},
+ {k:"DB",c:3,r:2,m:"MM",t:"SAP HANA",d:"Base de datos",body:"Los datos salen de la base y vuelven a la app por el mismo camino.",ecc:{t:"Base de datos",d:"AnyDB o HANA"},nav:[["arq","HANA","Lámina: Base de datos"]]}],
+ edges:[["NAV","FLP","","h"],["FLP","APP","","h"],["FLP","CAT"],["APP","ODATA","OData"],["ODATA","ACT","","l"],["CAT","AUTH"],["ODATA","ABAP"],["ABAP","DB","","h"]],
+ tour:{t:"qué pasa al abrir una app",steps:[
+  ["NAV","El usuario abre el launchpad en el navegador."],
+  ["FLP","El launchpad arma la página con los mosaicos del usuario."],
+  ["CAT","Los mosaicos salen de los catálogos incluidos en sus roles."],
+  ["APP","Al tocar un mosaico, la app se carga en el navegador."],
+  ["ODATA","La app pide los datos a un servicio OData."],
+  ["AUTH","El servidor verifica el permiso para ese servicio y las autorizaciones de negocio."],
+  ["ABAP","La lógica ABAP y las vistas CDS resuelven la consulta."],
+  ["DB","Los datos salen de la base y vuelven a la app."]]}},
+{id:"LAND",lab:"Paisaje",name:"Paisaje de sistemas",d:"DEV → QAS → PRD",m:"GRC",i:"route",
+ intro:"Los cambios no se hacen en producción: se desarrollan en DEV, se prueban en QAS y recién después se importan a PRD, viajando en órdenes de transporte.",
+ pts:["Cada cambio en PRD debería poder rastrearse hasta una orden de transporte aprobada.","Existencia real del sistema de calidad y uso para pruebas antes de cada pase."],
+ nav:[["flow","CHG","Proceso: Gestión de cambios"]],
+ bands:[["Sistemas",0,0,"GRC"],["Transporte y controles",1,1,"IT"]],
+ nodes:[
+ {k:"DEV",c:1,r:0,t:"DEV · Desarrollo",d:"Donde se cambia",body:"Único sistema donde se desarrolla y se configura. Cada cambio queda registrado en una orden de transporte.",tx:["SE38","SE09"],nav:[["flow","CHG·1","Paso: Desarrollar"]]},
+ {k:"QAS",c:2,r:0,t:"QAS · Calidad",d:"Donde se prueba",body:"Copia representativa de producción donde se importan y prueban los cambios antes de pasarlos.",pts:["Evidencia de pruebas y aprobación del usuario antes del pase a PRD."]},
+ {k:"PRD",c:3,r:0,t:"PRD · Producción",d:"Donde se opera",body:"Sistema productivo. Recibe los cambios solo por transporte.",pts:["Órdenes importadas a PRD sin pasar por QAS.","Quién importó cada orden y si es distinto de quien la desarrolló."],tx:["STMS"],nav:[["flow","CHG·4","Paso: Importar a PRD"]]},
+ {k:"ORD",c:1,r:1,m:"IT",t:"Orden de transporte",d:"Workbench · Customizing",body:"Paquete con los objetos modificados. Las órdenes workbench llevan programas, objetos del repositorio y customizing independiente de mandante; las órdenes customizing llevan la configuración propia de un mandante.",tx:["SE09","SE10"],tab:["E070","E071"]},
+ {k:"COLA",c:2,r:1,m:"IT",t:"Cola de importación",d:"TMS",body:"El sistema de gestión de transportes (TMS) define las rutas entre sistemas y mantiene la cola de órdenes a importar y el historial de importaciones.",pts:["El historial de importaciones de STMS puede estar incompleto: conviene cruzarlo con E070 y E071 y con los logs del directorio de transporte."],tx:["STMS"],tab:["E070","E071"],nav:[["flow","CHG·CT·SEG","Control: SoD de transportes"]]},
+ {k:"LOCK",c:3,r:1,m:"IT",t:"Sistema cerrado",d:"SCC4 · SE06",body:"En producción el sistema y el mandante se dejan no modificables, para que nadie cambie programas ni configuración a mano.",tx:["SCC4","SE06"],tab:["T000"],nav:[["flow","CHG·CT·PRD","Control: PRD cerrado"],["arq","MAN·CPRD","Mandante productivo"]]}],
+ edges:[["DEV","QAS","","h"],["QAS","PRD","","h"],["DEV","ORD"],["QAS","COLA"],["PRD","LOCK"],["ORD","COLA","","h"]],
+ tour:{t:"el camino de un cambio",steps:[
+  ["DEV","El cambio se hace en desarrollo."],
+  ["ORD","Queda registrado en una orden de transporte, que se libera al terminar."],
+  ["QAS","La orden se importa en calidad y se prueba."],
+  ["COLA","Con la aprobación, entra a la cola de importación de producción."],
+  ["PRD","Se importa a producción."],
+  ["LOCK","En producción no se cambia a mano: el sistema y el mandante están cerrados."]]}}
+];
+let ABANDS=[],AEDGES=[],tour=null;
+function archNodes(){
+  const r=[];
+  ARCH.forEach(s=>s.nodes.forEach(a=>{const o=sys==="ecc"&&a.ecc?{...a,...a.ecc}:a;
+    r.push({id:s.id+"·"+a.k,t:o.t,d:o.d,ar:true,A:o,fl:s.id,m:a.m||s.m,p:s.id,w:150,h:36,gc:a.c,gr:a.r,k:[o.body,...(o.pts||[]),...(o.tx||[]),...(o.tab||[])]})}));
+  return r}
+/* Posiciones de la vista Arquitectura: filas dentro de una banda a 64 px, salto de banda a 86 px */
+function archLayout(order){
+  ABANDS=[];AEDGES=[];
+  order.forEach(s=>{
+    const bandOf=r=>s.bands.findIndex(b=>r>=b[1]&&r<=b[2]),rows=Math.max(...s.nodes.map(n=>n.r))+1,rowY=[];
+    let y=cur+34;
+    for(let r=0;r<rows;r++){if(r)y+=bandOf(r)===bandOf(r-1)?64:86;rowY[r]=y}
+    s.bands.forEach(b=>ABANDS.push({x:226,y:rowY[b[1]]-40,w:532,h:rowY[b[2]]-rowY[b[1]]+68,lab:b[0],m:b[3]||s.m}));
+    N.filter(n=>n.fl===s.id).forEach(n=>{n.x=X[n.gc];n.cy=rowY[n.gr]});
+    s.edges.forEach(e=>AEDGES.push({s:s.id,a:s.id+"·"+e[0],b:s.id+"·"+e[1],lab:e[2]||"",ty:e[3]||"v"}));
+    const root=by(s.id);root.x=X[0];root.cy=(rowY[0]+rowY[rows-1])/2;
+    cur=rowY[rows-1]+28+40})}
+/* Nodos recorridos hasta el paso actual del recorrido animado */
+const tourPath=()=>ARCH.find(s=>s.id===tour.s).tour.steps.slice(0,tour.i+1).map(x=>tour.s+"·"+x[0]);
+function stopTour(){if(tour){clearTimeout(tour.t);tour=null}}
+function playTour(s){stopTour();sel=s;tour={s,i:0,done:false};tourTick()}
+function tourTick(){
+  const st=ARCH.find(x=>x.id===tour.s).tour.steps;
+  tour.done=tour.i>=st.length-1;draw();showNode(tour.s+"·"+st[tour.i][0]);
+  if(!tour.done)tour.t=setTimeout(()=>{tour.i++;tourTick()},1900)}
+/* Bandas, flechas y etiquetas de la vista Arquitectura (los nodos los dibuja draw) */
+function archSvg(rel,soft0){
+  const tp=tour?tourPath():null,rootSel=sel&&by(sel).mod&&sel,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let h=ABANDS.map(b=>`<rect class="ab" style="--c:${col(b.m)}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="12"/><text class="abl" x="${b.x+12}" y="${b.y+16}">${b.lab}</text>`).join(""),lab="",pk="";
+  AEDGES.forEach(e=>{
+    const a=sh(by(e.a)),b=sh(by(e.b)),v=e.ty==="v",d=v?spath(a,b):path(a,b),is=(x,y)=>(x===e.a&&y===e.b)||(x===e.b&&y===e.a);
+    let dim,cls="";
+    if(tp){const L=tp.length,now=L>1&&is(tp[L-2],tp[L-1]),past=tp.some((x,j)=>j>0&&j<L-1&&is(tp[j-1],x));
+      dim=!now&&!past;cls=now?" run":past?" hi":"";
+      if(now&&!still)pk=`<circle class="pk" r="4.5"><animateMotion dur="1s" begin="indefinite" fill="freeze" path="${d}"${tp[L-1]===e.a?' keyPoints="1;0" keyTimes="0;1" calcMode="linear"':""}/></circle>`}
+    else if(rel){dim=!(e.a===sel||e.b===sel||rel.includes(e.a)&&rel.includes(e.b));cls=rootSel===e.s?" run":e.a===sel||e.b===sel?" hi":""}
+    else dim=soft0&&!(hitSet.has(e.a)&&hitSet.has(e.b));
+    h+=`<path class="e sq${cls}" ${v?`data-sa="${e.a}" data-sb="${e.b}"`:`data-a="${e.a}" data-b="${e.b}"`}${e.ty==="l"?"":' marker-end="url(#ar)"'} opacity="${dim?.15:1}" d="${d}"/>`;
+    if(e.lab)lab+=`<text class="ael" x="${v?(a.x+a.w/2+b.x+b.w/2)/2:(a.x+a.w+b.x)/2}" y="${v?(a.cy+b.cy)/2+3:a.cy-8}" opacity="${dim?.15:1}">${e.lab}</text>`});
+  return h+lab+pk}
+function archDetail(n){
+  const s=ARCH.find(x=>x.id===(n.mod?n.id:n.fl)),c=col(n.m),o=sys==="ecc"&&s.ecc?{...s,...s.ecc}:s;
+  const sec=(t,b)=>`<div style="margin-top:10px"><span class="mut">${t}</span>${b}</div>`;
+  const pts=l=>l&&l.length?sec("Para auditoría:",ul(l)):"";
+  const txs=l=>l&&l.length?sec("Transacciones:","<br>"+l.map(x=>{const t=TX.find(y=>y.c===x);return t?`<a class="l" data-tx="${x}">${x}</a> <span class="mut">${t.d}</span>`:`<span class="k">${x}</span>`}).join("<br>")):"";
+  const tabs=l=>{l=(l||[]).filter(x=>T.find(r=>r[0]===x));return l.length?sec("Tablas:",tabBlock(l)):""};
+  const navs=l=>l&&l.length?sec("Relacionado:","<br>"+l.map(x=>`<a class="l" data-nav="${x[0]}|${x[1]}">${x[2]} →</a>`).join("<br>")):"";
+  if(n.mod){const st=s.tour.steps,ti=tour&&tour.s===s.id?tour.i:-1,playing=ti>=0&&!tour.done;
+    return `<b style="color:${c}">${s.lab}</b> · <b>${s.name}</b><div style="margin-top:6px">${o.intro}</div>`+
+      `<div style="margin-top:12px"><button class="tb" data-tour="${playing?"":s.id}">${playing?"■ Detener":ti>=0?"↻ Repetir el recorrido":"▶ Reproducir el recorrido"}</button></div>`+
+      sec(`Recorrido: ${s.tour.t}`,`<ol class="ts">${st.map((x,i)=>`<li class="${ti<0?"":i<ti?"dn":i===ti?"cu":"fu"}"><a class="l" data-go="${s.id}·${x[0]}">${by(s.id+"·"+x[0]).t}</a><br>${x[1]}</li>`).join("")}</ol>`)+pts(o.pts)+navs(o.nav)}
+  const nb=AEDGES.filter(e=>e.a===n.id||e.b===n.id).map(e=>{const x=e.a===n.id?e.b:e.a;return `<li><a class="l" data-go="${x}">${by(x).t}</a>${e.lab?` <span class="mut">vía ${e.lab}</span>`:""}</li>`}).join("");
+  return `<b style="color:${c}">${s.lab}</b> · <b>${n.t}</b> <span class="mut">– ${n.d}</span><div style="margin-top:8px">${n.A.body}</div>`+pts(n.A.pts)+txs(n.A.tx)+tabs(n.A.tab)+navs(n.A.nav)+(nb?sec("Se conecta con:",`<ul style="margin:4px 0 0;padding-left:20px">${nb}</ul>`):"")}
 /* BÚSQUEDA POR SÍNTOMA: pregunta de auditoría → pasos para responderla.
    kw: grupos de palabras sin tildes; el síntoma aparece si la búsqueda tiene al menos una de cada grupo.
    Paso: [vista, nodo en S/4HANA, nodo en ECC, qué mirar] */
@@ -636,38 +2055,57 @@ function wordHit(ql,txt){
   const cs=tk.map(w=>SYN.filter(c=>c.w.some(x=>has(w,x)))),ids=new Set(cs.flat().flatMap(c=>c.ids));
   return n=>{if(ids.has(n.c||n.id))return true;const s=norm(txt(n));
     return tk.every((w,i)=>s.includes(w)||cs[i].some(c=>c.w.some(x=>x.length>=4&&s.includes(x))))}}
+/* Pasos de la vista Procesos donde aparece una transacción (o una tabla, con isTab) */
+function flowRefs(code,isTab){
+  const l=FLOWS.flatMap(f=>f.steps.map((s,i)=>{const t=TX.find(x=>x.c===s[3]);
+    return (isTab?t&&(s[5]?mapT(s[5]):t.t).includes(code):t&&s[3]===code)?`<a class="l" data-nav="flow|${f.id}·${i+1}">${f.id} › ${i+1}. ${s[0]}</a>`:""}).filter(Boolean));
+  return l.length?`<div style="margin-top:8px"><span class="mut">En procesos:</span><br>${l.join("<br>")}</div>`:""}
 const tdesc=id=>(T.find(r=>r[0]===id)||[])[2]||"";
 const svg=document.getElementById("s");
+/* FIGURES sub-tab of Arquitectura: arqTab is "map" (node sheets) or "fig" (isometric figures); figLive is the running figure */
+const frameEl=document.querySelector(".frame");
+let arqTab="map",figId=FIGS[0].id,figLive=null;
+function renderFig(){
+  if(figLive){figLive.stop();figLive=null}
+  const f=FIGS.find(x=>x.id===figId)||FIGS[0],b=f.build();
+  document.getElementById("fignav").innerHTML=FIGS.map(x=>`<button class="tb${x.id===f.id?" on":""}" data-fig="${x.id}">${x.nav}</button>`).join("");
+  document.getElementById("figbody").innerHTML=b.html;figLive=b.mount(document.getElementById("figbody"))}
+function setArqTab(t,id){
+  arqTab=t;if(id&&FIGS.find(f=>f.id===id))figId=id;frameEl.dataset.at=t;
+  document.querySelectorAll("#arqtab .tb").forEach(b=>b.classList.toggle("on",b.dataset.at===t));
+  if(t==="fig"){sel=null;stopTour();draw();renderFig();document.getElementById("figs").scrollTop=0}else if(figLive){figLive.stop();figLive=null}
+  setHash()}
 let view="tab",N,kids,cur,hitSet=new Set(),dHits=[],q="";   /* dHits: nodos que coinciden directamente con la búsqueda */
 const by=id=>N.find(n=>n.id===id);
 function build(){
   const tx=view==="tx",ROW=tx?42:46;
-  const flow=view==="flow";
-  const roots=flow?FLOWS:MODS;
+  const flow=view==="flow",arq=view==="arq";
+  const roots=arq?ARCH:flow?FLOWS:MODS;
   const mods=roots.map(m=>({...m,mod:true,m:m.m||m.id,w:150,h:54,k:[]}));
   let rest=[];
-  if(flow)rest=flowNodes();else if(!tx)rest=T.map(a=>{const r=sys==="s4"&&S4R[a[0]];return{id:a[0],m:a[1],d:r?r.d:a[2],d0:a[2],k:a[3].split(","),p:a[4],w:140,h:38,r,nw:!!a[5],note:a[5]}});
+  if(arq)rest=archNodes();else if(flow)rest=flowNodes();else if(!tx)rest=T.map(a=>{const r=sys==="s4"&&S4R[a[0]];return{id:a[0],m:a[1],d:r?r.d:a[2],d0:a[2],k:a[3].split(","),p:a[4],w:140,h:38,r,nw:!!a[5],note:a[5]}});
   else MODS.forEach(m=>PROCS.forEach(p=>{
     const l=TX.filter(t=>t.m===m.id&&t.p===p);if(!l.length)return;
     rest.push({id:m.id+"·"+p,t:p,pr:p,proc:true,m:m.id,d:PN[p]?PN[p][0]:l.length+" transacciones",k:[],p:m.id,w:140,h:36});
-    l.forEach(t=>rest.push({id:t.c,tx:true,m:m.id,d:t.d,k:[t.p,...t.t],p:m.id+"·"+p,w:t.m==="GRC"?190:140,h:36}))}));
+    l.forEach(t=>rest.push({id:t.c,tx:true,m:m.id,d:t.d,k:[t.p,...t.t],p:m.id+"·"+p,w:t.m==="GRC"||t.c.length>14?190:140,h:36}))}));
   N=[...mods,...rest];
   const mk=()=>{kids={};N.forEach(n=>{if(n.p)(kids[n.p]=kids[n.p]||[]).push(n)})};mk();
   hitSet=new Set();dHits=[];
   const ql=q.trim().toLowerCase();
   if(ql){
-    const txt=n=>(n.mod?n.id+" "+(n.lab||"")+" "+n.name+" "+n.d:n.proc?n.t+" "+n.id+" "+n.d:n.tx?(n.c||n.id)+" "+n.d+" "+n.k.join(" ")+" "+((TX.find(t=>t.c===(n.c||n.id))||{}).n||""):n.id+" "+(n.d0||n.d)+" "+n.k.join(" ")+" "+(NOTES[n.id]||"")+" "+txOf(n.id).map(t=>t.c+" "+t.d+" "+(t.n||"")).join(" ")).toLowerCase();
+    const txt=n=>(n.mod?n.id+" "+(n.lab||"")+" "+n.name+" "+n.d:n.ar?n.t+" "+n.d+" "+n.k.join(" "):n.proc?n.t+" "+n.id+" "+n.d:n.tx?(n.c||n.id)+" "+n.d+" "+n.k.join(" ")+" "+((TX.find(t=>t.c===(n.c||n.id))||{}).n||""):n.id+" "+(n.d0||n.d)+" "+n.k.join(" ")+" "+(NOTES[n.id]||"")+" "+txOf(n.id).map(t=>t.c+" "+t.d+" "+(t.n||"")).join(" ")).toLowerCase();
     const down=n=>{(kids[n.id]||[]).forEach(k=>{hitSet.add(k.id);down(k)})};
     const sy=symOf(ql),ids=sy&&symIds(sy),hit=sy?n=>ids.includes(n.c||n.id):wordHit(ql,txt);
     N.forEach(n=>{if(hit(n)){dHits.push(n);hitSet.add(n.id);down(n);let a=n.p?by(n.p):null;while(a){hitSet.add(a.id);a=a.p?by(a.p):null}}});
-    if(!flow)Object.values(kids).forEach(l=>l.sort((a,b)=>(hitSet.has(a.id)?0:1)-(hitSet.has(b.id)?0:1)));
+    if(!flow&&!arq)Object.values(kids).forEach(l=>l.sort((a,b)=>(hitSet.has(a.id)?0:1)-(hitSet.has(b.id)?0:1)));
   }
   cur=34;
   const lay=(n,d)=>{const c=kids[n.id]||[];n.x=X[d];
     if(!c.length){n.cy=cur;cur+=ROW}else{c.forEach(k=>lay(k,d+1));n.cy=(c[0].cy+c[c.length-1].cy)/2}};
-  [...roots].sort((a,b)=>(hitSet.has(a.id)?0:1)-(hitSet.has(b.id)?0:1)).forEach(m=>{const mn=by(m.id);if(mn){lay(mn,0);cur+=18}});
+  const order=[...roots].sort((a,b)=>(hitSet.has(a.id)?0:1)-(hitSet.has(b.id)?0:1));
+  if(arq)archLayout(order);else order.forEach(m=>{const mn=by(m.id);if(mn){lay(mn,0);cur+=18}});
   svg.setAttribute("viewBox",`0 0 762 ${Math.max(cur,120)}`)}
-function setView(v){if(v===view)return;view=v;sel=null;build();document.querySelectorAll(".chip[data-v]").forEach(c=>c.classList.toggle("on",c.dataset.v===v))}
+function setView(v){if(v===view)return;view=v;sel=null;build();frameEl.dataset.v=v;if(figLive){figLive.stop();figLive=null}if(v==="arq"&&arqTab==="fig")renderFig();document.querySelectorAll(".chip[data-v]").forEach(c=>c.classList.toggle("on",c.dataset.v===v))}
 function setSys(s){if(s===sys)return;sys=s;sel=null;applySys();build();document.querySelectorAll(".chip[data-s]").forEach(c=>c.classList.toggle("on",c.dataset.s===s))}
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function ensure(id){if(!by(id)){q="";document.getElementById("q").value="";build()}}
@@ -699,14 +2137,19 @@ function adj(id){
   const n=by(id);
   if(n.mod)return N.filter(t=>t.m===id||t.fl===id).map(t=>t.id);
   const r=E.filter(e=>e[0]===id||e[1]===id).map(e=>e[0]===id?e[1]:e[0]);
+  if(n.ar)AEDGES.forEach(e=>{if(e.a===id)r.push(e.b);else if(e.b===id)r.push(e.a)});
   if(n.p)r.push(n.p);const dsc=x=>(kids[x]||[]).forEach(k=>{r.push(k.id);dsc(k.id)});dsc(id);return r}
 function draw(){
-  const rel=sel?[sel,...adj(sel)]:null,soft0=q.trim().length>0;
+  if(sel&&view==="arq"&&arqTab==="fig")setArqTab("map");
+  if(tour&&(view!=="arq"||sel!==tour.s))stopTour();
+  const tp=tour?tourPath():null,rel=tp?[sel,...tp]:sel?[sel,...adj(sel)]:null,soft0=q.trim().length>0;
   document.getElementById("qx").style.display=soft0?"flex":"none";
   let h="";
-  N.filter(n=>n.p&&!(n.sq>0)).forEach(n=>{const p=by(n.p),hi=sel&&(sel===n.id||sel===p.id||(by(sel).mod&&(by(sel).id===n.m||by(sel).id===n.fl)));
+  N.filter(n=>n.p&&!(n.sq>0)&&!n.ar).forEach(n=>{const p=by(n.p),hi=sel&&(sel===n.id||sel===p.id||(by(sel).mod&&(by(sel).id===n.m||by(sel).id===n.fl)));
     h+=`<path class="e${hi?" hi":""}" data-a="${p.id}" data-b="${n.id}" d="${path(sh(p),sh(n))}"/>`});
-  if(view==="flow"){h+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--mut)"/></marker></defs>`;
+  if(view==="flow"||view==="arq")h+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--mut)"/></marker></defs>`;
+  if(view==="arq")h+=archSvg(rel,soft0);
+  if(view==="flow"){
     /* la flecha se apaga como los nodos: queda visible si toca el nodo seleccionado o si sus dos pasos están activos */
     const sf=sel&&by(sel).mod&&sel;   /* las flechas se animan solo al seleccionar la raíz del proceso (no un paso, control o tabla) */
     SEQ.forEach(([a,b])=>{const dim=rel?!(a===sel||b===sel||rel.includes(a)&&rel.includes(b)):soft0&&!(hitSet.has(a)&&hitSet.has(b)),run=!dim&&sf&&by(a).fl===sf;
@@ -717,28 +2160,30 @@ function draw(){
     const y=n.cy-n.h/2,cx=n.x+n.w/2;
     const txt=n.mod?`<svg x="${n.x-34}" y="${n.cy-13}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${col(n.m)}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IP[n.i]}</svg><text class="t" x="${cx}" y="${y+23}" style="font-size:17px;fill:${col(n.m)}">${n.lab||n.id}</text><text class="d" x="${cx}" y="${y+40}" style="font-size:10px">${n.d}</text>`
       :`<text class="t" x="${cx}" y="${y+16}">${n.t||n.id}</text><text class="d" x="${cx}" y="${y+30}">${n.d.length>27?n.d.slice(0,26)+"…":n.d}</text>`;
-    const o=off(n);return `<g class="n c${n.id===sel?" sel":""}" style="--c:${col(n.m)}" data-id="${n.id}" opacity="${dim?.15:1}"${o[0]||o[1]?` transform="translate(${o[0]},${o[1]})"`:""}><rect x="${n.x}" y="${y}" width="${n.w}" height="${n.h}" rx="${n.mod?12:8}" stroke="${col(n.m)}" stroke-width="${n.mod?3:2}"${n.r||n.fc?' stroke-dasharray="5 3"':""}/>${txt}</g>`}).join("");
+    const o=off(n);return `<g class="n c${n.id===sel?" sel":""}${tp&&tp[tp.length-1]===n.id?" cur":""}" style="--c:${col(n.m)}" data-id="${n.id}" opacity="${dim?.15:1}"${o[0]||o[1]?` transform="translate(${o[0]},${o[1]})"`:""}><rect x="${n.x}" y="${y}" width="${n.w}" height="${n.h}" rx="${n.mod?12:8}" stroke="${col(n.m)}" stroke-width="${n.mod?3:2}"${n.r||n.fc?' stroke-dasharray="5 3"':""}/>${txt}</g>`}).join("");
   const nr=document.getElementById("nores");
   const sy=symOf(q),se=document.getElementById("sym");
   if(soft0&&hitSet.size===0&&!sy){nr.style.display="block";nr.textContent="Sin resultados para “"+q.trim()+"”"}else nr.style.display="none";
   se.classList.toggle("on",!!sy&&!sel);
   if(sy)se.innerHTML=`<div class="mut" style="font-size:12px">Búsqueda por síntoma</div><b>${sy.q}</b><ol>${sy.steps.map(s=>{const id=sys==="s4"?s[1]:s[2],d=s[0]==="tab"?tdesc(id):(TX.find(t=>t.c===id)||{}).d||"";return `<li><a class="l" data-sym="${s[0]}|${id}">${id}</a> <span class="mut">${d}</span><div style="margin-top:2px">${s[3]}</div></li>`}).join("")}</ol><div class="mut" style="font-size:12px">Los nodos de estos pasos quedan resaltados en el diagrama.</div>`;
   svg.innerHTML=h;updStick();
+  svg.querySelectorAll("animateMotion").forEach(a=>a.beginElement());
   const pan=document.getElementById("det"),d=document.getElementById("dc");
   pan.classList.toggle("on",!!sel);setHash();if(!sel)return;
   const n=by(sel),code=codeOf(n);
   const chain=[];for(let x=n;x;x=x.p?by(x.p):null)chain.unshift(x);
   document.getElementById("bc").innerHTML=chain.length>1?chain.map((x,i)=>i<chain.length-1?`<a class="l" data-go="${x.id}">${nlab(x)}</a>`:`<b>${nlab(x)}</b>`).join(' <span>›</span> '):"";
   document.getElementById("dt").innerHTML=(code?`<button class="tb" data-cp="${code}">⧉ Copiar ${code}</button>`:"")+`<button class="tb" data-link>🔗 Copiar link</button>`;
+  if(view==="arq"){d.innerHTML=archDetail(n);return}
   if(n.cl){d.innerHTML=ctlDetail(n);return}
   if(view==="flow"&&!n.tx){d.innerHTML=flowDetail(n);return}
   if(n.proc){const L=TX.filter(t=>t.m===n.m&&t.p===n.pr),tb=[...new Set(L.flatMap(t=>t.t))],pn=PN[n.pr];d.innerHTML=`<b style="color:${col(n.m)}">${n.m}</b> · <b>${n.t}</b>${pn?` · <b>${pn[0]}</b>`:""} <span class="mut">· ${L.length} transacciones</span>${pn?`<div class="mut" style="margin-top:6px">${pn[1]}</div>`:""}<div style="margin-top:8px"><span class="mut">Tablas del proceso:</span>${tabBlock(tb)}</div>`;return}
-  if(n.tx){const t=TX.find(x=>x.c===(n.c||n.id)),tb=n.tb||t.t,j=joinsOf(tb);d.innerHTML=`<b style="color:${col(n.m)}">${t.m}</b> · <b>${t.c}</b> – ${t.d} <span class="mut">· ${t.p}</span>${t.n?`<div style="margin-top:8px">${t.n}</div>`:""}<div style="margin-top:8px"><span class="mut">Tablas que usa:</span>${tabBlock(tb)}</div>${j?`<div><span class="mut">Uniones entre ellas:</span><ul style="margin:4px 0 0;padding-left:20px">${j}</ul></div>`:""}`;return}
+  if(n.tx){const t=TX.find(x=>x.c===(n.c||n.id)),tb=n.tb||t.t,j=joinsOf(tb);d.innerHTML=`<b style="color:${col(n.m)}">${t.m}</b> · <b>${t.c}</b> – ${t.d} <span class="mut">· ${t.p}</span>${t.n?`<div style="margin-top:8px">${t.n}</div>`:""}<div style="margin-top:8px"><span class="mut">Tablas que usa:</span>${tabBlock(tb)}</div>${n.c?`<div style="margin-top:8px"><a class="l" data-nav="tx|${t.c}">Ver ${t.c} en Transacciones →</a></div>`:flowRefs(t.c)}${j?`<div><span class="mut">Uniones entre ellas:</span><ul style="margin:4px 0 0;padding-left:20px">${j}</ul></div>`:""}`;return}
   if(n.mod&&view==="tx"){const tb=T.filter(r=>r[1]===n.id).map(r=>r[0]);d.innerHTML=`<b style="color:${col(n.m)}">${n.id}</b> · <b>${n.name}</b> <span class="mut">– ${n.d}</span><div class="mut" style="margin-top:6px">${TX.filter(t=>t.m===n.id).length} transacciones</div><div style="margin-top:8px"><span class="mut">Tablas del módulo:</span>${tabBlock(tb)}</div>`;return}
   if(n.mod){
     d.innerHTML=`<b style="color:${col(n.m)}">${n.id}</b> · <b>${n.name}</b> <span class="mut">– ${n.d}</span><div style="margin-top:8px"><span class="mut">Tablas:</span><br>${N.filter(t=>t.m===n.id&&!t.mod).map(t=>`<a class="l" data-go="${t.id}">${t.id}</a> <span class="mut">${t.d}</span>`).join("<br>")}</div><div style="margin-top:8px"><span class="mut">Transacciones:</span><br>${txl(TX.filter(t=>t.m===n.id))}</div>`;return}
   const rl=E.filter(e=>e[0]===sel||e[1]===sel).map(e=>{const o=e[0]===sel?e[1]:e[0];return `<li><a class="l" data-go="${o}">${o}</a> <span class="mut">vía ${e[2]}</span></li>`}).join("");
-  d.innerHTML=`<a class="l" data-go="${n.m}" style="color:${col(n.m)}">${n.m}</a> · <b>${n.id}</b> – ${n.d0||n.d}${n.r?`<div class="mut" style="margin:8px 0;padding:8px 10px;border:1px dashed var(--bd);border-radius:8px">S/4HANA: ${n.r.n}</div>`:n.nw?`<div class="mut" style="margin:8px 0;padding:8px 10px;border:1px dashed var(--bd);border-radius:8px">${n.note}</div>`:""}${NOTES[n.id]?`<div style="margin:8px 0">${NOTES[n.id]}</div>`:""}<div style="margin:8px 0"><span class="mut">Campos clave:</span><br>${n.k.map(k=>`<span class="k">${k}</span>`).join("")}</div><span class="mut">Se une con:</span><ul style="margin:4px 0 0;padding-left:20px">${rl}</ul><div style="margin-top:8px"><span class="mut">Transacciones:</span><br>${txl(txOf(n.id),0)||'<span class="mut">–</span>'}<div class="mut" style="margin-top:4px">Ver datos crudos: SE16N · estructura: SE11</div></div>`;
+  d.innerHTML=`<a class="l" data-go="${n.m}" style="color:${col(n.m)}">${n.m}</a> · <b>${n.id}</b> – ${n.d0||n.d}${n.r?`<div class="mut" style="margin:8px 0;padding:8px 10px;border:1px dashed var(--bd);border-radius:8px">S/4HANA: ${n.r.n}</div>`:n.nw?`<div class="mut" style="margin:8px 0;padding:8px 10px;border:1px dashed var(--bd);border-radius:8px">${n.note}</div>`:""}${NOTES[n.id]?`<div style="margin:8px 0">${NOTES[n.id]}</div>`:""}<div style="margin:8px 0"><span class="mut">Campos clave:</span><br>${n.k.map(k=>`<span class="k">${k}</span>`).join("")}</div><span class="mut">Se une con:</span><ul style="margin:4px 0 0;padding-left:20px">${rl}</ul><div style="margin-top:8px"><span class="mut">Transacciones:</span><br>${txl(txOf(n.id),0)||'<span class="mut">–</span>'}<div class="mut" style="margin-top:4px">Ver datos crudos: SE16N · estructura: SE11</div></div>${flowRefs(n.id,1)}`;
 }
 const mapEl=document.querySelector(".map");
 /* El nodo del módulo acompaña el scroll: queda siempre en pantalla dentro de su propio bloque */
@@ -829,24 +2274,33 @@ mapEl.onclick=e=>{if(wasDrag)return;const g=e.target.closest(".n"),id=g&&g.datas
   lastClk={id,t:now};
   sel=g&&id!==sel?id:null;draw()};
 document.getElementById("det").onclick=e=>{const a=e.target.closest("[data-go]"),x=e.target.closest("[data-tx]"),tb=e.target.closest("[data-tab]"),
-  cp=e.target.closest("[data-cp]"),k=e.target.closest(".k"),pr=e.target.closest("[data-print]");
+  cp=e.target.closest("[data-cp]"),k=e.target.closest(".k"),pr=e.target.closest("[data-print]"),nv=e.target.closest("[data-nav]"),tr=e.target.closest("[data-tour]");
  if(cp)copy(cp.dataset.cp);
  else if(e.target.closest("[data-link]"))copy(location.href,"Link copiado");
  else if(k&&!/\s/.test(k.textContent))copy(k.textContent);
  else if(pr)printFlow(pr.dataset.print);
- else if(tb){setView("tab");ensure(tb.dataset.tab);sel=tb.dataset.tab;draw()}
- else if(a){ensure(a.dataset.go);sel=a.dataset.go;draw()}
- else if(x){if(view==="tx"){ensure(x.dataset.tx);sel=x.dataset.tx;draw()}else{q=x.dataset.tx;document.getElementById("q").value=q;sel=null;build();draw()}}};
-document.getElementById("sym").onclick=e=>{const a=e.target.closest("[data-sym]");if(!a)return;const[v,id]=a.dataset.sym.split("|");
- setView(v);ensure(id);sel=id;draw()};
+ else if(tr){if(tr.dataset.tour)playTour(tr.dataset.tour);else{stopTour();draw()}}
+ else if(nv){const i=nv.dataset.nav.indexOf("|");go(nv.dataset.nav.slice(0,i),nv.dataset.nav.slice(i+1))}
+ else if(tb)go("tab",tb.dataset.tab);
+ else if(a)go(view,a.dataset.go);
+ else if(x)go("tx",x.dataset.tx)};
+document.getElementById("sym").onclick=e=>{const a=e.target.closest("[data-sym]");if(!a)return;const[v,id]=a.dataset.sym.split("|");go(v,id)};
+/* NAVEGAR A UN NODO desde cualquier link: cambia de vista si hace falta, lo selecciona y lo centra en pantalla.
+   Si el nodo no existe en esa vista (p. ej. una transacción que no está en S/4HANA) avisa y no cambia nada. */
+function go(v,id){
+  const v0=view;stopTour();setView(v);ensure(id);
+  if(!by(id)){setView(v0);draw();toast(id+" no está disponible en "+(sys==="s4"?"S/4HANA":"ECC"));return}
+  sel=id;draw();focusNode(id)}
 document.getElementById("dx").onclick=()=>{sel=null;draw()};
+document.getElementById("arqtab").onclick=e=>{const b=e.target.closest("[data-at]");if(b)setArqTab(b.dataset.at)};
+document.getElementById("fignav").onclick=e=>{const b=e.target.closest("[data-fig]");if(b)setArqTab("fig",b.dataset.fig)};
 document.getElementById("q").oninput=e=>{q=e.target.value;build();document.querySelector(".map").scrollTop=0;draw();renderRes()};
 document.getElementById("qx").onclick=()=>{q="";const i=document.getElementById("q");i.value="";build();document.querySelector(".map").scrollTop=0;draw();i.focus();renderRes()};
 document.querySelectorAll(".chip[data-v]").forEach(b=>b.onclick=()=>{setView(b.dataset.v);draw()});
 document.querySelectorAll(".chip[data-s]").forEach(b=>b.onclick=()=>{setSys(b.dataset.s);draw()});
 /* RESULTADOS EN TODAS LAS VISTAS: corre la búsqueda en Tablas, Transacciones y Procesos (sin cambiar la vista actual)
    y los lista agrupados debajo de la búsqueda; un click o Enter lleva al nodo */
-const RV_ORDER=["tab","tx","flow"],RV_NAME={tab:"Tablas",tx:"Transacciones",flow:"Procesos"},RES_MAX=8;
+const RV_ORDER=["tab","tx","flow","arq"],RV_NAME={tab:"Tablas",tx:"Transacciones",flow:"Procesos",arq:"Arquitectura"},RES_MAX=8;
 const resEl=document.getElementById("res"),qIn=document.getElementById("q");
 let resAct=-1;
 function searchAll(){
@@ -867,7 +2321,7 @@ function renderRes(){
   resEl.classList.add("on");document.body.classList.add("res-on")}
 function closeRes(){resEl.classList.remove("on");document.body.classList.remove("res-on");resAct=-1}
 function goRes(it){const v=it.dataset.rv,id=it.dataset.rid;
-  setView(v);if(id){ensure(id);sel=by(id)?id:null}draw();if(sel)focusNode(sel);closeRes();qIn.blur()}
+  stopTour();setView(v);if(id){ensure(id);sel=by(id)?id:null}draw();if(sel)focusNode(sel);closeRes();qIn.blur()}
 function moveRes(d){const it=[...resEl.querySelectorAll(".ri")];if(!it.length)return;
   resAct=(resAct+d+it.length)%it.length;it.forEach((x,i)=>x.classList.toggle("act",i===resAct));it[resAct].scrollIntoView({block:"nearest"})}
 resEl.onmousedown=e=>e.preventDefault();   /* que la búsqueda no pierda el foco al hacer click en la lista */
@@ -878,19 +2332,25 @@ qIn.addEventListener("keydown",e=>{if(!resEl.classList.contains("on"))return;
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();moveRes(e.key==="ArrowDown"?1:-1)}
   else if(e.key==="Enter"){const it=resEl.querySelectorAll(".ri")[Math.max(resAct,0)];if(it){e.preventDefault();goRes(it)}}});
 /* LINKS DIRECTOS: la URL refleja vista y nodo (#procesos/P2P·CT·REL; con ECC: #ecc/procesos/...) */
-const VN={tab:"tablas",tx:"transacciones",flow:"procesos"},RV={tablas:"tab",transacciones:"tx",procesos:"flow"};
-function setHash(){const h="#"+(sys==="ecc"?"ecc/":"")+VN[view]+(sel?"/"+encodeURIComponent(sel):"");
+const VN={tab:"tablas",tx:"transacciones",flow:"procesos",arq:"arquitectura"},RV={tablas:"tab",transacciones:"tx",procesos:"flow",arquitectura:"arq"};
+function setHash(){const h="#"+(sys==="ecc"?"ecc/":"")+VN[view]+(view==="arq"&&arqTab==="fig"?"/figuras/"+figId:sel?"/"+encodeURIComponent(sel):"");
   if(location.hash!==h)history.replaceState(null,"",h)}
 function fromHash(){
   const p=location.hash.slice(1).split("/").filter(Boolean);
   setSys(p[0]==="ecc"?(p.shift(),"ecc"):"s4");setView(RV[p[0]]||"tab");
   const id=p.slice(1).map(decodeURIComponent).join("/");
-  if(id)ensure(id);sel=id&&by(id)?id:null;
+  const fg=view==="arq"&&p[1]==="figuras";
+  if(id&&!fg)ensure(id);sel=!fg&&id&&by(id)?id:null;
+  if(fg)setArqTab("fig",p[2]);else if(arqTab==="fig"&&view==="arq")setArqTab("map");
   draw();if(sel)focusNode(sel)}
+/* centra el nodo solo si quedó fuera de la parte visible (recorrido de Arquitectura) */
+function showNode(id){const n=by(id);if(!n)return;const r=svg.getBoundingClientRect(),m=mapEl.getBoundingClientRect(),y=r.top+n.cy*r.width/762;
+  if(y<m.top+50||y>m.bottom-50)focusNode(id)}
 /* centra el nodo en pantalla (al abrir un link) */
 function focusNode(id){requestAnimationFrame(()=>{const n=by(id);if(!n)return;
   const r=svg.getBoundingClientRect(),m=mapEl.getBoundingClientRect(),k=r.width/762;
-  mapEl.scrollTop+=r.top+n.cy*k-(m.top+m.height/2)})}
+  mapEl.scrollTop+=r.top+n.cy*k-(m.top+m.height/2);
+  if(mapEl.scrollWidth>mapEl.clientWidth+1)mapEl.scrollLeft+=r.left+(n.x+n.w/2)*k-(m.left+(m.width-340)/2)})}
 window.addEventListener("hashchange",fromHash);
 /* VISTA PREVIA al pasar el mouse por un nodo (no mientras se arrastra o se mueve el diagrama) */
 const nlab=x=>x.mod?x.lab||x.id:x.tx?x.c||x.id:x.t||x.id;
@@ -903,7 +2363,7 @@ svg.addEventListener("pointerover",e=>{const g=e.target.closest(".n");if(!g||dra
   if(by(g.dataset.id))preview(g.dataset.id)});
 svg.addEventListener("pointerout",e=>{const g=e.target.closest(".n");if(g&&!g.contains(e.relatedTarget))unpreview()});
 /* COPIAR: código principal del nodo, campos (chips) y link */
-const codeOf=n=>n.tx?n.c||n.id:n.ft||n.ref||(!n.mod&&!n.proc&&!n.st&&!n.fc?n.id:"");
+const codeOf=n=>n.ar?"":n.tx?n.c||n.id:n.ft||n.ref||(!n.mod&&!n.proc&&!n.st&&!n.fc?n.id:"");
 let toastT=0;
 function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),1400)}
 function copy(t,msg){
@@ -930,6 +2390,7 @@ document.onkeydown=e=>{const qi=document.getElementById("q"),typing=/INPUT|TEXTA
   if(e.key!=="Escape")return;
   if(sel&&!(typing&&q)){sel=null;draw();return}
   if(q){document.getElementById("qx").click();if(!typing)qi.blur()}else qi.blur()};
+document.head.appendChild(document.createElement("style")).textContent=K.ISO_CSS;
 fromHash();
 </script>
 </body>

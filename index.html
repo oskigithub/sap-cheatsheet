@@ -8,6 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAP CheatSheet</title>
 <style>
+/* Background of every view (Procesos, Tablas, Transacciones, Arquitectura): the former Transacciones background, 10% darker */
+:root{--frame-bg:color-mix(in srgb,color-mix(in srgb,#fff 2%,var(--bg)) 90%,#000)}
 /* Siempre en modo oscuro */
 :root{color-scheme:dark;--bg:#090909;--fg:#e8eaed;--mut:#98a2ae;--card:#13161b;--bd:#262b33;--sb:#394049;--mm:#fbbf24;--sd:#4ade80;--fi:#60a5fa;--aa:#f87171;--co:#22d3ee;--pp:#a78bfa;--pm:#f472b6;--qm:#a3e635;--it:#5fb4d1;--grc:#2dd4bf;--hr:#818cf8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -16,7 +18,7 @@ h1{font-size:18px;margin:0}
 .sep{width:4px;height:4px;border-radius:50%;background:var(--fg);opacity:1;margin:0 6px;align-self:center;flex:none}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .bar{display:flex;flex:1 1 360px;flex-wrap:wrap;gap:8px}
-.frame{position:relative;flex:1;min-height:0;display:flex;background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.frame{position:relative;flex:1;min-height:0;display:flex;background:var(--frame-bg);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
 .sw{position:relative;flex:1 1 200px}.srch{position:relative;display:block}
 .srch>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--mut);pointer-events:none}
 #qx{display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;padding:0;align-items:center;justify-content:center}
@@ -92,12 +94,14 @@ button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):ho
   --anatomy-shade-0:color-mix(in srgb,var(--c) 12%,#0b0b0b);--anatomy-shade-1:color-mix(in srgb,var(--c) 16%,#0d0d0d);--anatomy-shade-2:color-mix(in srgb,var(--c) 21%,#0f0f0f);--anatomy-shade-3:color-mix(in srgb,var(--c) 27%,#111);
   --anatomy-hi:color-mix(in srgb,var(--c) 18%,#d4d4d4);--anatomy-lit:#fff;--anatomy-mid:color-mix(in srgb,var(--c) 60%,#222);--anatomy-lo:color-mix(in srgb,var(--c) 45%,#111);--anatomy-faint:color-mix(in srgb,var(--c) 25%,#111);--anatomy-dot:color-mix(in srgb,var(--c) 70%,#fff)}
 .figsub{flex-basis:100%;display:flex;justify-content:center;gap:6px;margin-top:5px}#fignav:has(.figsub){margin-bottom:2px}#figs:has(.figsub) .iso-plate{padding-top:0}#fignav .figsub .tb{font-size:12px;padding:4px 10px}
-#figs{display:none;position:absolute;inset:0;z-index:5;overflow:auto;background:color-mix(in srgb,#fff 2%,var(--bg));padding:8px 28px 24px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+#figs{display:none;position:absolute;inset:0;z-index:5;overflow:auto;background:var(--frame-bg);padding:8px 28px 24px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
 .frame[data-v="arq"] #figs{display:block}
 #fignav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}#figbody{max-width:1180px;margin:0 auto}
 #figs .iso-plate{position:relative;margin-right:40px;background:none;box-shadow:none;padding:12px 0 30px;--anatomy-paper:var(--card)}
 /* Progress bar of a figure: vertical, on the right of the diagram; drag it to move the run */
-#figs .iso-stage>svg{width:103%;max-width:none;margin-left:-1.5%}
+#figs .iso-stage>svg{width:92.7%;max-width:none;margin:0 auto}  /* 90% of the former 103% base size */
+/* Parts of a figure that the run lights up: a click moves the run there. Empty space drags the panel. */
+#figs .fclick{cursor:pointer}#figs.panning,#figs.panning *{cursor:grabbing!important;user-select:none}
 .fscrub{position:absolute;top:44px;bottom:40px;right:-40px;width:22px;cursor:ns-resize;touch-action:none;outline:none}
 .fscrub .fs-tr,.fscrub .fs-fill{position:absolute;left:10px;top:0;width:2px;border-radius:2px}.fscrub .fs-tr{bottom:0;background:var(--bd)}.fscrub .fs-fill{background:var(--mut)}
 .fscrub .fs-tk{position:absolute;left:6px;width:10px;height:1px;background:var(--sb)}
@@ -167,7 +171,7 @@ a.l{color:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
   <button class="chip on" data-s="s4">S/4HANA</button>
   <button class="chip" data-s="ecc">ECC</button></div></div>
 <div class="frame" data-v="flow"><div id="figs" class="iso"><div id="fignav"></div><div id="figbody"></div></div><div class="map"><svg id="s"></svg><div class="legal">SAP es marca registrada de SAP SE.</div></div><div id="nores"></div><div id="sym"></div><div id="det"><button id="dx" aria-label="Cerrar">×</button><div id="bc"></div><div id="dt"></div><div id="dc"></div></div></div><div id="toast" role="status"></div><div id="print"></div>
-<div class="mut" id="ver" style="font-size:12px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><div id="zc"><button id="zo" aria-label="Alejar" title="Alejar">−</button><button id="zr" title="Volver a 100%">100%</button><button id="zi" aria-label="Acercar" title="Acercar">+</button></div><span>Versión 1.3 · 10/11/2026</span></div>
+<div class="mut" id="ver" style="font-size:12px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><div id="zc"><button id="zo" aria-label="Alejar" title="Alejar">−</button><button id="zr" title="Volver a 100%">100%</button><button id="zi" aria-label="Acercar" title="Acercar">+</button></div><span>Versión 1.4 · 10/11/2026</span></div>
 <script>
 /* Anatomy isometric kit (iso-kit.mjs, MIT license), inlined as K so the page keeps no external files */
 const K=(()=>{
@@ -1020,6 +1024,17 @@ function figRun(root,total,frame,marks){
   const key=e=>{const d=e.key==="ArrowDown"||e.key==="ArrowRight"?1:e.key==="ArrowUp"||e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();
     let i=M.length-1;while(i>0&&M[i]>t+1e-3)i--;i=d>0?(i+1)%M.length:t-M[i]<.5?Math.max(0,i-1):i;t=M[i];hold=performance.now()+HOLD};
   el.onkeydown=key;if(stage)stage.onkeydown=key;
+  /* Clicking a part of the diagram that the run lights up, or that the moving dot passes through, moves the run (and the
+     bar) to the first moment that happens. The moments are found once, by sampling the timeline. */
+  const pk=root.querySelector('[data-part="pk"]'),parts=[...root.querySelectorAll("[data-part]")].filter(e=>e!==pk),first=new Map(),N=400;
+  const cand=[...new Set([...parts,...root.querySelectorAll("svg g.td-box,svg .td-wp,svg>g[transform]")])],boxes=cand.map(e=>e.getBoundingClientRect());
+  for(let i=0;i<N;i++){const s=i/N*total;frame(s,0);
+    parts.forEach(p=>{if(!first.has(p)&&["on","ok","ko"].some(c=>p.classList.contains(c)))first.set(p,s)});
+    if(pk&&pk.style.opacity!=="0"){const r=pk.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+      if(r.width)cand.forEach((e,j)=>{const q=boxes[j];if(!first.has(e)&&q.width&&x>=q.left&&x<=q.right&&y>=q.top&&y<=q.bottom)first.set(e,s)})}}
+  first.forEach((_,p)=>p.classList.add("fclick"));
+  if(stage)stage.addEventListener("click",e=>{if(window.figPanned)return;const p=e.target.closest(".fclick");if(!p||!first.has(p))return;
+    t=Math.min(first.get(p)+total/N,total*.9999);hold=performance.now()+HOLD});
   frame(0,0);   /* first state right away, before the first animation frame */
   const loop=figLoop(dt=>{const still=drag||performance.now()<hold;if(!still)t=(t+dt)%total;el.classList.toggle("hold",still);frame(t,dt);
     const v=(t/total*100).toFixed(2)+"%";if(v!==shown){shown=v;fill.style.height=v;kn.style.top=v;el.setAttribute("aria-valuenow",Math.round(t/total*100))}});
@@ -2114,13 +2129,13 @@ const PKEY={ROL:"shield",ACC:"keyuser",CHG:"toolbox",P2P:"cart",O2C:"coin",R2R:"
 const PSIZE={box:.95};
 const PICO={};
 const procIcon=(n,x,y)=>{const k=PKEY[n.id]||MKEY[n.id]||"coin";if(!PICO[k]){
-  /* fit the drawing in its cell, measure what was really drawn, then place it so its right edge sits at x=45 and it is
+  /* fit the drawing in its cell, measure what was really drawn, then place it so its right edge sits at x=41 (12 px from the node) and it is
      centred on the node: the same gap to the node for every icon */
   const z=PSIZE[k]||1,[pts,draw]=PISO[k],P=K.fitProjection(pts,48*z,46*z,{pad:3}),g=draw(figKit(P));
   let m=document.getElementById("picm");
   if(!m){m=document.createElementNS("http://www.w3.org/2000/svg","svg");m.id="picm";m.setAttribute("class","iso picon");m.setAttribute("aria-hidden","true");m.style.cssText="position:absolute;left:-9999px;top:0;width:10px;height:10px";document.body.appendChild(m)}
   m.innerHTML=g;const b=m.getBBox();m.innerHTML="";
-  PICO[k]=`<g transform="translate(${(45-b.x-b.width).toFixed(2)} ${(23-b.y-b.height/2).toFixed(2)})">${g}</g>`}return `<g class="iso picon" transform="translate(${x} ${y})">${PICO[k]}</g>`};
+  PICO[k]=`<g transform="translate(${(41-b.x-b.width).toFixed(2)} ${(23-b.y-b.height/2).toFixed(2)})">${g}</g>`}return `<g class="iso picon" transform="translate(${x} ${y})">${PICO[k]}</g>`};
 /* BÚSQUEDA POR SÍNTOMA: pregunta de auditoría → pasos para responderla.
    kw: grupos de palabras sin tildes; el síntoma aparece si la búsqueda tiene al menos una de cada grupo.
    Paso: [vista, nodo en S/4HANA, nodo en ECC, qué mirar] */
@@ -2235,7 +2250,7 @@ function build(){
   const order=[...roots].sort((a,b)=>(hitSet.has(a.id)?0:1)-(hitSet.has(b.id)?0:1));
   order.forEach(m=>{const mn=by(m.id);if(mn){lay(mn,0);cur+=18}});
   svg.setAttribute("viewBox",`0 0 762 ${Math.max(cur,120)}`)}
-function setView(v){if(v===view)return;view=v;sel=null;build();frameEl.dataset.v=v;if(figLive){figLive.stop();figLive=null}if(v==="arq")renderFig();document.querySelectorAll(".chip[data-v]").forEach(c=>c.classList.toggle("on",c.dataset.v===v))}
+function setView(v){if(v===view)return;view=v;sel=null;build();frameEl.dataset.v=v;if(figLive){figLive.stop();figLive=null}if(v==="arq")renderFig();document.querySelectorAll(".chip[data-v]").forEach(c=>c.classList.toggle("on",c.dataset.v===v));if(typeof zSync==="function")zSync()}
 function setSys(s){if(s===sys)return;sys=s;sel=null;applySys();build();document.querySelectorAll(".chip[data-s]").forEach(c=>c.classList.toggle("on",c.dataset.s===s))}
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function ensure(id){if(!by(id)){q="";document.getElementById("q").value="";build()}}
@@ -2345,14 +2360,52 @@ function setZ(z,cx,cy){
   mapEl.style.setProperty("--px",Z>1.01?"160px":"0px");mapEl.style.setProperty("--py",Z>1.01?"120px":"0px");
   const q=svg.getBoundingClientRect();
   mapEl.scrollLeft+=q.left+ux*q.width-cx;mapEl.scrollTop+=q.top+uy*q.height-cy;
-  updStick();zr.textContent=Math.round(Z*100)+"%";
-  document.getElementById("zc").classList.toggle("act",Math.abs(Z-1)>=.01);
-  document.getElementById("zo").disabled=Z<=.5+.001;document.getElementById("zi").disabled=Z>=3-.001}
+  updStick();zLabel(Z)}
+/* Zoom label and limits of the buttons, for the zoom of the view on screen */
+function zLabel(z){zr.textContent=Math.round(z*100)+"%";
+  document.getElementById("zc").classList.toggle("act",Math.abs(z-1)>=.01);
+  document.getElementById("zo").disabled=z<=.5+.001;document.getElementById("zi").disabled=z>=3-.001}
+/* Zoom of the Arquitectura figures: the whole figure (diagram, legend and text) is scaled with CSS zoom over its width at
+   100%, so it grows past the panel and the panel scrolls; the point under the cursor stays put */
+let FZ=1,FW=0;const figsEl=document.getElementById("figs"),figBody=document.getElementById("figbody");
+const figBase=()=>{const cs=getComputedStyle(figsEl);return Math.min(1180,figsEl.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))};
+function setFZ(z,cx,cy){
+  z=Math.max(.5,Math.min(3,z));if(Math.abs(z-FZ)<.001)return;
+  const r=figsEl.getBoundingClientRect(),ax=cx-r.left,ay=cy-r.top,px=figsEl.scrollLeft+ax,py=figsEl.scrollTop+ay,k=z/FZ;
+  if(FZ===1)FW=figBase();FZ=z;
+  if(Math.abs(FZ-1)<.001){FZ=1;figBody.style.zoom="";figBody.style.width=""}else{figBody.style.width=FW+"px";figBody.style.zoom=FZ}
+  figsEl.scrollLeft=px*k-ax;figsEl.scrollTop=py*k-ay;zLabel(FZ)}
+window.addEventListener("resize",()=>{if(FZ!==1){FW=figBase();figBody.style.width=FW+"px"}});
+function zSync(){zLabel(view==="arq"?FZ:Z)}
+/* Drag the empty space of a figure to move it, as in the map: scroll where the panel overflows, elastic where it does not */
+let fpan=null;window.figPanned=false;
+figsEl.addEventListener("pointerdown",e=>{
+  if(e.button!==0||e.pointerType==="touch"||e.target.closest("a,button,input,.fscrub,.fclick,.iso-caption,.figdocs"))return;
+  if(e.target===figsEl&&(e.offsetX>figsEl.clientWidth||e.offsetY>figsEl.clientHeight))return;   /* scroll bars */
+  fpan={x:e.clientX,y:e.clientY,l:figsEl.scrollLeft,t:figsEl.scrollTop,moved:false};window.figPanned=false});
+window.addEventListener("pointermove",e=>{
+  if(!fpan)return;const dx=e.clientX-fpan.x,dy=e.clientY-fpan.y;
+  if(!fpan.moved){if(Math.hypot(dx,dy)<5)return;fpan.moved=true;window.figPanned=true;figsEl.classList.add("panning");getSelection().removeAllRanges()}
+  const ox=figsEl.scrollWidth>figsEl.clientWidth+1,oy=figsEl.scrollHeight>figsEl.clientHeight+1,M=60,el=v=>M*Math.tanh(v/M);
+  if(ox)figsEl.scrollLeft=fpan.l-dx;if(oy)figsEl.scrollTop=fpan.t-dy;
+  if(!ox||!oy){figBody.style.transition="none";figBody.style.transform=`translate(${ox?0:el(dx)}px,${oy?0:el(dy)}px)`}});
+const endFpan=()=>{if(!fpan)return;if(fpan.moved&&figBody.style.transform){figBody.style.transition="transform .3s cubic-bezier(.2,.8,.2,1)";figBody.style.transform=""}
+  fpan=null;figsEl.classList.remove("panning");setTimeout(()=>{window.figPanned=false},0)};
+window.addEventListener("pointerup",endFpan);window.addEventListener("pointercancel",endFpan);
 const zctr=()=>{const r=mapEl.getBoundingClientRect();return[r.left+(r.width-340)/2,r.top+r.height/2]};
-document.getElementById("zi").onclick=()=>setZ(Z*1.25,...zctr());
-document.getElementById("zo").onclick=()=>setZ(Z/1.25,...zctr());
-zr.onclick=()=>{const r=mapEl.getBoundingClientRect();setZ(1,r.left+r.width/2,r.top+r.height/2)};
-mapEl.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();setZ(Z*Math.exp(-e.deltaY*(e.deltaMode?.05:.0015)),e.clientX,e.clientY)},{passive:false});
+const fctr=()=>{const r=figsEl.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+/* the buttons move in steps of 10%, landing on round values even after a free zoom with the wheel */
+const zUp=z=>Math.floor(z*10+1e-6)/10+.1,zDn=z=>Math.ceil(z*10-1e-6)/10-.1;
+document.getElementById("zi").onclick=()=>view==="arq"?setFZ(zUp(FZ),...fctr()):setZ(zUp(Z),...zctr());
+document.getElementById("zo").onclick=()=>view==="arq"?setFZ(zDn(FZ),...fctr()):setZ(zDn(Z),...zctr());
+zr.onclick=()=>{if(view==="arq"){setFZ(1,...fctr());return}const r=mapEl.getBoundingClientRect();setZ(1,r.left+r.width/2,r.top+r.height/2)};
+/* Ctrl+wheel also moves in steps of 10%: one step per wheel notch; small trackpad deltas add up until they make a step */
+let wAcc=0;
+const wStep=(e,z,set)=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();
+  wAcc+=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);if(Math.abs(wAcc)<50)return;
+  const up=wAcc<0;wAcc=0;set(up?zUp(z()):zDn(z()),e.clientX,e.clientY)};
+mapEl.addEventListener("wheel",e=>wStep(e,()=>Z,setZ),{passive:false});
+figsEl.addEventListener("wheel",e=>wStep(e,()=>FZ,setFZ),{passive:false});
 const ptrs=new Map();let pinch=null,pan=null;
 svg.addEventListener("pointerdown",e=>{
   if(e.pointerType==="touch"){ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:Z};drag=null;wasDrag=true}}

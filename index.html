@@ -85,12 +85,13 @@ button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):ho
 #fignav .tb{font-size:13.5px;padding:6px 12px}#fignav .tb.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 #figs .iso-caption{color:#c9d2dd}#figs .figdocs{max-width:980px;margin:12px auto 0;font-size:13px;line-height:1.7;color:var(--mut)}
 #figs .figdocs a{color:var(--fi);text-decoration:underline;text-underline-offset:2px}#figs .figdocs a:hover{color:var(--fg)}
-/* Isometric icons of the process roots, tinted with the process colour */
+/* Isometric icons of the process roots, tinted with the process colour; the map never clips them at its edge */
+#s{overflow:visible}
 .iso.picon{--anatomy-paper:color-mix(in srgb,var(--c) 14%,#101010);--anatomy-face:color-mix(in srgb,var(--c) 20%,#141414);--anatomy-top:color-mix(in srgb,var(--c) 42%,#151515);
   --anatomy-lit-top:color-mix(in srgb,var(--c) 50%,#181818);--anatomy-lit-shade:color-mix(in srgb,var(--c) 24%,#111);
   --anatomy-shade-0:color-mix(in srgb,var(--c) 12%,#0b0b0b);--anatomy-shade-1:color-mix(in srgb,var(--c) 16%,#0d0d0d);--anatomy-shade-2:color-mix(in srgb,var(--c) 21%,#0f0f0f);--anatomy-shade-3:color-mix(in srgb,var(--c) 27%,#111);
-  --anatomy-hi:color-mix(in srgb,var(--c) 80%,#fff);--anatomy-mid:color-mix(in srgb,var(--c) 60%,#222);--anatomy-lo:color-mix(in srgb,var(--c) 45%,#111);--anatomy-faint:color-mix(in srgb,var(--c) 25%,#111);--anatomy-dot:color-mix(in srgb,var(--c) 70%,#fff)}
-.figsub{flex-basis:100%;display:flex;justify-content:center;gap:6px;margin-top:16px}#fignav .figsub .tb{font-size:12px;padding:4px 10px}
+  --anatomy-hi:color-mix(in srgb,var(--c) 18%,#d4d4d4);--anatomy-lit:#fff;--anatomy-mid:color-mix(in srgb,var(--c) 60%,#222);--anatomy-lo:color-mix(in srgb,var(--c) 45%,#111);--anatomy-faint:color-mix(in srgb,var(--c) 25%,#111);--anatomy-dot:color-mix(in srgb,var(--c) 70%,#fff)}
+.figsub{flex-basis:100%;display:flex;justify-content:center;gap:6px;margin-top:5px}#fignav:has(.figsub){margin-bottom:2px}#figs:has(.figsub) .iso-plate{padding-top:0}#fignav .figsub .tb{font-size:12px;padding:4px 10px}
 #figs{display:none;position:absolute;inset:0;z-index:5;overflow:auto;background:color-mix(in srgb,#fff 2%,var(--bg));padding:8px 28px 24px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
 .frame[data-v="arq"] #figs{display:block}
 #fignav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}#figbody{max-width:1180px;margin:0 auto}
@@ -1705,7 +1706,7 @@ const txOf=id=>TX.filter(t=>t.t.includes(id));
 const tabBlock=l=>l.map(x=>{const r=T.find(q=>q[0]===x);return r?`<div style="margin:6px 0"><a class="l" data-tab="${x}">${x}</a><button class="cp" data-cp="${x}" title="Copiar ${x}">⧉</button> <span class="mut">${r[2]}</span><br>${r[3].split(",").map(k=>`<span class="k">${k}</span>`).join("")}</div>`:""}).join("")||'<div class="mut" style="margin:6px 0">Sin tablas cargadas para esta transacción (puede leer logs, archivos o memoria).</div>';
 const joinsOf=l=>E.filter(e=>l.includes(e[0])&&l.includes(e[1])).map(e=>`<li>${e[0]} – ${e[1]} <span class="mut">vía ${e[2]}</span></li>`).join("");
 const txl=(l,sm)=>l.map(t=>`<a class="l" data-tx="${t.c}">${t.c}</a> <span class="mut">${sm?t.m+" · ":""}${t.d} · ${t.p}</span>`).join("<br>");
-const X=[48,238,418,598];
+const X=[58,248,428,608];
 const PROCS=["Maestros","Nómina","P2P","Inventario","O2C","R2R","Tesorería","A2R","Costos","Producción","Mantenimiento","Calidad","Seguridad","Administración","Transportes","Desarrollo","Workflow","Fiori","Acceso GRC","Logs GRC"];
 // Procesos con sigla en inglés: [nombre en español, significado]
 const PN={P2P:["Compra a pago","Procure-to-Pay: de la solicitud de compra al pago al proveedor."],
@@ -1966,88 +1967,160 @@ function flowDetail(n){
     `<div style="margin-top:10px"><span class="mut">Cómo analizarlo:</span>${ul(c.rev)}</div>`}
   if(n.ft){const r=T.find(x=>x[0]===n.ft);return `<b style="color:${col(n.m)}">${f.id}</b> · <b>${n.ft}</b> – ${n.d}${r?tabBlock([n.ft]):`<div class="mut" style="margin-top:8px">Tabla no incluida en el mapa por módulo; verificar en SE11.</div>`}`}
   return ""}
-/* Isometric icons for the process roots in Procesos (Anatomy kit through TD.icon), one per FLOWS icon name. Each is
-   drawn once in a 42 x 40 cell and tinted with the colour of its process (CSS class picon). */
-/* Isometric icons of the process roots in Procesos, one per process, chosen by the user (options A/B).
-   Drawn with the Anatomy kit inside a 42 x 40 cell. People are rounded (cylinder body, rounded head). */
-const rot45=(u,v)=>[(u-v)*Math.SQRT1_2,(u+v)*Math.SQRT1_2];
-const rrot=(u0,u1,v0,v1)=>[rot45(u0,v0),rot45(u1,v0),rot45(u1,v1),rot45(u0,v1)];
-const personPart=(cyl,x,y)=>cyl(x,y,6.2,0,13,{steps:36,bevel:1.6,tone:"hi"})+cyl(x,y,4.2,13,7,{steps:30,bevel:2.2,tone:"hi"});
+/* Isometric icons of the process roots in Procesos, one per process, redrawn from the user's inspirations.
+   Drawn with the Anatomy kit in a 44 x 42 cell (+x goes right-down, +y left-down, +z up). Each icon declares its
+   full bounding box, so the fit never cuts a corner. Upright parts (shield, key, coin, gear, cart...) are prisms whose
+   outline lies in a vertical plane: the silhouette is stroked behind the fills, so curved sides show no seams. */
+const bb=(x0,x1,y0,y1,z0,z1)=>[x0,x1].flatMap(x=>[y0,y1].flatMap(y=>[[x,y,z0],[x,y,z1]]));
+const arc=(cu,cz,r,a0,a1,n=24)=>Array.from({length:n+1},(_,i)=>{const a=(a0+(a1-a0)*i/n)*Math.PI/180;return [cu+r*Math.cos(a),cz+r*Math.sin(a)]});
+const ring=(cu,cz,r,n=48)=>arc(cu,cz,r,0,360,n).slice(0,-1);
+const wpath=(d,w,tone="hi")=>`<path class="iso-line" data-tone="${tone}" style="stroke-width:calc(var(--anatomy-weight) * ${w})" d="${d}"/>`;
+/* Upright prism: outline O in (u,z); ax "y" puts u along x with the face toward +y (left-front), ax "x" puts u along y
+   with the face toward +x (right-front). The front cap is lit, the sides are shaded. */
+const prism=({k,at},O,o={})=>{
+  const ax=o.ax||"y",d0=o.d0??-1,d1=o.d1??1,sh=o.shade??1,tone=o.tone||"hi",P3=(u,z,d)=>ax==="y"?[u,d,z]:[d,u,z];
+  const F=O.map(([u,z])=>at(P3(u,z,d1))),B=O.map(([u,z])=>at(P3(u,z,d0))),n=O.length;
+  const q=O.map((_,i)=>{const j=(i+1)%n;return k.pathOf([F[i],F[j],B[j],B[i]],true)}),fp=k.pathOf(F,true),bp=k.pathOf(B,true);
+  return `<g class="iso-solid" data-seamless="">`+wpath(bp+q.join(""),2,tone)+
+    [bp,...q].map(d=>`<path class="iso-shade" data-shade="${sh}" d="${d}"/>`).join("")+
+    `<path class="iso-top" d="${fp}"/><path class="iso-line" data-tone="${tone}" d="${fp}"/></g>`};
+/* Path of points (u,z) lying on a vertical face at depth d */
+const onFace=({k,at},ax,d)=>(pts,closed=false)=>k.pathOf(pts.map(([u,z])=>at(ax==="y"?[u,d,z]:[d,u,z])),closed);
+const glow=d=>`<path style="fill:var(--anatomy-hi);opacity:.35" d="${d}"/>`;
+const hole=d=>`<path class="iso-shade" data-shade="0" d="${d}"/><path class="iso-line" data-tone="lo" d="${d}"/>`;
+const rect=(u0,u1,z0,z1)=>[[u0,z0],[u1,z0],[u1,z1],[u0,z1]];
+/* Rounded person (round head over rounded shoulders), drawn in screen space at the ground point (x,y) */
+const person=({at},x,y)=>{
+  const o=at([0,0,0]),ux=at([1,0,0]),uy=at([0,1,0]),uz=at([0,0,1]);
+  const S0=(ux[0]-uy[0])/Math.SQRT2,E=(ux[1]+uy[1]-2*o[1])/Math.SQRT2,Z=o[1]-uz[1];
+  const b=at([x,y,0]),R=5.6,H=10.5,ST=3.2,rx=R*S0,ry=R*E,hs=ST*Z,rd=(H-ST)*Z;
+  const body=(cx,rx,ry,y0,hs,rd)=>`M${cx-rx} ${y0}L${cx-rx} ${y0-hs}A${rx} ${rd} 0 0 1 ${cx+rx} ${y0-hs}L${cx+rx} ${y0}A${rx} ${ry} 0 0 1 ${cx-rx} ${y0}Z`;
+  const C=(cx,cy,r)=>`M${cx-r} ${cy}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+  const bd=body(b[0],rx,ry,b[1],hs,rd),hl=body(b[0]-rx*.22,rx*.6,ry*.6,b[1]-ry*.3,hs*.8,rd*.82);
+  const hr=3.9*S0,hc=at([x,y,H+1.4+3.9]),hd=C(hc[0],hc[1],hr);
+  return `<g class="iso-solid"><path class="iso-shade" data-shade="2" d="${bd}"/><path class="iso-top" style="opacity:.8" d="${hl}"/><path class="iso-line" data-tone="hi" d="${bd}"/>`+
+    `<path class="iso-shade" data-shade="2" d="${hd}"/><path class="iso-top" style="opacity:.8" d="${C(hc[0]-hr*.2,hc[1]-hr*.2,hr*.68)}"/><path class="iso-line" data-tone="hi" d="${hd}"/></g>`};
+/* Open-end wrench standing in a vertical plane: base at (cu,z0), tilted ang degrees, scale s */
+const wrench=(f,cu,z0,ang,s,d0,d1)=>{const a=ang*Math.PI/180,c=Math.cos(a),n=Math.sin(a);
+  const W=[[-1.2,0],[1.2,0],[1.2,12.5],[3.2,14],[3.2,17],[1.4,18.6],[1,16.4],[-1,16.4],[-1.4,18.6],[-3.2,17],[-3.2,14],[-1.2,12.5]];
+  return prism(f,W.map(([t,l])=>[cu+(t*c+l*n)*s,z0+(-t*n+l*c)*s]),{d0,d1})};
 const PISO={
-  /* ROL A · upright shield with thickness, an inner panel and a check, as in the inspiration */
-  shield:[[[-11,0,0],[11,4,0],[-11,0,24],[11,4,24]],({k,S,L,at})=>{
-    const O=[[-11,24],[11,24],[11,14],[7,6],[0,0],[-7,6],[-11,14]];
-    const F=O.map(([x,z])=>at([x,0,z])),B=O.map(([x,z])=>at([x,4,z])),I=O.map(([x,z])=>at([x*.76,0,12+(z-12)*.8]));
-    const sides=O.map((_,i)=>{const j=(i+1)%O.length;return k.pathOf([F[i],F[j],B[j],B[i]],true)}).join("");
-    const solid=(d,o)=>S({fill:d,shades:o.sh?[d]:[],top:o.top?d:"",outline:d},{tone:o.tone});
-    const fd=k.pathOf(F,true);
-    return solid(sides,{sh:1,tone:"mid"})+solid(fd,{top:1,tone:"hi"})+
-      L(k.pathOf(I,true),{tone:"lo"})+L(k.pathOf([at([-5,0,13]),at([-1.5,0,8]),at([5,0,18])],false),{tone:"lo"})}],
-  /* ACC B · one rounded person with a padlock, as in the inspiration */
-  keyuser:[[[-11,-7,0],[21,-7,0],[-11,7,0],[21,7,0],[-4,0,20],[20,0,14]],({box:b,cyl})=>
-    personPart(cyl,-4,0)+
-    b({x:8,y:-6,w:11,d:12,r:1.4},0,8,{bevel:.5,tone:"hi"})+
-    b({x:9,y:-5,w:2.2,d:2.2,r:.6},8,5,{bevel:.3,tone:"mid"})+b({x:14.6,y:-5,w:2.2,d:2.2,r:.6},8,5,{bevel:.3,tone:"mid"})+
-    b({x:9,y:-5,w:7.8,d:2.2,r:.6},12,2,{bevel:.3,tone:"mid"})+
-    cyl(13.5,0.5,1.3,8,.4,{steps:14,tone:"lo"})],
-  /* CHG B · toolbox with a wrench on the lid */
-  toolbox:[[[-17,-11,0],[17,11,0],[-17,-11,15],[17,11,15],[14,-5,16]],({box:b,cyl})=>
-    b({x:-16,y:-10,w:32,d:20,r:1.4},0,12,{bevel:.5,tone:"hi"})+b({x:-16.5,y:-10.5,w:33,d:21,r:1.6},12,3,{bevel:.5,tone:"hi"})+
-    b({x:-7,y:-1.5,w:14,d:3,r:1.2},15,3,{bevel:.4})+b({x:-12,y:6,w:14,d:1.8,r:.6},15,1.4,{bevel:.2,tone:"hi"})+cyl(12,6.9,2.2,15,1.4,{steps:18,tone:"hi"})],
-  /* P2P A · shopping cart drawn on the diagonal, with two boxes inside */
-  cart:[[...rrot(-22,12,-8,8).map(p=>[p[0],p[1],0]),...rrot(-22,12,-8,8).map(p=>[p[0],p[1],21])],({k,P,S,cyl})=>{
-    const E=(ring,z,h,o={})=>S(k.extrude(ring,z,h,P,{convex:true,bevel:o.bevel||0}),{tone:o.tone||"mid"});
-    return E(rrot(-12,12,-8,8),5,11,{bevel:.5,tone:"hi"})+E(rrot(-22,-12,-1.4,1.4),14,2,{bevel:.2,tone:"hi"})+
-      E(rrot(-7,1,-5,3),16,5,{bevel:.3,tone:"hi"})+E(rrot(2,9,-4,4),16,3.5,{bevel:.3,tone:"hi"})+
-      [[-8,-6],[8,-6],[-8,6],[8,6]].map(([u,v])=>{const p=rot45(u,v);return cyl(p[0],p[1],2.4,0,3,{steps:16,tone:"lo"})}).join("")}],
-  /* O2C A · stacks of coins */
-  coin:[[[-15,-12,0],[13,-13,0],[-14,15,0],[7,15,0],[-15,-12,14],[7,15,12]],({cyl,byDepth})=>
-    byDepth([[-7,-4,5],[6,-6,4],[0,8,3]]).map(([cx,cy,n])=>Array.from({length:n},(_,j)=>cyl(cx,cy,7,j*2.6,2.1,{steps:26,bevel:.3,tone:"hi"})).join("")).join("")],
-  /* R2R B · stack of ledger books */
-  book:[[[-14,-18,0],[17,-18,0],[-14,20,0],[17,20,0],[-14,-18,13.5],[17,20,13.5]],({box:b,poly,L})=>
-    [0,4.5,9].map((z,i)=>b({x:-14+i*1.5,y:-18+i*1.5,w:28,d:36,r:1.2},z,4,{bevel:.4,tone:"hi"})).join("")+
-    L([0,1,2,3,4].map(j=>poly([[-8,-11+j*6,13.1],[j===4?2:11,-11+j*6,13.1]],false)).join(""),{tone:"lo"})],
-  /* A2R B · office building with a tower crane on the roof */
-  crane:[[[-10,-10,0],[10,10,0],[-10,-10,30],[10,10,30],[-18,8,42],[8,8,42]],({box:b,D,at,L,poly})=>
-    b({x:-10,y:-10,w:20,d:20,r:.8},0,30,{bevel:.4,tone:"hi"})+
-    D([6,12,18,24].flatMap(z=>[-5,0,5].flatMap(v=>[at([v,10,z]),at([10,v,z])])),{size:.55,tone:"hi"})+
-    b({x:7,y:7,w:1.8,d:1.8,r:.3},30,12,{bevel:.2,tone:"hi"})+b({x:-18,y:6.5,w:27,d:1.6,r:.4},41,1.6,{bevel:.2,tone:"hi"})+
-    L(poly([[-15,7,40.8],[-15,7,30]],false),{tone:"lo"})],
-  /* H2R B · rounded person holding a folder */
-  folderuser:[[[-12,-10,0],[18,10,0],[-12,10,0],[18,-10,0],[-4,0,20],[5,0,4]],({box:b,cyl})=>
-    personPart(cyl,-4,0)+b({x:6,y:-4,w:12,d:9,r:.6},0,2,{bevel:.3,tone:"hi"})+b({x:6,y:-4,w:5,d:2,r:.4},2,1.2,{bevel:.2,tone:"hi"})],
-  /* PLP A · plant building with chimney */
-  fact:[[[-17,-11,0],[17,-11,0],[-17,12,0],[17,12,0],[-17,-11,22],[12,-4,30]],({box:b,cyl})=>
-    b({x:-17,y:-11,w:34,d:23,r:1},0,14,{bevel:.4,tone:"hi"})+b({x:-17,y:-11,w:15,d:23,r:1},14,6,{bevel:.3})+cyl(11,-4,3.2,14,14,{steps:20})],
-  /* INV · pallet with three taped cardboard boxes stacked in a pyramid, as in the inspiration */
-  shelf:[[[-17,-13,0],[17,15,0],[-17,-13,21],[17,15,21]],({box:b,L,poly})=>
-    b({x:-17,y:-13,w:34,d:28,r:1.2},0,1.6,{bevel:.3,tone:"mid"})+
-    b({x:-15,y:-11,w:14,d:12,r:.6},1.6,10,{bevel:.4,tone:"hi"})+
-    b({x:1,y:-11,w:14,d:12,r:.6},1.6,10,{bevel:.4,tone:"hi"})+
-    b({x:-7,y:-2,w:14,d:12,r:.6},11.6,9,{bevel:.4,tone:"hi"})+
-    L([poly([[-8,-11,1.7],[-8,1,1.7]],false),poly([[8,-11,1.7],[8,1,1.7]],false),poly([[-8,-2,20.7],[6,-2,20.7]],false)].join(""),{tone:"lo"})],
-  /* MNT B · gear wheel with a hub */
-  gear:[[[-18,-18,0],[18,18,0],[-18,-18,7],[18,18,7]],({k,P,S,cyl,box:b})=>{
-    let o=cyl(0,0,13,0,5,{steps:48,bevel:.8,tone:"hi"});
-    for(let i=0;i<12;i++){const a=i/12*Math.PI*2,cx=Math.cos(a)*14.5,cy=Math.sin(a)*14.5;o+=b({x:cx-2.2,y:cy-2,w:4.4,d:4,r:.6},0,5,{bevel:.3,tone:"hi"})}
-    return o+cyl(0,0,4.2,5,1.2,{steps:24,tone:"lo"})}],
-  /* CAL A · magnifying glass over a part */
-  lens:[[[-16,-12,0],[20,12,0],[-16,-12,7],[20,12,7]],({box:b,cyl})=>
-    b({x:-14,y:-10,w:18,d:14,r:1.4},0,4,{bevel:.4,tone:"hi"})+cyl(6,4,9,4,2,{steps:40,bevel:.5,tone:"hi"})+
-    cyl(6,4,6.4,6,1,{steps:36,tone:"lo"})+b({x:15,y:2,w:10,d:2.4,r:1},4,2.2,{bevel:.3,tone:"hi"})],
-  /* TES A · safe with dial and feet */
-  safe:[[[-14,-12,0],[14,12,0],[-14,-12,26],[14,12,26]],({box:b,cyl})=>
-    b({x:-14,y:-12,w:28,d:24,r:1.4},0,26,{bevel:.6,tone:"hi"})+b({x:-14.8,y:-12.8,w:29.6,d:25.6,r:1.6},0,1.2,{bevel:.2})+
-    cyl(0,0,6,26,2,{steps:32,bevel:.6,tone:"hi"})+cyl(0,0,2,28,1,{steps:20,tone:"lo"})+
-    [[-10,-7],[10,-7],[-10,7],[10,7]].map(([x,y])=>cyl(x,y,1.4,26,1.4,{steps:14,tone:"lo"})).join("")],
-  /* COS B · bar chart of costs */
-  bars:[[[-18,-12,0],[18,12,0],[-18,-12,24]],({box:b})=>
-    b({x:-18,y:-12,w:36,d:24,r:1},0,1.2,{bevel:.3})+
-    [[-14,10],[-6,16],[2,7],[10,20]].map(([x,h],i)=>b({x:x,y:-7,w:5,d:8,r:.4},1.2,h,{bevel:.3,tone:i%2?"mid":"hi"})).join("")]};
-/* Process -> icon name (options chosen by the user) */
-const PKEY={ROL:"shield",ACC:"keyuser",CHG:"toolbox",P2P:"cart",O2C:"coin",R2R:"book",A2R:"crane",H2R:"folderuser",PLP:"fact",INV:"shelf",MNT:"gear",CAL:"lens",TES:"safe",COS:"bars"};
+  /* ROL · upright shield facing left-front, with an inner rim and a check */
+  shield:[bb(-11,11,-2,2,0,25),f=>{
+    const qb=(a,c,b,n)=>Array.from({length:n},(_,i)=>{const t=i/n,m=1-t;return [m*m*a[0]+2*m*t*c[0]+t*t*b[0],m*m*a[1]+2*m*t*c[1]+t*t*b[1]]});
+    const cb=(a,b,c,d,n)=>Array.from({length:n},(_,i)=>{const t=i/n,m=1-t;return [0,1].map(j=>m*m*m*a[j]+3*m*m*t*b[j]+3*m*t*t*c[j]+t*t*t*d[j])});
+    const O=[...qb([-10.5,24],[0,26.5],[10.5,24],12),[10.8,24],...cb([10.8,14],[10.8,5],[5,.4],[0,0],14),...cb([0,0],[-5,.4],[-10.8,5],[-10.8,14],14),[-10.8,24]];
+    const on=onFace(f,"y",2.05);
+    return prism(f,O,{d0:-2,d1:2})+f.L(on(O.map(([u,z])=>[u*.78,13.5+(z-13.5)*.8]),true),{tone:"hi"})+
+      wpath(on([[-5,13],[-1.6,9.2],[5.6,17.6]]),3,"hi")}],
+  /* ACC · one large key, leaning, with a hole in its bow */
+  keyuser:[bb(-6.2,7,-1.4,1.4,-.4,18.4),f=>{
+    const a=-32*Math.PI/180,c=Math.cos(a),n=Math.sin(a),T=([u,z])=>[u*c-(z-9.5)*n,10+u*n+(z-9.5)*c],head=arc(0,14,4.5,-105.5,-434.5,40);
+    const K=[[-1.2,0],...head,[1.2,5.5],[4.2,5.5],[4.2,3.8],[2.8,3.8],[2.8,2.2],[4.2,2.2],[4.2,0]].map(T);
+    return prism(f,K,{d0:-1.4,d1:1.4})+hole(onFace(f,"y",1.45)(ring(0,14.8,1.7,24).map(T),true))}],
+  /* CHG · open toolbox with two wrenches and a screwdriver */
+  toolbox:[bb(-15,15,-10,9,0,27),f=>{const{box:b,cyl,at,k}=f;
+    return prism(f,rect(-15,15,11,20.5),{d0:-9.4,d1:-8})+
+      b({x:-15,y:-8,w:30,d:16,r:1},0,11,{bevel:.4,tone:"hi"})+
+      hole(k.pathOf([[-13.4,-6.4],[13.4,-6.4],[13.4,6.4],[-13.4,6.4]].map(([x,y])=>at([x,y,11])),true))+
+      b({x:-2.5,y:8,w:5,d:.8,r:.3},7.4,2.4,{bevel:.2,tone:"hi"})+
+      wrench(f,-6,11.4,-16,.85,-2,-.8)+wrench(f,-1.5,11.4,14,.85,.4,1.6)+
+      cyl(8,1,1.7,11,8,{steps:28,bevel:.6,tone:"hi"})+cyl(8,1,.55,19,3,{steps:14,tone:"hi"})}],
+  /* P2P · shopping cart seen from the side, as an extruded glyph with its wheels */
+  cart:[bb(-11,18,-7,7,0,22),f=>{
+    const lx=z=>-7-3*(z-7)/9.5,rx=z=>8.5+2.5*(z-7)/9.5,on=onFace(f,"y",5.05),W=(u,d0,d1)=>prism(f,ring(u,2.4,2.4,32),{d0,d1});
+    return W(-4.5,-7,-5.2)+W(7,-7,-5.2)+prism(f,rect(-7,10,4.8,6.2),{d0:-5,d1:5})+
+      prism(f,[[-10,16.5],[11,16.5],[8.5,7],[-7,7]],{d0:-5,d1:5})+
+      prism(f,[[9,14.6],[10.8,14.6],[14.4,20],[17.6,20],[17.6,21.6],[13.4,21.6]],{d0:-5,d1:5})+
+      f.L([10.2,13.3].map(z=>on([[lx(z),z],[rx(z),z]])).join("")+[1/3,2/3].map(t=>on([[-7+15.5*t,7],[-10+21*t,16.5]])).join(""),{tone:"mid"})+
+      W(-4.5,5.2,7)+W(7,5.2,7)}],
+  /* O2C · one coin standing on a small plinth, with a dollar sign */
+  coin:[bb(-11,11,-4,4,0,24),f=>{
+    const on=onFace(f,"y",1.85);
+    return f.box({x:-7,y:-4,w:14,d:8,r:1.5},0,1.4,{bevel:.3,tone:"hi"})+prism(f,ring(0,12.6,11,56),{d0:-1.8,d1:1.8})+
+      f.L(on(ring(0,12.6,8.8,48),true),{tone:"mid"})+
+      wpath(on([...arc(0,14.6,2.2,20,270,16),...arc(0,10.2,2.2,90,-160,16)])+on([[0,7.2],[0,18]]),2.4,"hi")}],
+  /* R2R · one closed book: covers, page block and spine */
+  book:[bb(-13,12,-17.5,16,0,16),({box:b,L,poly})=>{
+    /* one closed book: covers, page block with lines on its long side, and the spine toward left-front */
+    const bk=(x,y,w,d,z)=>b({x,y,w,d,r:.6},z,1.2,{bevel:.2,tone:"hi"})+
+      b({x:x+.9,y:y+.9,w:w-1.8,d:d-2.2,r:.3},z+1.2,5.6,{bevel:.1,tone:"hi",lit:true})+
+      L([2.4,3.6,4.8,6].map(h=>poly([[x+w-.9,y+.9,z+h],[x+w-.9,y+d-1.4,z+h]],false)).join(""),{tone:"mid"})+
+      b({x,y:y+d-1.5,w,d:1.5,r:.7},z,8,{bevel:.3,tone:"hi"})+b({x,y,w,d,r:.6},z+6.8,1.2,{bevel:.2,tone:"hi"});
+    return bk(-12,-16,24,32,0)+bk(-13,-17.5,24,32,8)}],
+  /* A2R · office building with rows of windows */
+  bldg:[bb(-9,9,-9,9,0,32),f=>{const{box:b,L,poly,k,at}=f,ry=onFace(f,"y",9),rx=onFace(f,"x",9),rows=[3,7.8,12.6,17.4,22.2,27];
+    const win=fn=>rows.flatMap(z=>[-6.5,-1.5,3.5].map(u=>fn(rect(u,u+3,z,z+2.8),true))).join("");
+    return b({x:-9,y:-9,w:18,d:18,r:.6},0,32,{bevel:.3,tone:"hi"})+L(poly([[-7.5,-7.5,32],[7.5,-7.5,32],[7.5,7.5,32],[-7.5,7.5,32]]),{tone:"lo"})+
+      glow(win(ry)+win(rx))}],
+  /* H2R · rounded person with a legal-size folder */
+  folderuser:[bb(-11,13,-6,6,0,21),f=>{
+    const on=onFace(f,"y",3.45);
+    return person(f,-5,0)+prism(f,[[3,0],[12.5,0],[12.5,12.5],[7.4,12.5],[6.6,13.8],[3,13.8]],{d0:2,d1:3.4})+
+      f.L(on(rect(5,10.5,8,10),true),{tone:"mid"})}],
+  /* PLP · plant with a sawtooth roof, a lower annex and a chimney */
+  fact:[bb(-14,15,-8,8,0,24),f=>{const{box:b,cyl}=f,on=onFace(f,"y",8.05);
+    return prism(f,[[-14,0],[8,0],[8,15],[.7,10],[.7,15],[-6.7,10],[-6.7,15],[-14,10]],{d0:-8,d1:8})+
+      glow([-12.5,-8,-3.5].map(u=>on(rect(u,u+3,3,6.5),true)).join(""))+f.L(on(rect(2,6,0,5.5),true),{tone:"hi"})+
+      b({x:8,y:-8,w:7,d:16,r:.4},0,8,{bevel:.2,tone:"hi"})+
+      cyl(11.5,-4,1.9,8,14.5,{steps:24,bevel:.3,tone:"hi"})+cyl(11.5,-4,2.4,22.5,1.5,{steps:24,bevel:.3,tone:"hi"})}],
+  /* INV · one cardboard box closed with tape */
+  box:[bb(-11,11.3,-11,11,0,17.3),f=>{const{box:b,L,poly}=f,on=onFace(f,"y",11.02);
+    return b({x:-11,y:-11,w:22,d:22,r:.6},0,17,{bevel:.3,tone:"hi"})+
+      L(poly([[-11,0,17.02],[11,0,17.02]],false),{tone:"lo"})+
+      b({x:-11,y:-2.4,w:22,d:4.8,r:.1},17,.3,{tone:"hi",lit:true})+
+      b({x:11,y:-2.4,w:.3,d:4.8,r:.1},10.5,6.8,{tone:"hi",lit:true})+
+      L(on(rect(-8,-1.5,4,8.5),true)+on([[-7,6.9],[-2.5,6.9]])+on([[-7,5.6],[-3.5,5.6]]),{tone:"mid"})}],
+  /* MNT · one upright gear with spokes and a hub */
+  gear:[bb(-12.2,12.2,-2.6,2.6,0,25),f=>{
+    const cz=12.6,P=(r,a)=>[r*Math.cos(a*Math.PI/180),cz+r*Math.sin(a*Math.PI/180)],on=onFace(f,"y",2.65);
+    const O=Array.from({length:12},(_,i)=>{const a=i*30+15;return [P(9.8,a-15),P(9.8,a-10),P(12.2,a-6),P(12.2,a+6),P(9.8,a+10)]}).flat();
+    const spokes=[0,60,120,180,240,300].map(a=>on([[0,cz],P(7.2,a)])).join("");
+    return prism(f,O,{d0:-2.6,d1:2.6})+hole(on(ring(0,cz,7.4,40),true))+
+      `<path style="fill:none;stroke:var(--anatomy-top);stroke-width:2.2;stroke-linecap:round" d="${spokes}"/>`+
+      `<path class="iso-top" d="${on(ring(0,cz,2.6,24),true)}"/><path class="iso-line" data-tone="hi" d="${on(ring(0,cz,2.6,24),true)}"/>`+hole(on(ring(0,cz,.9,12),true))}],
+  /* CAL · one standing magnifying glass: round foot, post and lens */
+  lens:[bb(-7,7,-6.5,6.5,0,24),f=>{const{cyl}=f,on=onFace(f,"y",1.05);
+    return cyl(0,0,6.5,0,1.6,{steps:40,bevel:.4,tone:"hi"})+cyl(0,0,.9,1.6,8.6,{steps:16,tone:"hi"})+
+      prism(f,ring(0,16.8,7,48),{d0:-1,d1:1})+hole(on(ring(0,16.8,5.3,40),true))+
+      wpath(on(arc(0,16.8,3.8,110,165,10)),2.2,"hi")}],
+  /* TES · safe on feet with a door, hinges, a combination dial and a handle */
+  safe:[bb(-12.5,12.5,-12.5,13.4,0,24.2),f=>{const{box:b,L}=f,on=onFace(f,"y",12.03),dial=onFace(f,"y",13.45);
+    return [[-12,-12],[9.5,-12],[-12,9.5],[9.5,9.5]].map(([x,y])=>b({x,y,w:2.5,d:2.5,r:.4},0,1.2,{bevel:.1,tone:"hi"})).join("")+
+      b({x:-12,y:-12,w:24,d:24,r:1},1.2,23,{bevel:.4,tone:"hi"})+
+      L(on(rect(-9.5,9.5,4,21.5),true),{tone:"hi"})+L(on(rect(-8.6,8.6,4.9,20.6),true),{tone:"faint"})+
+      b({x:-10.8,y:12,w:1.2,d:.8,r:.2},6.5,2.4,{tone:"hi"})+b({x:-10.8,y:12,w:1.2,d:.8,r:.2},17,2.4,{tone:"hi"})+
+      prism(f,ring(2.5,13.2,3.4,40),{d0:12,d1:13.4})+L(dial(ring(2.5,13.2,2.1,32),true),{tone:"mid"})+wpath(dial([[2.5,13.2],[2.5,15.2]]),2,"hi")+
+      prism(f,rect(-6.6,-5.2,10.4,16),{d0:12,d1:13.2})}],
+  /* COS · bar chart, four bars without a base */
+  bars:[bb(-3,3,-15,15,0,22),({box:b})=>
+    [[-12,22],[-4,11],[4,15],[12,8]].map(([y,h])=>b({x:-3,y:y-3,w:6,d:6,r:.4},0,h,{bevel:.3,tone:"hi"})).join("")]};
+/* Process -> icon */
+/* Modules of Tablas and Transacciones */
+Object.assign(PISO,{
+  /* GRC · balance scale: stepped plinth, column, beam and two hanging pans */
+  scale:[bb(-6,6,-17.5,17.5,0,24),f=>{const{box:b,cyl,L,poly}=f,h=1/Math.SQRT2;
+    const pan=y=>L(poly([[0,y,19.6],[5*h,y-5*h,9.4]],false)+poly([[0,y,19.6],[-5*h,y+5*h,9.4]],false),{tone:"hi"})+cyl(0,y,5,7.2,2.2,{steps:40,bevel:1,tone:"hi"});
+    return b({x:-6,y:-6,w:12,d:12,r:.6},0,1.6,{bevel:.3,tone:"hi"})+b({x:-4,y:-4,w:8,d:8,r:.5},1.6,1.4,{bevel:.3,tone:"hi"})+pan(-12.5)+
+      cyl(0,0,1,3,16.4,{steps:20,tone:"hi"})+b({x:-.8,y:-13.5,w:1.6,d:27,r:.5},19,1.4,{bevel:.3,tone:"hi"})+cyl(0,0,1.8,20.4,3.4,{steps:28,bevel:1.6,tone:"hi"})+pan(12.5)}],
+  /* IT · the rack server of Arquitectura */
+  srv:[bb(-13,13,-13,13,0,40),({box:b,poly,L,D,at,k,P})=>
+    b({x:-13,y:-13,w:26,d:26,r:2},0,40,{bevel:.6,tone:"hi"})+L(k.planOutline({x:-10,y:-10,w:20,d:20,r:1.4},40,P),{tone:"faint"})+
+    L([10,20,30].map(z=>poly([[-13,13,z],[13,13,z]],false)+poly([[13,-13,z],[13,13,z]],false)).join(""),{tone:"lo"})+
+    D([5,15,25,35].map(z=>at([-9,13,z])),{size:.5,tone:"hi"})+D([15,25,35].flatMap(z=>[at([13,-6,z]),at([13,0,z]),at([13,6,z])]),{size:.35,tone:"lo"})]});
+const MKEY={IT:"srv",GRC:"scale",MM:"box",SD:"coin",FI:"book",AA:"bldg",CO:"bars",PP:"fact",PM:"gear",QM:"lens",HR:"folderuser"};
+const PKEY={ROL:"shield",ACC:"keyuser",CHG:"toolbox",P2P:"cart",O2C:"coin",R2R:"book",A2R:"bldg",H2R:"folderuser",PLP:"fact",INV:"box",MNT:"gear",CAL:"lens",TES:"safe",COS:"bars"};
+/* Per-icon size in its cell (the box reads larger than the rest) */
+const PSIZE={box:.95};
 const PICO={};
-const procIcon=(n,x,y)=>{const k=PISO[PKEY[n.id]]?PKEY[n.id]:"coin";if(!PICO[k])PICO[k]=TD.icon(0,0,44,42,PISO[k][0],PISO[k][1]);return `<g class="iso picon" transform="translate(${x} ${y})">${PICO[k]}</g>`};
+const procIcon=(n,x,y)=>{const k=PKEY[n.id]||MKEY[n.id]||"coin";if(!PICO[k]){
+  /* fit the drawing in its cell, measure what was really drawn, then place it so its right edge sits at x=45 and it is
+     centred on the node: the same gap to the node for every icon */
+  const z=PSIZE[k]||1,[pts,draw]=PISO[k],P=K.fitProjection(pts,48*z,46*z,{pad:3}),g=draw(figKit(P));
+  let m=document.getElementById("picm");
+  if(!m){m=document.createElementNS("http://www.w3.org/2000/svg","svg");m.id="picm";m.setAttribute("class","iso picon");m.setAttribute("aria-hidden","true");m.style.cssText="position:absolute;left:-9999px;top:0;width:10px;height:10px";document.body.appendChild(m)}
+  m.innerHTML=g;const b=m.getBBox();m.innerHTML="";
+  PICO[k]=`<g transform="translate(${(45-b.x-b.width).toFixed(2)} ${(23-b.y-b.height/2).toFixed(2)})">${g}</g>`}return `<g class="iso picon" transform="translate(${x} ${y})">${PICO[k]}</g>`};
 /* BÚSQUEDA POR SÍNTOMA: pregunta de auditoría → pasos para responderla.
    kw: grupos de palabras sin tildes; el síntoma aparece si la búsqueda tiene al menos una de cada grupo.
    Paso: [vista, nodo en S/4HANA, nodo en ECC, qué mirar] */
@@ -2176,7 +2249,7 @@ let ELASTIC=true;        // true = el nodo vuelve a su lugar al soltarlo
 const OFF={};            // posiciones movidas por el usuario: id -> [dx,dy]
 function clampOff(n,dx,dy){
   const m=Math.hypot(dx,dy);if(m>MAXD){dx*=MAXD/m;dy*=MAXD/m}
-  const vb=svg.viewBox.baseVal,l=n.mod?n.x-52:n.x,r=n.x+n.w,t=n.cy-n.h/2,b=n.cy+n.h/2;
+  const vb=svg.viewBox.baseVal,l=n.mod?n.x-56:n.x,r=n.x+n.w,t=n.cy-n.h/2,b=n.cy+n.h/2;
   return [Math.max(2-l,Math.min(vb.width-2-r,dx)),Math.max(2-t,Math.min(vb.height-2-b,dy))]}
 const seen={};const stk={};           // desplazamiento vertical del nodo de módulo al hacer scroll (siempre visible)
 const off=n=>{const o=OFF[n.id],u=o?clampOff(n,o[0],o[1]):[0,0];return [u[0],u[1]+(stk[n.id]||0)]};
@@ -2211,7 +2284,7 @@ function draw(){
   h+=N.map(n=>{
     const dim=rel?!rel.includes(n.id):(soft0&&!hitSet.has(n.id));
     const y=n.cy-n.h/2,cx=n.x+n.w/2;
-    const txt=n.mod?`${view==="flow"?procIcon(n,n.x-49,n.cy-21):`<svg x="${n.x-34}" y="${n.cy-13}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${col(n.m)}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IP[n.i]}</svg>`}<text class="t" x="${cx}" y="${y+23}" style="font-size:17px;fill:${col(n.m)}">${n.lab||n.id}</text><text class="d" x="${cx}" y="${y+40}" style="font-size:10px">${n.d}</text>`
+    const txt=n.mod?`${procIcon(n,n.x-53,n.cy-23)}<text class="t" x="${cx}" y="${y+23}" style="font-size:17px;fill:${col(n.m)}">${n.lab||n.id}</text><text class="d" x="${cx}" y="${y+40}" style="font-size:10px">${n.d}</text>`
       :`<text class="t" x="${cx}" y="${y+16}">${n.t||n.id}</text><text class="d" x="${cx}" y="${y+30}">${n.d.length>27?n.d.slice(0,26)+"…":n.d}</text>`;
     const o=off(n);return `<g class="n c${n.id===sel?" sel":""}" style="--c:${col(n.m)}" data-id="${n.id}" opacity="${dim?.15:1}"${o[0]||o[1]?` transform="translate(${o[0]},${o[1]})"`:""}><rect x="${n.x}" y="${y}" width="${n.w}" height="${n.h}" rx="${n.mod?12:8}" stroke="${col(n.m)}" stroke-width="${n.mod?1.5:1}"${n.r||n.fc?' stroke-dasharray="5 3"':""}/>${txt}</g>`}).join("");
   const nr=document.getElementById("nores");

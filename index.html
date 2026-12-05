@@ -101,9 +101,9 @@ button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):ho
 /* Progress bar of a figure: vertical, on the right of the diagram; drag it to move the run */
 #figs .iso-stage>svg{width:92.7%;max-width:none;margin:0 auto}  /* 90% of the former 103% base size */
 /* Parts of a figure that the run lights up: a click moves the run there. Empty space drags the panel. */
-/* Step detail under the diagram, its right edge on the right edge of the diagram's boxes (viewBox 20..760 of 780 in an
+/* Step detail under the diagram, its left edge on the left edge of the diagram's boxes (viewBox 20..760 of 780 in an
    svg 92.7% wide and centred): 3.65% + 92.7% x 20/780 = 6.03% of the plate */
-#figs .iso-plate-corner[data-corner="readout"]{right:calc(6.03% - 2px)}
+#figs .iso-plate-corner[data-corner="readout"]{right:auto;left:calc(6.03% - 2px)}
 #figs .fclick{cursor:pointer}#figs.panning,#figs.panning *{cursor:grabbing!important;user-select:none}
 .fscrub{position:absolute;top:44px;bottom:40px;right:-40px;width:22px;cursor:ns-resize;touch-action:none;outline:none}
 .fscrub .fs-tr,.fscrub .fs-fill{position:absolute;left:10px;top:0;width:2px;border-radius:2px}.fscrub .fs-tr{bottom:0;background:var(--bd)}.fscrub .fs-fill{background:var(--mut)}

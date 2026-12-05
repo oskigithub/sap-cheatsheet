@@ -81,20 +81,27 @@ button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):ho
 .ri .rc{flex:none;max-width:45%;color:var(--mut);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ri.more b{min-width:0;font-weight:400;color:var(--mut)}
 .re{padding:2px 14px 6px;color:var(--mut);font-size:12px;opacity:.7}
-/* Procesos sub-tabs (Mapa / Figuras) and the figures panel (Arquitectura shows only figures) */
-#subtab{display:none;position:absolute;top:10px;left:12px;z-index:6;gap:6px}.frame[data-v="flow"] #subtab{display:flex}
-#subtab .tb.on,#fignav .tb.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.figsub{flex-basis:100%;display:flex;justify-content:center;gap:6px;margin-top:2px}.figsub .tb{font-size:11px;padding:4px 9px}
-#figs{display:none;position:absolute;inset:0;z-index:5;overflow:auto;background:color-mix(in srgb,#fff 2%,var(--bg));padding:46px 28px 28px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
-.frame[data-v="arq"] #figs,.frame[data-v="flow"][data-at="fig"] #figs{display:block}
+/* Figures panel of Arquitectura: figure menu, sub-sections, caption and links to SAP documentation */
+#fignav .tb{font-size:13.5px;padding:6px 12px}#fignav .tb.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#figs .iso-caption{color:#c9d2dd}#figs .figdocs{max-width:980px;margin:12px auto 0;font-size:13px;line-height:1.7;color:var(--mut)}
+#figs .figdocs a{color:var(--fi);text-decoration:underline;text-underline-offset:2px}#figs .figdocs a:hover{color:var(--fg)}
+/* Isometric icons of the process roots, tinted with the process colour */
+.iso.picon{--anatomy-paper:color-mix(in srgb,var(--c) 14%,#101010);--anatomy-face:color-mix(in srgb,var(--c) 20%,#141414);--anatomy-top:color-mix(in srgb,var(--c) 42%,#151515);
+  --anatomy-lit-top:color-mix(in srgb,var(--c) 50%,#181818);--anatomy-lit-shade:color-mix(in srgb,var(--c) 24%,#111);
+  --anatomy-shade-0:color-mix(in srgb,var(--c) 12%,#0b0b0b);--anatomy-shade-1:color-mix(in srgb,var(--c) 16%,#0d0d0d);--anatomy-shade-2:color-mix(in srgb,var(--c) 21%,#0f0f0f);--anatomy-shade-3:color-mix(in srgb,var(--c) 27%,#111);
+  --anatomy-hi:color-mix(in srgb,var(--c) 80%,#fff);--anatomy-mid:color-mix(in srgb,var(--c) 60%,#222);--anatomy-lo:color-mix(in srgb,var(--c) 45%,#111);--anatomy-faint:color-mix(in srgb,var(--c) 25%,#111);--anatomy-dot:color-mix(in srgb,var(--c) 70%,#fff)}
+.figsub{flex-basis:100%;display:flex;justify-content:center;gap:6px;margin-top:2px}#fignav .figsub .tb{font-size:12px;padding:4px 10px}
+#figs{display:none;position:absolute;inset:0;z-index:5;overflow:auto;background:color-mix(in srgb,#fff 2%,var(--bg));padding:14px 28px 28px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+.frame[data-v="arq"] #figs{display:block}
 #fignav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}#figbody{max-width:1180px;margin:0 auto}
-#figs .iso-plate{position:relative;margin-right:34px;background:none;box-shadow:none;padding:38px 0 34px;--anatomy-paper:var(--card)}
+#figs .iso-plate{position:relative;margin-right:40px;background:none;box-shadow:none;padding:38px 0 34px;--anatomy-paper:var(--card)}
 /* Progress bar of a figure: vertical, on the right of the diagram; drag it to move the run */
-.fscrub{position:absolute;top:44px;bottom:40px;right:-34px;width:22px;cursor:ns-resize;touch-action:none;outline:none}
+#figs .iso-stage>svg{width:103%;max-width:none;margin-left:-1.5%}
+.fscrub{position:absolute;top:44px;bottom:40px;right:-40px;width:22px;cursor:ns-resize;touch-action:none;outline:none}
 .fscrub .fs-tr,.fscrub .fs-fill{position:absolute;left:10px;top:0;width:2px;border-radius:2px}.fscrub .fs-tr{bottom:0;background:var(--bd)}.fscrub .fs-fill{background:var(--mut)}
 .fscrub .fs-tk{position:absolute;left:6px;width:10px;height:1px;background:var(--sb)}
 .fscrub .fs-kn{position:absolute;left:4px;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--fg);box-shadow:0 0 0 4px var(--bg);transition:transform .12s}
-.fscrub:hover .fs-kn,.fscrub.drag .fs-kn{transform:scale(1.2)}.fscrub:focus-visible .fs-kn{outline:1px solid var(--mut);outline-offset:3px}#figs .iso-plate-corners{inset:8px 2px}
+.fscrub:hover .fs-kn,.fscrub.drag .fs-kn{transform:scale(1.2)}.fscrub.hold .fs-kn{box-shadow:0 0 0 4px var(--bg),0 0 0 5.5px var(--mut)}.fscrub:focus-visible .fs-kn{outline:1px solid var(--mut);outline-offset:3px}#figs .iso-plate-corners{inset:8px 2px}
 #figs .iso-plate-corner{font-size:12px}#figs .iso-legend{font-size:14px;max-width:980px;margin:14px auto 0}
 #figs .iso-figure{margin:0}#figs .iso-stage{outline:none}#figs .iso-stage:focus-visible{outline:1px solid var(--mut);outline-offset:6px}
 .fg-glow{fill:var(--anatomy-lit);opacity:.12;stroke:none}.fg-pk{fill:var(--anatomy-lit);stroke:var(--anatomy-card);stroke-width:1px}
@@ -102,7 +109,7 @@ button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):ho
 .td-svg{display:block;width:100%;height:auto;font-family:"IBM Plex Sans",system-ui,sans-serif}
 .td-box rect{fill:var(--card);stroke:var(--mut);stroke-width:1}.td-t{fill:var(--fg);font-size:11.5px;font-weight:600;text-anchor:middle}.td-s{fill:var(--mut);font-size:9px;text-anchor:middle}
 .td-card{fill:var(--card);stroke:var(--sb);stroke-width:1}.td-box rect{fill:var(--bg)}.td-svg.iso-svg .td-box rect,.td-svg.iso-svg .td-card,.td-svg.iso-svg .td-cont,.td-svg.iso-svg .td-a{vector-effect:none}
-.td-cont{fill:rgba(255,255,255,.02);stroke:var(--sb);stroke-width:1;stroke-dasharray:5 4}.td-c{fill:var(--mut);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+.td-cont{fill:rgba(255,255,255,.02);stroke:var(--sb);stroke-width:1;stroke-dasharray:5 4}.td-c{fill:var(--mut);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:color-mix(in srgb,#fff 4%,var(--bg));stroke-width:6px;stroke-linejoin:round}
 .td-a{fill:none;stroke:var(--mut);stroke-width:1.3}.td-d{stroke-dasharray:4 3}.td-m{fill:var(--mut)}.td-l{fill:var(--mut);font-size:9px}
 .td-wp{fill:var(--card);stroke:var(--it);stroke-width:1.2}.td-wp.o{stroke:var(--mut)}.td-fill{fill:var(--it);opacity:.6}.td-wt{fill:var(--fg);font-size:8.5px;font-weight:600;text-anchor:middle}
 .td-box rect,.td-a{transition:stroke .15s,fill .15s}.td-box.on rect{stroke:var(--fg);fill:color-mix(in srgb,var(--it) 24%,var(--bg))}.td-a.on{stroke:var(--fg);stroke-width:1.9}.td-box.ok rect{stroke:var(--sd);fill:color-mix(in srgb,var(--sd) 26%,var(--bg))}.td-box.ko rect{stroke:var(--aa);fill:color-mix(in srgb,var(--aa) 26%,var(--bg))}.td-box{transition:opacity .15s}
@@ -158,7 +165,7 @@ a.l{color:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
   <span class="sep"></span>
   <button class="chip on" data-s="s4">S/4HANA</button>
   <button class="chip" data-s="ecc">ECC</button></div></div>
-<div class="frame" data-v="flow" data-at="map"><div id="subtab"><button class="tb on" data-at="map">Mapa</button><button class="tb" data-at="fig">Figuras</button></div><div id="figs" class="iso"><div id="fignav"></div><div id="figbody"></div></div><div class="map"><svg id="s"></svg><div class="legal">SAP es marca registrada de SAP SE.</div></div><div id="nores"></div><div id="sym"></div><div id="det"><button id="dx" aria-label="Cerrar">×</button><div id="bc"></div><div id="dt"></div><div id="dc"></div></div></div><div id="toast" role="status"></div><div id="print"></div>
+<div class="frame" data-v="flow"><div id="figs" class="iso"><div id="fignav"></div><div id="figbody"></div></div><div class="map"><svg id="s"></svg><div class="legal">SAP es marca registrada de SAP SE.</div></div><div id="nores"></div><div id="sym"></div><div id="det"><button id="dx" aria-label="Cerrar">×</button><div id="bc"></div><div id="dt"></div><div id="dc"></div></div></div><div id="toast" role="status"></div><div id="print"></div>
 <div class="mut" id="ver" style="font-size:12px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><div id="zc"><button id="zo" aria-label="Alejar" title="Alejar">−</button><button id="zr" title="Volver a 100%">100%</button><button id="zi" aria-label="Acercar" title="Acercar">+</button></div><span>Versión 1.3 · 10/11/2026</span></div>
 <script>
 /* Anatomy isometric kit (iso-kit.mjs, MIT license), inlined as K so the page keeps no external files */
@@ -942,7 +949,7 @@ FIGS.push({id:"general",nav:"Vista general",build(){
     link([[365,86],[365,193]],"DIAG · 32NN",371,152)+link([[327,52],[118,52],[118,193]],"grupo de logon · 36NN",124,152,true)+
     link([[620,80],[620,119]],"HTTPS",626,104)+link([[620,148],[620,193]],"443NN",626,164)+link([[545,134],[448,134],[448,193]])+
     link([[216,329],[193,329]],"",0,0,true)+
-    link([[365,378],[365,419]],"SQL",371,400)+link([[620,378],[620,396],[386,396],[386,419]])+
+    link([[365,378],[365,419]],"SQL",359,400,false,"end")+link([[620,378],[620,396],[386,396],[386,419]])+
     `<circle data-part="pk" class="fg-pk" r="4.2"/></svg>`;
   /* Real path of one dialog step: SAP GUI > dispatcher of the PAS > a dialog work process > database and back */
   const T=[365,70],DSP=[265,283],WPP=[239,325],DBP=[365,440],R_TD=[T,[365,250],[265,250],[265,268]],R_DW=[DSP,[239,300],WPP],
@@ -993,7 +1000,7 @@ const TD={
   db:(x,y)=>TD.icon(x,y,78,76,[[-22,-22,0],[22,-22,0],[-22,22,0],[22,22,0],[-22,-22,31],[22,22,31]],({cyl,L,k,P})=>
     [0,11,22].map(z=>cyl(0,0,22,z,9,{steps:44,bevel:.5,tone:"hi"})+L(k.sideArc(0,0,22,z+4.6,P,30),{tone:"faint"})).join("")+L(k.ring(0,0,17,31,P,40),{tone:"faint"}))};
 /* Runs a figure on one timeline of `total` seconds that plays by itself and loops. A vertical bar is added on the right
-   of the plate: dragging it (or clicking on it) moves the run to that point; on release the run goes on from there.
+   of the plate: clicking or dragging it moves the run to that point and stops it there; 4 s after release it goes on.
    frame(t, dt) draws the figure at second t. marks are the seconds where each step starts (ticks on the bar, arrow keys). */
 function figRun(root,total,frame,marks){
   const plate=root.querySelector(".iso-plate"),stage=root.querySelector(".iso-stage"),el=document.createElement("div"),
@@ -1003,17 +1010,17 @@ function figRun(root,total,frame,marks){
   el.innerHTML=`<div class="fs-tr"></div>${M.slice(1).map(m=>`<div class="fs-tk" style="top:${(m/total*100).toFixed(2)}%"></div>`).join("")}<div class="fs-fill"></div><div class="fs-kn"></div>`;
   plate.appendChild(el);
   const fill=el.querySelector(".fs-fill"),kn=el.querySelector(".fs-kn");
-  let t=0,drag=false,shown="";
+  let t=0,drag=false,shown="",hold=0;const HOLD=4000;
   const at=e=>{const b=el.getBoundingClientRect();t=figClamp((e.clientY-b.top)/b.height,0,.9999)*total};
   el.onpointerdown=e=>{if(e.button)return;e.preventDefault();drag=true;el.classList.add("drag");el.setPointerCapture(e.pointerId);at(e);el.focus({preventScroll:true})};
   el.onpointermove=e=>{if(drag)at(e)};
-  el.onpointerup=el.onpointercancel=()=>{drag=false;el.classList.remove("drag")};
+  el.onpointerup=el.onpointercancel=()=>{if(drag)hold=performance.now()+HOLD;drag=false;el.classList.remove("drag")};
   /* Arrow keys jump to the start of the previous or next step */
   const key=e=>{const d=e.key==="ArrowDown"||e.key==="ArrowRight"?1:e.key==="ArrowUp"||e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();
-    let i=M.length-1;while(i>0&&M[i]>t+1e-3)i--;i=d>0?(i+1)%M.length:t-M[i]<.5?Math.max(0,i-1):i;t=M[i]};
+    let i=M.length-1;while(i>0&&M[i]>t+1e-3)i--;i=d>0?(i+1)%M.length:t-M[i]<.5?Math.max(0,i-1):i;t=M[i];hold=performance.now()+HOLD};
   el.onkeydown=key;if(stage)stage.onkeydown=key;
   frame(0,0);   /* first state right away, before the first animation frame */
-  const loop=figLoop(dt=>{if(!drag)t=(t+dt)%total;frame(t,dt);
+  const loop=figLoop(dt=>{const still=drag||performance.now()<hold;if(!still)t=(t+dt)%total;el.classList.toggle("hold",still);frame(t,dt);
     const v=(t/total*100).toFixed(2)+"%";if(v!==shown){shown=v;fill.style.height=v;kn.style.top=v;el.setAttribute("aria-valuenow",Math.round(t/total*100))}});
   return{stop(){loop.stop()}}}
 /* Runs a figure that has `count` modes one after the other (in `order`) on one timeline with the progress bar.
@@ -1115,7 +1122,7 @@ FIGS.push({id:"fiori",nav:"Fiori",build(){
     TD.box(290,232,180,52,"Servicio OData","activo en /IWFND/MAINT_SERVICE","odata")+TD.box(526,232,220,52,"Permiso de inicio","objeto S_SERVICE · OData V2","chk")+
     TD.cont(20,320,740,122,"Backend · S/4HANA")+TD.db(36,350)+TD.head(122,386,"SAP HANA","base de datos")+
     TD.box(290,352,180,52,"Lógica ABAP · vistas CDS","la misma que la transacción","abap")+TD.box(526,352,220,52,"Autorizaciones de negocio","objetos de la transacción","auth")+
-    TD.link([[137,231],[137,187]],"define los mosaicos",144,214)+TD.link([[380,187],[380,231]],"OData · HTTPS",387,214,{id:"f0"})+
+    TD.link([[137,231],[137,187]],"define los mosaicos",144,198)+TD.link([[380,187],[380,231]],"OData · HTTPS",387,214,{id:"f0"})+
     TD.link([[470,258],[525,258]],"",0,0,{id:"f1"})+TD.link([[380,284],[380,351]],"",0,0,{id:"f2"})+TD.link([[470,378],[525,378]],"",0,0,{id:"f3"})+
     TD.link([[289,378],[206,378]],"SQL",250,372,{id:"f4"})+TD.link([[636,186],[636,195],[230,195],[230,231]],"",0,0,{dash:true}));
   const html=figPlate({fig:"Fig 6",title:"Fiori",hint:"Arrastrá la barra para recorrer",readout:"Rol Comprador · ve 4 de 12 mosaicos",
@@ -1959,57 +1966,37 @@ function flowDetail(n){
     `<div style="margin-top:10px"><span class="mut">Cómo analizarlo:</span>${ul(c.rev)}</div>`}
   if(n.ft){const r=T.find(x=>x[0]===n.ft);return `<b style="color:${col(n.m)}">${f.id}</b> · <b>${n.ft}</b> – ${n.d}${r?tabBlock([n.ft]):`<div class="mut" style="margin-top:8px">Tabla no incluida en el mapa por módulo; verificar en SE11.</div>`}`}
   return ""}
-/* PROCESS FIGURES (sub-tab Figuras of Procesos): one figure per process, built from FLOWS. Each step is a card with a
-   small isometric icon of its module, the transaction it uses, the preventive control that follows it and the tables
-   it reads or writes (S/4HANA or ECC, following the switch). A document travels the steps in order. */
-const PICON={
-  crate:(x,y,w,h)=>TD.icon(x,y,w,h,[[-14,-14,0],[14,-14,0],[-14,14,0],[14,14,0],[-15,-15,23],[15,15,23]],({box:b,poly,L})=>
+/* Isometric icons for the process roots in Procesos (Anatomy kit through TD.icon), one per FLOWS icon name. Each is
+   drawn once in a 40 x 38 cell and tinted with the colour of its process (CSS class picon). */
+const PISO={
+  box:[[[-14,-14,0],[14,-14,0],[-14,14,0],[14,14,0],[-15,-15,23],[15,15,23]],({box:b,poly,L})=>
     b({x:-14,y:-14,w:28,d:28,r:1.2},0,20,{bevel:.5,tone:"hi"})+L([7,14].map(z=>poly([[-14,14,z],[14,14,z]],false)+poly([[14,-14,z],[14,14,z]],false)).join(""),{tone:"lo"})+
-    b({x:-15,y:-15,w:30,d:30,r:1.2},20,2.6,{bevel:.3})),
-  docs:(x,y,w,h)=>TD.icon(x,y,w,h,[[-14,-18,0],[17,-18,0],[-14,20,0],[17,20,0],[-14,-18,9],[17,20,9]],({box:b,poly,L})=>
-    [0,3,6].map((z,i)=>b({x:-14+i*1.5,y:-18+i*1.5,w:28,d:36,r:1},z,1.8,{bevel:.2,tone:i===2?"hi":"mid"})).join("")+
-    L([0,1,2,3,4].map(j=>poly([[-8,-11+j*6,7.9],[j===4?2:11,-11+j*6,7.9]],false)).join(""),{tone:"lo"})),
-  coins:(x,y,w,h)=>TD.icon(x,y,w,h,[[-15,-12,0],[13,-13,0],[-14,15,0],[7,15,0],[-15,-12,14],[7,15,12]],({cyl,byDepth})=>
-    byDepth([[-7,-4,5],[6,-6,4],[0,8,3]]).map(([cx,cy,n])=>Array.from({length:n},(_,k)=>cyl(cx,cy,7,k*2.6,2.1,{steps:26,bevel:.3,tone:"hi"})).join("")).join("")),
-  fact:(x,y,w,h)=>TD.icon(x,y,w,h,[[-17,-11,0],[17,-11,0],[-17,12,0],[17,12,0],[-17,-11,22],[12,-4,30]],({box:b,cyl})=>
-    b({x:-17,y:-11,w:34,d:23,r:1},0,14,{bevel:.4,tone:"hi"})+b({x:-17,y:-11,w:15,d:23,r:1},14,6,{bevel:.3})+cyl(11,-4,3.2,14,14,{steps:20})),
-  pc:(x,y,w,h)=>`<g transform="translate(${x} ${y}) scale(${(Math.min(w/76,h/62)).toFixed(3)})">${TD.pc(0,0)}</g>`,
-  srv:(x,y,w,h)=>`<g transform="translate(${x+(w-h)/2} ${y}) scale(${(h/62).toFixed(3)})">${TD.srv(0,0)}</g>`};
-const PKIND={MM:"crate",QM:"crate",SD:"coins",FI:"docs",AA:"docs",CO:"docs",PP:"fact",PM:"fact",HR:"pc",IT:"srv",GRC:"srv"};
-const PFIGS=FLOWS.map(f=>({id:f.id,nav:f.id,title:PN[f.id][0],build(){
-  const S=f.steps,n=S.length,gap=14,w=(724-(n-1)*gap)/n,X=i=>28+i*(w+gap),CX=i=>X(i)+w/2,STEP=2.6,RAIL=190;
-  const tabs=S.map(s=>{const l=s[5]?mapT(s[5]):((TX.find(x=>x.c===s[3])||{}).t||[]);return l.length>5?[...l.slice(0,4),"+"+(l.length-4)+" más"]:l});
-  const ctl=S.map(s=>s[4]&&ctlOf(s[4])),R=Math.max(1,...tabs.map(l=>l.length)),TY=292,H=TY+36+R*17+18;
-  const card=(s,i)=>`<g class="td-box" data-part="s${i}"><rect x="${X(i)}" y="36" width="${w}" height="140" rx="8"/></g>`+
-    `<line x1="${X(i)+8}" x2="${X(i)+w-8}" y1="37.5" y2="37.5" style="stroke:${col(s[2])};stroke-width:2.5;stroke-linecap:round"/>`+
-    PICON[PKIND[s[2]]||"crate"](CX(i)-30,44,60,52)+
-    `<text class="td-c" x="${CX(i)}" y="112" style="text-anchor:middle;fill:${col(s[2])}">Paso ${i+1} · ${s[2]}</text>`+
-    `<text class="td-t" x="${CX(i)}" y="131">${s[0]}</text><text class="td-code" x="${CX(i)}" y="150" style="text-anchor:middle">${s[3]}</text>`;
-  const svg=TD.svg(780,H,`Proceso ${f.id}: ${n} pasos con su transacción, sus controles y las tablas que usa cada paso.`,
-    TD.cont(20,10,740,196,"Pasos · "+PN[f.id][0])+S.map(card).join("")+
-    S.slice(1).map((_,i)=>TD.link([[X(i)+w+1,106],[X(i+1)-1,106]])).join("")+
-    TD.link([[28,RAIL],[752,RAIL]],"",0,0,{dash:true})+
-    TD.cont(20,216,740,64,"Control preventivo después del paso")+
-    (ctl.some(Boolean)?S.map((_,i)=>ctl[i]?TD.box(X(i),240,w,32,"🔒 "+ctl[i].lab,"","c"+i):`<text class="td-s" x="${CX(i)}" y="260">—</text>`).join("")
-      :`<text class="td-s" x="390" y="260">Este proceso no tiene controles modelados en el mapa</text>`)+
-    TD.cont(20,TY,740,H-TY-10,"Tablas que usa cada paso · "+(sys==="s4"?"S/4HANA":"ECC"))+
-    tabs.map((l,i)=>l.length?l.map((t,j)=>`<g class="td-row" data-part="t${i}_${j}"><rect x="${X(i)}" y="${TY+26+j*17}" width="${w}" height="15" rx="3"/><text x="${X(i)+8}" y="${TY+37+j*17}">${t}</text></g>`).join("")
-      :`<text class="td-s" x="${CX(i)}" y="${TY+37}">ver la transacción</text>`).join(""));
-  const html=figPlate({fig:"Fig 1",title:f.id+" · "+PN[f.id][0],hint:"Arrastrá la barra para recorrer",readout:"Paso 1 · "+S[0][0],
-    label:"Recorrido del proceso "+PN[f.id][0],
-    keys:[{mark:"lit",label:"El documento que recorre el proceso"},{mark:"blue",label:"Paso activo, su control y las tablas que usa"},{mark:"dashed",label:"Etapas del diagrama"}],
-    caption:PN[f.id][1]+" Cada tarjeta es un paso, con el módulo, la transacción con que se hace y, debajo, el control preventivo que corresponde y las tablas que lee o graba. Las tablas siguen el switch S/4HANA / ECC. El detalle de cada paso, control y tabla está en la vista Mapa."},svg);
-  return{html,mount(root){
-    const q=s=>root.querySelector(`[data-part="${s}"]`),ro=root.querySelector("[data-readout]"),pk=q("pk"),cards=S.map((_,i)=>q("s"+i)),
-      cs=S.map((_,i)=>q("c"+i)),rows=tabs.map((l,i)=>l.map((_,j)=>q("t"+i+"_"+j)));
-    let shown="";
-    return figRun(root,n*STEP+.8,t=>{const i=Math.min(n-1,Math.floor(t/STEP)),u=t-i*STEP,end=t>=n*STEP,ph=end?3:u<.9?0:ctl[i]&&u>STEP-1?2:1;
-      tdPacket(pk,[[i?CX(i-1):28,RAIL],[CX(i),RAIL]],end?-1:ph===0?u/.9:1);
-      const key=i+"/"+ph;if(key===shown)return;shown=key;const s=S[i];
-      cards.forEach((g,k)=>tdState(g,!end&&k===i?"on":""));cs.forEach((g,k)=>{if(g)tdState(g,!end&&k===i&&ph===2?"on":"")});
-      rows.forEach((l,k)=>l.forEach(g=>g&&g.classList.toggle("on",!end&&k===i&&ph>0)));
-      ro.textContent=end?f.id+" · "+n+" pasos · fin del recorrido":ph===2?"🔒 "+ctl[i].lab+" · "+ctl[i].name:"Paso "+(i+1)+" · "+s[0]+" · "+s[1]+" · "+s[3]},
-      S.map((_,i)=>i*STEP))}}}}));
+    b({x:-15,y:-15,w:30,d:30,r:1.2},20,2.6,{bevel:.3})],
+  book:[[[-14,-18,0],[17,-18,0],[-14,20,0],[17,20,0],[-14,-18,13.5],[17,20,13.5]],({box:b,poly,L})=>
+    [0,4.5,9].map((z,i)=>b({x:-14+i*1.5,y:-18+i*1.5,w:28,d:36,r:1.2},z,4,{bevel:.4,tone:"hi"})).join("")+
+    L([0,1,2,3,4].map(j=>poly([[-8,-11+j*6,13.1],[j===4?2:11,-11+j*6,13.1]],false)).join(""),{tone:"lo"})],
+  coin:[[[-15,-12,0],[13,-13,0],[-14,15,0],[7,15,0],[-15,-12,14],[7,15,12]],({cyl,byDepth})=>
+    byDepth([[-7,-4,5],[6,-6,4],[0,8,3]]).map(([cx,cy,n])=>Array.from({length:n},(_,k)=>cyl(cx,cy,7,k*2.6,2.1,{steps:26,bevel:.3,tone:"hi"})).join("")).join("")],
+  fact:[[[-17,-11,0],[17,-11,0],[-17,12,0],[17,12,0],[-17,-11,22],[12,-4,30]],({box:b,cyl})=>
+    b({x:-17,y:-11,w:34,d:23,r:1},0,14,{bevel:.4,tone:"hi"})+b({x:-17,y:-11,w:15,d:23,r:1},14,6,{bevel:.3,tone:"hi"})+cyl(11,-4,3.2,14,14,{steps:20,tone:"hi"})],
+  cart:[[[-14,-9,0],[14,-9,0],[-14,9,0],[14,9,0],[-14,-9,16],[19,-9,21]],({box:b,cyl,poly,L})=>
+    [[-10,-6],[10,-6],[-10,6],[10,6]].map(([x,y])=>cyl(x,y,2.4,0,3,{steps:16,tone:"hi"})).join("")+
+    b({x:-14,y:-9,w:28,d:18,r:1},5,11,{bevel:.4,tone:"hi"})+L(poly([[14,-9,15],[19,-9,20]],false),{tone:"hi"})],
+  people:[[[-11,-9,0],[11,-9,0],[-11,10,0],[11,10,0],[-11,-9,24],[11,10,24]],({cyl,byDepth})=>
+    byDepth([[-5,4,0],[5,-4,1]]).map(([x,y,big])=>cyl(x,y,big?5:4.6,0,big?12:11,{steps:24,bevel:.6,tone:"hi"})+cyl(x,y,3,(big?12:11)+1.5,5,{steps:20,bevel:1,tone:"hi"})).join("")],
+  wrench:[[[-15,-9,0],[15,-9,0],[-15,9,0],[15,9,0],[-15,-9,19],[15,9,19]],({box:b,poly,L})=>
+    b({x:-14,y:-8,w:28,d:16,r:1.5},0,11,{bevel:.4,tone:"hi"})+b({x:-14.5,y:-8.5,w:29,d:17,r:1.5},11,2.2,{bevel:.3,tone:"hi"})+
+    L(poly([[-6,0,13.2],[-6,0,18.5],[6,0,18.5],[6,0,13.2]],false),{tone:"hi"})],
+  check:[[[-12,-17,0],[12,-17,0],[-12,16,0],[12,16,0],[-12,-17,5],[12,16,5]],({box:b,poly,L})=>
+    b({x:-12,y:-16,w:24,d:32,r:1.5},0,2,{bevel:.3,tone:"hi"})+b({x:-5,y:-17.5,w:10,d:5,r:1},2,1.6,{tone:"hi"})+
+    L(poly([[-6,1,2.1],[-1,7,2.1],[7,-6,2.1]],false),{tone:"hi"})+L([-10,-6].map(y=>poly([[-7,y,2.1],[7,y,2.1]],false)).join(""),{tone:"lo"})],
+  bldg:[[[-10,-10,0],[10,-10,0],[-10,10,0],[10,10,0],[-10,-10,30],[10,10,30]],({box:b,D,at})=>
+    b({x:-10,y:-10,w:20,d:20,r:.8},0,30,{bevel:.4,tone:"hi"})+
+    D([6,12,18,24].flatMap(z=>[-5,0,5].flatMap(v=>[at([v,10,z]),at([10,v,z])])),{size:.55,tone:"hi"})],
+  pie:[[[-14,-6,0],[14,-6,0],[-14,6,0],[14,6,0],[-14,-6,26],[14,6,26]],({box:b,byDepth})=>
+    b({x:-14,y:-6,w:28,d:12,r:1},0,2,{tone:"hi"})+byDepth([[-9,0,9],[0,0,16],[9,0,24]]).map(([x,y,h])=>b({x:x-3.5,y:-3.5,w:7,d:7,r:.6},2,h,{bevel:.3,tone:"hi"})).join("")]};
+const PICO={};
+const procIcon=(n,x,y)=>{const k=PISO[n.i]?n.i:"box";if(!PICO[k])PICO[k]=TD.icon(0,0,40,38,PISO[k][0],PISO[k][1]);return `<g class="iso picon" transform="translate(${x} ${y})">${PICO[k]}</g>`};
 /* BÚSQUEDA POR SÍNTOMA: pregunta de auditoría → pasos para responderla.
    kw: grupos de palabras sin tildes; el síntoma aparece si la búsqueda tiene al menos una de cada grupo.
    Paso: [vista, nodo en S/4HANA, nodo en ECC, qué mirar] */
@@ -2061,26 +2048,38 @@ function flowRefs(code,isTab){
   return l.length?`<div style="margin-top:8px"><span class="mut">En procesos:</span><br>${l.join("<br>")}</div>`:""}
 const tdesc=id=>(T.find(r=>r[0]===id)||[])[2]||"";
 const svg=document.getElementById("s");
-/* FIGURES: Arquitectura shows only figures (FIGS); Procesos has the sub-tabs Mapa / Figuras (PFIGS, one per process).
-   Figures that share nav are sub-sections of one figure (for example Autorizaciones: SAP GUI / Fiori). */
+/* FIGURES of Arquitectura (FIGS). Figures that share nav are sub-sections of one figure (for example Autorizaciones:
+   SAP GUI / Fiori). Under each figure: links to SAP's official documentation (SAP Help Portal, SAP Support, SAP Learning). */
 const frameEl=document.querySelector(".frame");
-let flowTab="map",figLive=null;const figIds={arq:FIGS[0].id,flow:PFIGS[0].id};
-const figList=()=>view==="flow"?PFIGS:FIGS,figKey=()=>view==="flow"?"flow":"arq";
+let figLive=null;const figIds={arq:FIGS[0].id};
+const H_ARQ=["Architecture of the SAP NetWeaver Application Server","https://help.sap.com/saphelp_nw73/helpdata/en/47/fe7aa040e23c8be10000000a42189c/content.htm"],
+  H_AS=["ABAP Application Server","https://help.sap.com/saphelp_nw73/helpdata/en/fc/eb2e8a358411d1829f0000e829fbfe/content.htm"],
+  H_CHG=["Describing System Change Options and Client Change Options","https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/describing-system-change-options-and-client-change-options-1"],
+  H_FIO=["Explaining SAP Fiori Authorization Model","https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/explaining-sap-fiori-authorization-model"];
+const FIGDOCS={general:[H_ARQ,H_AS],mandante:[H_CHG],presentacion:[H_ARQ],fiori:[H_FIO],
+  autorizaciones:[["Role Administration","https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/52/6714a9439b11d1896f0000e8322d00/content.htm"],
+    ["Maintaining User Authorizations with Roles and Profiles","https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/maintaining-user-authorizations-with-roles-and-profiles"]],
+  "autorizaciones-fiori":[H_FIO,["Analyzing Missing Authorizations","https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/analyzing-missing-authorizations"]],
+  transportes:[["Change and Transport System","https://support.sap.com/en/tools/software-logistics-tools/change-and-transport-system.html"],H_CHG],
+  "transportes-calm":[["SAP Cloud ALM · Release & Deployment Management","https://support.sap.com/en/alm/sap-cloud-alm/implementation/sap-cloud-alm-implementation-expert-portal/change-deployment-management.html"]],
+  logs:[["Security Logging","https://help.sap.com/saphelp_nw73/helpdata/en/18/2e167819f6405792686e94c177b9eb/content.htm"],
+    ["The Design of the Security Audit Log","https://help.sap.com/saphelp_gbt10/helpdata/en/4d/41bf80aa601c86e10000000a42189b/content.htm"]],
+  interfaces:[["Connectivity","https://help.sap.com/saphelp_snc70/helpdata/EN/47/fe9d432d204aa7e10000000a421937/content.htm"]],
+  jobs:[["Background Processing","https://help.sap.com/saphelp_snc70/helpdata/EN/48/baab96ca960611e10000000a42189b/content.htm"],
+    ["Scheduling Background Jobs","https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/scheduling-background-jobs-1"]]};
 function renderFig(){
   if(figLive){figLive.stop();figLive=null}
-  const L=figList(),f=L.find(x=>x.id===figIds[figKey()])||L[0];figIds[figKey()]=f.id;
-  const groups=[...new Set(L.map(x=>x.nav))],gi=groups.indexOf(f.nav),sibs=L.filter(x=>x.nav===f.nav);
-  document.getElementById("fignav").innerHTML=groups.map(g=>{const x=L.find(y=>y.nav===g);return `<button class="tb${g===f.nav?" on":""}" data-fig="${x.id}"${x.title?` title="${x.title}"`:""}>${g}</button>`}).join("")+
+  const f=FIGS.find(x=>x.id===figIds.arq)||FIGS[0];figIds.arq=f.id;
+  const groups=[...new Set(FIGS.map(x=>x.nav))],gi=groups.indexOf(f.nav),sibs=FIGS.filter(x=>x.nav===f.nav),docs=FIGDOCS[f.id]||[];
+  document.getElementById("fignav").innerHTML=groups.map(g=>`<button class="tb${g===f.nav?" on":""}" data-fig="${FIGS.find(y=>y.nav===g).id}">${g}</button>`).join("")+
     (sibs.length>1?`<div class="figsub">${sibs.map(x=>`<button class="tb${x.id===f.id?" on":""}" data-fig="${x.id}">${x.sub}</button>`).join("")}</div>`:"");
-  const body=document.getElementById("figbody"),b=f.build();body.innerHTML=b.html;
+  const body=document.getElementById("figbody"),b=f.build();
+  body.innerHTML=b.html+(docs.length?`<div class="figdocs">Documentación oficial de SAP (en inglés): ${docs.map(d=>`<a href="${d[1]}" target="_blank" rel="noopener">${d[0]}</a>`).join(" · ")}</div>`:"");
   const c=body.querySelector('[data-corner="fig"]');if(c)c.textContent="Fig "+(gi+1)+(sibs.length>1?"abcdef"[sibs.indexOf(f)]:"");
+  /* Container titles go on top of the arrows, with a halo of the background, so no line runs over their text */
+  const sv=body.querySelector("svg.td-svg");if(sv)[...sv.children].filter(t=>t.classList.contains("td-c")).forEach(t=>sv.appendChild(t));
   figLive=b.mount(body)}
-function setFig(id){figIds[figKey()]=id;renderFig();setHash()}
-function setFlowTab(t,id){
-  flowTab=t;if(id&&PFIGS.find(f=>f.id===id))figIds.flow=id;frameEl.dataset.at=t;
-  document.querySelectorAll("#subtab .tb").forEach(b=>b.classList.toggle("on",b.dataset.at===t));
-  if(t==="fig"){sel=null;draw();renderFig();document.getElementById("figs").scrollTop=0}else if(figLive){figLive.stop();figLive=null}
-  setHash()}
+function setFig(id){figIds.arq=id;renderFig();setHash()}
 let view="tab",N,kids,cur,hitSet=new Set(),dHits=[],q="";   /* dHits: nodos que coinciden directamente con la búsqueda */
 const by=id=>N.find(n=>n.id===id);
 function build(){
@@ -2111,8 +2110,8 @@ function build(){
   const order=[...roots].sort((a,b)=>(hitSet.has(a.id)?0:1)-(hitSet.has(b.id)?0:1));
   order.forEach(m=>{const mn=by(m.id);if(mn){lay(mn,0);cur+=18}});
   svg.setAttribute("viewBox",`0 0 762 ${Math.max(cur,120)}`)}
-function setView(v){if(v===view)return;view=v;sel=null;build();frameEl.dataset.v=v;if(figLive){figLive.stop();figLive=null}if(v==="arq"||(v==="flow"&&flowTab==="fig"))renderFig();document.querySelectorAll(".chip[data-v]").forEach(c=>c.classList.toggle("on",c.dataset.v===v))}
-function setSys(s){if(s===sys)return;sys=s;sel=null;applySys();build();if(view==="flow"&&flowTab==="fig")renderFig();document.querySelectorAll(".chip[data-s]").forEach(c=>c.classList.toggle("on",c.dataset.s===s))}
+function setView(v){if(v===view)return;view=v;sel=null;build();frameEl.dataset.v=v;if(figLive){figLive.stop();figLive=null}if(v==="arq")renderFig();document.querySelectorAll(".chip[data-v]").forEach(c=>c.classList.toggle("on",c.dataset.v===v))}
+function setSys(s){if(s===sys)return;sys=s;sel=null;applySys();build();document.querySelectorAll(".chip[data-s]").forEach(c=>c.classList.toggle("on",c.dataset.s===s))}
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function ensure(id){if(!by(id)){q="";document.getElementById("q").value="";build()}}
 let sys="s4",T=T0,E=E0,TX=TX0;
@@ -2145,7 +2144,6 @@ function adj(id){
   const r=E.filter(e=>e[0]===id||e[1]===id).map(e=>e[0]===id?e[1]:e[0]);
   if(n.p)r.push(n.p);const dsc=x=>(kids[x]||[]).forEach(k=>{r.push(k.id);dsc(k.id)});dsc(id);return r}
 function draw(){
-  if(sel&&view==="flow"&&flowTab==="fig")setFlowTab("map");
   const rel=sel?[sel,...adj(sel)]:null,soft0=q.trim().length>0;
   document.getElementById("qx").style.display=soft0?"flex":"none";
   let h="";
@@ -2161,7 +2159,7 @@ function draw(){
   h+=N.map(n=>{
     const dim=rel?!rel.includes(n.id):(soft0&&!hitSet.has(n.id));
     const y=n.cy-n.h/2,cx=n.x+n.w/2;
-    const txt=n.mod?`<svg x="${n.x-34}" y="${n.cy-13}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${col(n.m)}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IP[n.i]}</svg><text class="t" x="${cx}" y="${y+23}" style="font-size:17px;fill:${col(n.m)}">${n.lab||n.id}</text><text class="d" x="${cx}" y="${y+40}" style="font-size:10px">${n.d}</text>`
+    const txt=n.mod?`${view==="flow"?procIcon(n,n.x-45,n.cy-19):`<svg x="${n.x-34}" y="${n.cy-13}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${col(n.m)}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IP[n.i]}</svg>`}<text class="t" x="${cx}" y="${y+23}" style="font-size:17px;fill:${col(n.m)}">${n.lab||n.id}</text><text class="d" x="${cx}" y="${y+40}" style="font-size:10px">${n.d}</text>`
       :`<text class="t" x="${cx}" y="${y+16}">${n.t||n.id}</text><text class="d" x="${cx}" y="${y+30}">${n.d.length>27?n.d.slice(0,26)+"…":n.d}</text>`;
     const o=off(n);return `<g class="n c${n.id===sel?" sel":""}" style="--c:${col(n.m)}" data-id="${n.id}" opacity="${dim?.15:1}"${o[0]||o[1]?` transform="translate(${o[0]},${o[1]})"`:""}><rect x="${n.x}" y="${y}" width="${n.w}" height="${n.h}" rx="${n.mod?12:8}" stroke="${col(n.m)}" stroke-width="${n.mod?3:2}"${n.r||n.fc?' stroke-dasharray="5 3"':""}/>${txt}</g>`}).join("");
   const nr=document.getElementById("nores");
@@ -2292,7 +2290,6 @@ function go(v,id){
   if(!by(id)){setView(v0);draw();toast(id+" no está disponible en "+(sys==="s4"?"S/4HANA":"ECC"));return}
   sel=id;draw();focusNode(id)}
 document.getElementById("dx").onclick=()=>{sel=null;draw()};
-document.getElementById("subtab").onclick=e=>{const b=e.target.closest("[data-at]");if(!b)return;const n=sel&&by(sel);setFlowTab(b.dataset.at,n?n.fl||n.id:null)};
 document.getElementById("fignav").onclick=e=>{const b=e.target.closest("[data-fig]");if(b)setFig(b.dataset.fig)};
 document.getElementById("q").oninput=e=>{q=e.target.value;build();document.querySelector(".map").scrollTop=0;draw();renderRes()};
 document.getElementById("qx").onclick=()=>{q="";const i=document.getElementById("q");i.value="";build();document.querySelector(".map").scrollTop=0;draw();i.focus();renderRes()};
@@ -2337,14 +2334,12 @@ qIn.addEventListener("keydown",e=>{if(!resEl.classList.contains("on"))return;
   else if(e.key==="Enter"){const it=resEl.querySelectorAll(".ri")[Math.max(resAct,0)];if(it){e.preventDefault();goRes(it)}}});
 /* LINKS DIRECTOS: la URL refleja vista y nodo (#procesos/P2P·CT·REL; con ECC: #ecc/procesos/...) */
 const VN={tab:"tablas",tx:"transacciones",flow:"procesos",arq:"arquitectura"},RV={tablas:"tab",transacciones:"tx",procesos:"flow",arquitectura:"arq"};
-function setHash(){const h="#"+(sys==="ecc"?"ecc/":"")+VN[view]+(view==="arq"?"/"+figIds.arq:view==="flow"&&flowTab==="fig"?"/figuras/"+figIds.flow:sel?"/"+encodeURIComponent(sel):"");
+function setHash(){const h="#"+(sys==="ecc"?"ecc/":"")+VN[view]+(view==="arq"?"/"+figIds.arq:sel?"/"+encodeURIComponent(sel):"");
   if(location.hash!==h)history.replaceState(null,"",h)}
 function fromHash(){
   const p=location.hash.slice(1).split("/").filter(Boolean);
   setSys(p[0]==="ecc"?(p.shift(),"ecc"):"s4");setView(RV[p[0]]||"flow");
   if(view==="arq"){const f=p[1]==="figuras"?p[2]:p[1];sel=null;draw();if(f&&FIGS.find(x=>x.id===f)&&f!==figIds.arq)setFig(f);return}
-  if(view==="flow"&&p[1]==="figuras"){setFlowTab("fig",p[2]);return}
-  if(view==="flow"&&flowTab==="fig")setFlowTab("map");
   const id=p.slice(1).map(decodeURIComponent).join("/");
   if(id)ensure(id);sel=id&&by(id)?id:null;
   draw();if(sel)focusNode(sel)}

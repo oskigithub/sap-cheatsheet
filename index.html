@@ -90,11 +90,11 @@ button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):ho
   --anatomy-lit-top:color-mix(in srgb,var(--c) 50%,#181818);--anatomy-lit-shade:color-mix(in srgb,var(--c) 24%,#111);
   --anatomy-shade-0:color-mix(in srgb,var(--c) 12%,#0b0b0b);--anatomy-shade-1:color-mix(in srgb,var(--c) 16%,#0d0d0d);--anatomy-shade-2:color-mix(in srgb,var(--c) 21%,#0f0f0f);--anatomy-shade-3:color-mix(in srgb,var(--c) 27%,#111);
   --anatomy-hi:color-mix(in srgb,var(--c) 80%,#fff);--anatomy-mid:color-mix(in srgb,var(--c) 60%,#222);--anatomy-lo:color-mix(in srgb,var(--c) 45%,#111);--anatomy-faint:color-mix(in srgb,var(--c) 25%,#111);--anatomy-dot:color-mix(in srgb,var(--c) 70%,#fff)}
-.figsub{flex-basis:100%;display:flex;justify-content:center;gap:6px;margin-top:2px}#fignav .figsub .tb{font-size:12px;padding:4px 10px}
-#figs{display:none;position:absolute;inset:0;z-index:5;overflow:auto;background:color-mix(in srgb,#fff 2%,var(--bg));padding:14px 28px 28px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+.figsub{flex-basis:100%;display:flex;justify-content:center;gap:6px;margin-top:16px}#fignav .figsub .tb{font-size:12px;padding:4px 10px}
+#figs{display:none;position:absolute;inset:0;z-index:5;overflow:auto;background:color-mix(in srgb,#fff 2%,var(--bg));padding:8px 28px 24px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
 .frame[data-v="arq"] #figs{display:block}
 #fignav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}#figbody{max-width:1180px;margin:0 auto}
-#figs .iso-plate{position:relative;margin-right:40px;background:none;box-shadow:none;padding:38px 0 34px;--anatomy-paper:var(--card)}
+#figs .iso-plate{position:relative;margin-right:40px;background:none;box-shadow:none;padding:12px 0 30px;--anatomy-paper:var(--card)}
 /* Progress bar of a figure: vertical, on the right of the diagram; drag it to move the run */
 #figs .iso-stage>svg{width:103%;max-width:none;margin-left:-1.5%}
 .fscrub{position:absolute;top:44px;bottom:40px;right:-40px;width:22px;cursor:ns-resize;touch-action:none;outline:none}
@@ -1000,7 +1000,7 @@ const TD={
   db:(x,y)=>TD.icon(x,y,78,76,[[-22,-22,0],[22,-22,0],[-22,22,0],[22,22,0],[-22,-22,31],[22,22,31]],({cyl,L,k,P})=>
     [0,11,22].map(z=>cyl(0,0,22,z,9,{steps:44,bevel:.5,tone:"hi"})+L(k.sideArc(0,0,22,z+4.6,P,30),{tone:"faint"})).join("")+L(k.ring(0,0,17,31,P,40),{tone:"faint"}))};
 /* Runs a figure on one timeline of `total` seconds that plays by itself and loops. A vertical bar is added on the right
-   of the plate: clicking or dragging it moves the run to that point and stops it there; 4 s after release it goes on.
+   of the plate: clicking or dragging it moves the run to that point and stops it there; 2 s after release it goes on.
    frame(t, dt) draws the figure at second t. marks are the seconds where each step starts (ticks on the bar, arrow keys). */
 function figRun(root,total,frame,marks){
   const plate=root.querySelector(".iso-plate"),stage=root.querySelector(".iso-stage"),el=document.createElement("div"),
@@ -1010,7 +1010,7 @@ function figRun(root,total,frame,marks){
   el.innerHTML=`<div class="fs-tr"></div>${M.slice(1).map(m=>`<div class="fs-tk" style="top:${(m/total*100).toFixed(2)}%"></div>`).join("")}<div class="fs-fill"></div><div class="fs-kn"></div>`;
   plate.appendChild(el);
   const fill=el.querySelector(".fs-fill"),kn=el.querySelector(".fs-kn");
-  let t=0,drag=false,shown="",hold=0;const HOLD=4000;
+  let t=0,drag=false,shown="",hold=0;const HOLD=2000;
   const at=e=>{const b=el.getBoundingClientRect();t=figClamp((e.clientY-b.top)/b.height,0,.9999)*total};
   el.onpointerdown=e=>{if(e.button)return;e.preventDefault();drag=true;el.classList.add("drag");el.setPointerCapture(e.pointerId);at(e);el.focus({preventScroll:true})};
   el.onpointermove=e=>{if(drag)at(e)};
@@ -1129,7 +1129,7 @@ FIGS.push({id:"fiori",nav:"Fiori",build(){
     label:"Launchpad de Fiori, SAP Gateway y backend",
     keys:[{mark:"lit",label:"El mosaico que se toca y la petición OData que genera"},{mark:"blue",label:"Mosaicos que da el rol"},
       {mark:"dim",label:"Mosaicos que el rol no tiene"}],
-    caption:"El launchpad muestra los mosaicos de las páginas (o grupos) asignadas a los roles del usuario, y los catálogos del rol definen qué apps puede usar: aquí 4, 5 o 3 de 12 según el rol. Al tocar un mosaico, la app corre en el navegador y pide los datos por un servicio OData; SAP Gateway la deja pasar si el usuario puede iniciar ese servicio (S_SERVICE en OData V2) y el backend ejecuta la lógica ABAP verificando las autorizaciones de negocio de siempre. Que un mosaico no aparezca no bloquea el servicio: lo que protege los datos son las dos verificaciones, no el launchpad. En S/4HANA el frontend suele estar embebido en el mismo sistema."},svg);
+    caption:"El launchpad muestra los mosaicos de las páginas (o grupos) asignadas a los roles del usuario, y los catálogos del rol definen qué apps puede usar: aquí 4, 5 o 3 de 12 según el rol. Al tocar un mosaico, la app corre en el navegador y pide los datos por un servicio OData; SAP Gateway la deja pasar si el usuario puede iniciar ese servicio (S_SERVICE en OData V2) y el backend ejecuta la lógica ABAP verificando las autorizaciones de negocio de siempre. Que un mosaico no aparezca no bloquea el servicio: lo que protege los datos son las dos verificaciones, no el launchpad. En S/4HANA el frontend suele estar embebido en el mismo sistema. Según la arquitectura oficial de SAP Fiori, el back end necesita los servicios OData activos (SAP Gateway los habilita y son obligatorios) y los usuarios necesitan roles, autorizaciones y catálogos; el SAP Web Dispatcher es obligatorio para algunas apps, y el launchpad se configura en el cockpit de configuración, donde se definen grupos, catálogos y autorizaciones."},svg);
   return{html,mount(root){
     const q=s=>root.querySelector(`[data-part="${s}"]`),ro=root.querySelector("[data-readout]"),pk=q("pk"),tiles=Array.from({length:APPS},(_,i)=>q("t"+i)),
       roles=ROLES.map((_,i)=>q("role"+i)),ids=["f0","f1","f2","f3","f4"],links=ids.map(q),bx=["odata","chk","abap","auth"],boxes=bx.map(q);
@@ -1163,7 +1163,7 @@ FIGS.push({id:"autorizaciones",nav:"Autorizaciones",sub:"SAP GUI",build(){
   const svg=TD.svg(W,H,"Cadena de autorizaciones: usuario, rol, perfil y autorizaciones, y las dos verificaciones que hace el sistema al ejecutar la transacción ME21N.",
     TD.cont(20,10,740,200,"Lo que tiene el usuario · datos maestros de seguridad")+TD.pc(34,40)+
     TD.box(122,48,160,46,tdSpan("u"),"usuario · USR02")+TD.box(318,48,170,46,tdSpan("role"),"rol · AGR_USERS")+TD.box(524,48,176,46,"Perfil generado","AGR_PROF · UST04")+
-    TD.link([[282,71],[317,71]])+TD.link([[488,71],[523,71]])+TD.link([[612,94],[612,112],[430,112],[430,129]],"autorizaciones del rol · AGR_1251",436,108)+
+    TD.link([[282,71],[317,71]])+TD.link([[488,71],[523,71]])+TD.link([[612,94],[612,112],[267,112],[267,129]])+TD.link([[595,112],[595,129]],"autorizaciones del rol · AGR_1251",440,106,{anchor:"middle"})+
     TD.box(122,130,290,58,"S_TCODE · iniciar transacciones","TCD = "+tdSpan("tcd"),"a1")+TD.box(450,130,290,58,"M_BEST_BSA · clase de pedido","ACTVT = "+tdSpan("act")+" · BSART = *","a2")+
     TD.cont(20,230,740,198,"Lo que verifica el sistema · al ejecutar ME21N (crear pedido)")+
     TD.box(36,270,150,52,"El usuario inicia","transacción ME21N","t0")+TD.box(226,270,200,52,"Verificación de inicio","S_TCODE · TCD = ME21N","c1")+
@@ -2056,7 +2056,8 @@ const H_ARQ=["Architecture of the SAP NetWeaver Application Server","https://hel
   H_AS=["ABAP Application Server","https://help.sap.com/saphelp_nw73/helpdata/en/fc/eb2e8a358411d1829f0000e829fbfe/content.htm"],
   H_CHG=["Describing System Change Options and Client Change Options","https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/describing-system-change-options-and-client-change-options-1"],
   H_FIO=["Explaining SAP Fiori Authorization Model","https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/explaining-sap-fiori-authorization-model"];
-const FIGDOCS={general:[H_ARQ,H_AS],mandante:[H_CHG],presentacion:[H_ARQ],fiori:[H_FIO],
+const H_FARCH=["SAP Fiori Architecture","https://help.sap.com/docs/SAP_FIORI_OVERVIEW/f42cbf488a3c4f18a570b20c57b77cfa/f009e97dbcc94463aabfac350b09fcf5.html?locale=en-US&version=5_OVERVIEW"];
+const FIGDOCS={general:[H_ARQ,H_AS],mandante:[H_CHG],presentacion:[H_ARQ],fiori:[H_FARCH,H_FIO],
   autorizaciones:[["Role Administration","https://help.sap.com/doc/saphelp_nw74/7.4.16/en-US/52/6714a9439b11d1896f0000e8322d00/content.htm"],
     ["Maintaining User Authorizations with Roles and Profiles","https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/maintaining-user-authorizations-with-roles-and-profiles"]],
   "autorizaciones-fiori":[H_FIO,["Analyzing Missing Authorizations","https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-fiori-on-sap-s-4hana/analyzing-missing-authorizations"]],
@@ -2075,7 +2076,7 @@ function renderFig(){
     (sibs.length>1?`<div class="figsub">${sibs.map(x=>`<button class="tb${x.id===f.id?" on":""}" data-fig="${x.id}">${x.sub}</button>`).join("")}</div>`:"");
   const body=document.getElementById("figbody"),b=f.build();
   body.innerHTML=b.html+(docs.length?`<div class="figdocs">Documentación oficial de SAP (en inglés): ${docs.map(d=>`<a href="${d[1]}" target="_blank" rel="noopener">${d[0]}</a>`).join(" · ")}</div>`:"");
-  const c=body.querySelector('[data-corner="fig"]');if(c)c.textContent="Fig "+(gi+1)+(sibs.length>1?"abcdef"[sibs.indexOf(f)]:"");
+  body.querySelectorAll('[data-corner="fig"],[data-corner="title"]').forEach(e=>e.remove());
   /* Container titles go on top of the arrows, with a halo of the background, so no line runs over their text */
   const sv=body.querySelector("svg.td-svg");if(sv)[...sv.children].filter(t=>t.classList.contains("td-c")).forEach(t=>sv.appendChild(t));
   figLive=b.mount(body)}

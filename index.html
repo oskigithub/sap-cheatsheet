@@ -100,11 +100,11 @@ button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):ho
 #figs .iso-plate{position:relative;margin-right:40px;background:none;box-shadow:none;padding:12px 0 30px;--anatomy-paper:var(--card)}
 /* Progress bar of a figure: vertical, on the right of the diagram; drag it to move the run */
 #figs .iso-stage>svg{width:92.7%;max-width:none;margin:0 auto}  /* 90% of the former 103% base size */
-/* Parts of a figure that the run lights up: a click moves the run there. Empty space drags the panel. */
+/* Parts of a figure that the run lights up: a click moves the run there */
 /* Step detail under the diagram, its left edge on the left edge of the diagram's boxes (viewBox 20..760 of 780 in an
    svg 92.7% wide and centred): 3.65% + 92.7% x 20/780 = 6.03% of the plate */
 #figs .iso-plate-corner[data-corner="readout"]{right:auto;left:calc(6.03% - 2px)}
-#figs .fclick{cursor:pointer}#figs.panning,#figs.panning *{cursor:grabbing!important;user-select:none}
+#figs .fclick{cursor:pointer}
 .fscrub{position:absolute;top:44px;bottom:40px;right:-40px;width:22px;cursor:ns-resize;touch-action:none;outline:none}
 .fscrub .fs-tr,.fscrub .fs-fill{position:absolute;left:10px;top:0;width:2px;border-radius:2px}.fscrub .fs-tr{bottom:0;background:var(--bd)}.fscrub .fs-fill{background:var(--mut)}
 .fscrub .fs-tk{position:absolute;left:6px;width:10px;height:1px;background:var(--sb)}
@@ -174,7 +174,7 @@ a.l{color:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
   <button class="chip on" data-s="s4">S/4HANA</button>
   <button class="chip" data-s="ecc">ECC</button></div></div>
 <div class="frame" data-v="flow"><div id="figs" class="iso"><div id="fignav"></div><div id="figbody"></div></div><div class="map"><svg id="s"></svg><div class="legal">SAP es marca registrada de SAP SE.</div></div><div id="nores"></div><div id="sym"></div><div id="det"><button id="dx" aria-label="Cerrar">×</button><div id="bc"></div><div id="dt"></div><div id="dc"></div></div></div><div id="toast" role="status"></div><div id="print"></div>
-<div class="mut" id="ver" style="font-size:12px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><div id="zc"><button id="zo" aria-label="Alejar" title="Alejar">−</button><button id="zr" title="Volver a 100%">100%</button><button id="zi" aria-label="Acercar" title="Acercar">+</button></div><span>Versión 1.4 · 10/11/2026</span></div>
+<div class="mut" id="ver" style="font-size:12px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><div id="zc"><button id="zo" aria-label="Alejar" title="Alejar">−</button><button id="zr" title="Volver a 100%">100%</button><button id="zi" aria-label="Acercar" title="Acercar">+</button></div><span>Versión 1.4 · 05/12/2026</span></div>
 <script>
 /* Anatomy isometric kit (iso-kit.mjs, MIT license), inlined as K so the page keeps no external files */
 const K=(()=>{
@@ -1036,7 +1036,7 @@ function figRun(root,total,frame,marks){
     if(pk&&pk.style.opacity!=="0"){const r=pk.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
       if(r.width)cand.forEach((e,j)=>{const q=boxes[j];if(!first.has(e)&&q.width&&x>=q.left&&x<=q.right&&y>=q.top&&y<=q.bottom)first.set(e,s)})}}
   first.forEach((_,p)=>p.classList.add("fclick"));
-  if(stage)stage.addEventListener("click",e=>{if(window.figPanned)return;const p=e.target.closest(".fclick");if(!p||!first.has(p))return;
+  if(stage)stage.addEventListener("click",e=>{const p=e.target.closest(".fclick");if(!p||!first.has(p))return;
     t=Math.min(first.get(p)+total/N,total*.9999);hold=performance.now()+HOLD});
   frame(0,0);   /* first state right away, before the first animation frame */
   const loop=figLoop(dt=>{const still=drag||performance.now()<hold;if(!still)t=(t+dt)%total;el.classList.toggle("hold",still);frame(t,dt);
@@ -2380,21 +2380,6 @@ function setFZ(z,cx,cy){
   figsEl.scrollLeft=px*k-ax;figsEl.scrollTop=py*k-ay;zLabel(FZ)}
 window.addEventListener("resize",()=>{if(FZ!==1){FW=figBase();figBody.style.width=FW+"px"}});
 function zSync(){zLabel(view==="arq"?FZ:Z)}
-/* Drag the empty space of a figure to move it, as in the map: scroll where the panel overflows, elastic where it does not */
-let fpan=null;window.figPanned=false;
-figsEl.addEventListener("pointerdown",e=>{
-  if(e.button!==0||e.pointerType==="touch"||e.target.closest("a,button,input,.fscrub,.fclick,.iso-caption,.figdocs"))return;
-  if(e.target===figsEl&&(e.offsetX>figsEl.clientWidth||e.offsetY>figsEl.clientHeight))return;   /* scroll bars */
-  fpan={x:e.clientX,y:e.clientY,l:figsEl.scrollLeft,t:figsEl.scrollTop,moved:false};window.figPanned=false});
-window.addEventListener("pointermove",e=>{
-  if(!fpan)return;const dx=e.clientX-fpan.x,dy=e.clientY-fpan.y;
-  if(!fpan.moved){if(Math.hypot(dx,dy)<5)return;fpan.moved=true;window.figPanned=true;figsEl.classList.add("panning");getSelection().removeAllRanges()}
-  const ox=figsEl.scrollWidth>figsEl.clientWidth+1,oy=figsEl.scrollHeight>figsEl.clientHeight+1,M=60,el=v=>M*Math.tanh(v/M);
-  if(ox)figsEl.scrollLeft=fpan.l-dx;if(oy)figsEl.scrollTop=fpan.t-dy;
-  if(!ox||!oy){figBody.style.transition="none";figBody.style.transform=`translate(${ox?0:el(dx)}px,${oy?0:el(dy)}px)`}});
-const endFpan=()=>{if(!fpan)return;if(fpan.moved&&figBody.style.transform){figBody.style.transition="transform .3s cubic-bezier(.2,.8,.2,1)";figBody.style.transform=""}
-  fpan=null;figsEl.classList.remove("panning");setTimeout(()=>{window.figPanned=false},0)};
-window.addEventListener("pointerup",endFpan);window.addEventListener("pointercancel",endFpan);
 const zctr=()=>{const r=mapEl.getBoundingClientRect();return[r.left+(r.width-340)/2,r.top+r.height/2]};
 const fctr=()=>{const r=figsEl.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 /* the buttons move in steps of 10%, landing on round values even after a free zoom with the wheel */

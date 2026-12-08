@@ -8,8 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAP CheatSheet</title>
 <style>
-/* Background of every view (Procesos, Tablas, Transacciones, Arquitectura): the former Transacciones background, 10% darker */
-:root{--frame-bg:color-mix(in srgb,color-mix(in srgb,#fff 2%,var(--bg)) 90%,#000)}
+/* Background of every view: the page background, with no frame around the views */
+:root{--frame-bg:var(--bg)}
 /* Siempre en modo oscuro */
 :root{color-scheme:dark;--bg:#090909;--fg:#e8eaed;--mut:#98a2ae;--card:#13161b;--bd:#262b33;--sb:#394049;--mm:#fbbf24;--sd:#4ade80;--fi:#60a5fa;--aa:#f87171;--co:#22d3ee;--pp:#a78bfa;--pm:#f472b6;--qm:#a3e635;--it:#5fb4d1;--grc:#2dd4bf;--hr:#818cf8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -18,7 +18,7 @@ h1{font-size:18px;margin:0}
 .sep{width:4px;height:4px;border-radius:50%;background:var(--fg);opacity:1;margin:0 6px;align-self:center;flex:none}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .bar{display:flex;flex:1 1 360px;flex-wrap:wrap;gap:8px}
-.frame{position:relative;flex:1;min-height:0;display:flex;background:var(--frame-bg);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.frame{position:relative;flex:1;min-height:0;display:flex;background:var(--frame-bg);overflow:hidden}
 .sw{position:relative;flex:1 1 200px}.srch{position:relative;display:block}
 .srch>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--mut);pointer-events:none}
 #qx{display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;padding:0;align-items:center;justify-content:center}
@@ -174,7 +174,7 @@ a.l{color:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
   <button class="chip on" data-s="s4">S/4HANA</button>
   <button class="chip" data-s="ecc">ECC</button></div></div>
 <div class="frame" data-v="flow"><div id="figs" class="iso"><div id="fignav"></div><div id="figbody"></div></div><div class="map"><svg id="s"></svg><div class="legal">SAP es marca registrada de SAP SE.</div></div><div id="nores"></div><div id="sym"></div><div id="det"><button id="dx" aria-label="Cerrar">×</button><div id="bc"></div><div id="dt"></div><div id="dc"></div></div></div><div id="toast" role="status"></div><div id="print"></div>
-<div class="mut" id="ver" style="font-size:12px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><div id="zc"><button id="zo" aria-label="Alejar" title="Alejar">−</button><button id="zr" title="Volver a 100%">100%</button><button id="zi" aria-label="Acercar" title="Acercar">+</button></div><span>Versión 1.4 · 05/12/2026</span></div>
+<div class="mut" id="ver" style="font-size:12px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><div id="zc"><button id="zo" aria-label="Alejar" title="Alejar">−</button><button id="zr" title="Volver a 100%">100%</button><button id="zi" aria-label="Acercar" title="Acercar">+</button></div><span>v.15</span></div>
 <script>
 /* Anatomy isometric kit (iso-kit.mjs, MIT license), inlined as K so the page keeps no external files */
 const K=(()=>{

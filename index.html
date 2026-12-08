@@ -8,8 +8,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAP CheatSheet</title>
 <style>
-/* Background of every view: the page background, with no frame around the views */
-:root{--frame-bg:var(--bg)}
+/* Background of every view, with no frame around the views: the former Transacciones background, 10% darker */
+:root{--frame-bg:color-mix(in srgb,color-mix(in srgb,#fff 2%,var(--bg)) 90%,#000)}
+/* The views and the footer span the whole window width, so zoom, scrollbar and detail panel sit at the real window edges */
+.frame,#ver{width:100vw;margin-left:calc(50% - 50vw)!important}
+#ver{padding:0 8px}
 /* Siempre en modo oscuro */
 :root{color-scheme:dark;--bg:#090909;--fg:#e8eaed;--mut:#98a2ae;--card:#13161b;--bd:#262b33;--sb:#394049;--mm:#fbbf24;--sd:#4ade80;--fi:#60a5fa;--aa:#f87171;--co:#22d3ee;--pp:#a78bfa;--pm:#f472b6;--qm:#a3e635;--it:#5fb4d1;--grc:#2dd4bf;--hr:#818cf8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -65,7 +68,7 @@ button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):ho
 .e.hi{stroke:var(--fg);stroke-width:2.5}
 .e.x{stroke:var(--fg);stroke-width:2;stroke-dasharray:5 4}
 .e.sq{stroke:var(--mut);stroke-width:1.8;transition:opacity .15s}
-#det{visibility:hidden;position:absolute;top:0;bottom:0;right:12px;width:340px;overflow:auto;background:var(--card);border-left:1px solid var(--bd);padding:16px 18px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+#det{visibility:hidden;position:absolute;top:0;bottom:0;right:0;width:340px;overflow:auto;background:var(--card);border-left:1px solid var(--bd);padding:16px 18px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
 /* Barra del detalle (copiar código / link), botones de copiar y aviso "Copiado" */
 #dt{display:flex;flex-wrap:wrap;gap:6px;margin:0 26px 10px 0}#dt:empty{display:none}
 .tb{border:1px solid var(--bd);background:var(--bg);color:var(--mut);font:inherit;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;cursor:pointer}.tb:hover{color:var(--fg);border-color:var(--mut)}
@@ -152,7 +155,7 @@ button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):ho
 #det.on{visibility:visible}
 #nores{display:none;position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--mut);pointer-events:none}
 /* Tarjeta de búsqueda por síntoma: ocupa el lugar del panel de detalle mientras no haya nodo seleccionado */
-#sym{display:none;position:absolute;top:0;right:12px;width:340px;max-height:100%;overflow:auto;background:var(--card);border-left:1px solid var(--bd);padding:16px 18px;font-size:14px}
+#sym{display:none;position:absolute;top:0;right:0;width:340px;max-height:100%;overflow:auto;background:var(--card);border-left:1px solid var(--bd);padding:16px 18px;font-size:14px}
 #sym.on{display:block}
 #sym ol{margin:10px 0;padding-left:20px}#sym li{margin-bottom:10px}
 @media (max-width:760px){.frame{flex-direction:column}.map{padding-right:0}#sym{position:relative;right:auto;width:auto;max-height:45%;border-left:0;border-top:1px solid var(--bd)}#det{display:none;position:relative;top:auto;bottom:auto;right:auto;width:auto;max-height:45%;border-left:0;border-top:1px solid var(--bd)}#det.on{display:block}}
@@ -174,7 +177,7 @@ a.l{color:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
   <button class="chip on" data-s="s4">S/4HANA</button>
   <button class="chip" data-s="ecc">ECC</button></div></div>
 <div class="frame" data-v="flow"><div id="figs" class="iso"><div id="fignav"></div><div id="figbody"></div></div><div class="map"><svg id="s"></svg><div class="legal">SAP es marca registrada de SAP SE.</div></div><div id="nores"></div><div id="sym"></div><div id="det"><button id="dx" aria-label="Cerrar">×</button><div id="bc"></div><div id="dt"></div><div id="dc"></div></div></div><div id="toast" role="status"></div><div id="print"></div>
-<div class="mut" id="ver" style="font-size:12px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><div id="zc"><button id="zo" aria-label="Alejar" title="Alejar">−</button><button id="zr" title="Volver a 100%">100%</button><button id="zi" aria-label="Acercar" title="Acercar">+</button></div><span>v.15</span></div>
+<div class="mut" id="ver" style="font-size:12px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><div id="zc"><button id="zo" aria-label="Alejar" title="Alejar">−</button><button id="zr" title="Volver a 100%">100%</button><button id="zi" aria-label="Acercar" title="Acercar">+</button></div><span>v.1.5</span></div>
 <script>
 /* Anatomy isometric kit (iso-kit.mjs, MIT license), inlined as K so the page keeps no external files */
 const K=(()=>{
@@ -1724,7 +1727,7 @@ const txOf=id=>TX.filter(t=>t.t.includes(id));
 const tabBlock=l=>l.map(x=>{const r=T.find(q=>q[0]===x);return r?`<div style="margin:6px 0"><a class="l" data-tab="${x}">${x}</a><button class="cp" data-cp="${x}" title="Copiar ${x}">⧉</button> <span class="mut">${r[2]}</span><br>${r[3].split(",").map(k=>`<span class="k">${k}</span>`).join("")}</div>`:""}).join("")||'<div class="mut" style="margin:6px 0">Sin tablas cargadas para esta transacción (puede leer logs, archivos o memoria).</div>';
 const joinsOf=l=>E.filter(e=>l.includes(e[0])&&l.includes(e[1])).map(e=>`<li>${e[0]} – ${e[1]} <span class="mut">vía ${e[2]}</span></li>`).join("");
 const txl=(l,sm)=>l.map(t=>`<a class="l" data-tx="${t.c}">${t.c}</a> <span class="mut">${sm?t.m+" · ":""}${t.d} · ${t.p}</span>`).join("<br>");
-const X=[58,248,428,608];
+const X=[58,263,458,653];
 const PROCS=["Maestros","Nómina","P2P","Inventario","O2C","R2R","Tesorería","A2R","Costos","Producción","Mantenimiento","Calidad","Seguridad","Administración","Transportes","Desarrollo","Workflow","Fiori","Acceso GRC","Logs GRC"];
 // Procesos con sigla en inglés: [nombre en español, significado]
 const PN={P2P:["Compra a pago","Procure-to-Pay: de la solicitud de compra al pago al proveedor."],
@@ -1964,14 +1967,14 @@ function flowNodes(){
   FLOWS.forEach(f=>{let prev=null,sq=0;
     const add=n=>{n.sq=sq++;r.push(n);if(prev)SEQ.push([prev,n.id]);prev=n.id};
     f.steps.forEach((s,i)=>{const id=f.id+"·"+(i+1),t=TX.find(x=>x.c===s[3]);
-      add({id,t:(i+1)+". "+s[0],st:true,fl:f.id,m:s[2],d:s[2]+" · "+s[1],k:[s[0],s[1],s[3]],p:f.id,w:150,h:36});
+      add({id,t:(i+1)+". "+s[0],st:true,fl:f.id,m:s[2],d:s[2]+" · "+s[1],k:[s[0],s[1],s[3]],p:f.id,w:165,h:36});
       /* la misma transacción puede repetirse en varios pasos: el id del nodo lleva el paso; s[5] = tablas propias del paso */
-      if(t){const tid=id+"·"+t.c,tb=s[5]?mapT(s[5]):t.t;r.push({id:tid,t:t.c,c:t.c,tx:true,tb,fl:f.id,m:t.m,d:t.d,k:[t.c,t.p,...tb],p:id,w:150,h:36});
-        tb.forEach(x=>r.push({id:id+"·"+x,t:x,ft:x,fl:f.id,m:t.m,d:tdesc(x)||"ver SE11",k:[x,tdesc(x)],p:tid,w:150,h:36}))}
+      if(t){const tid=id+"·"+t.c,tb=s[5]?mapT(s[5]):t.t;r.push({id:tid,t:t.c,c:t.c,tx:true,tb,fl:f.id,m:t.m,d:t.d,k:[t.c,t.p,...tb],p:id,w:165,h:36});
+        tb.forEach(x=>r.push({id:id+"·"+x,t:x,ft:x,fl:f.id,m:t.m,d:tdesc(x)||"ver SE11",k:[x,tdesc(x)],p:tid,w:165,h:36}))}
       const c=s[4]&&ctlOf(s[4]);
       if(c){const cid=f.id+"·"+c.id;
-        add({id:cid,t:"🔒 "+c.lab,fc:c.id,fl:f.id,m:c.m,d:"Control preventivo",k:[c.lab,c.name,c.d,...c.rev,c.spro[0],c.spro[1]],p:f.id,w:150,h:36});
-        c.tabs.forEach(it=>r.push({id:cid+"|"+it[0],t:it[0],cl:true,cid:c.id,ref:it[0],fl:f.id,m:c.m,d:it[1],keys:it[2],note:it[3],k:[it[0],it[1],it[3]||""],p:cid,w:150,h:36}))}})});
+        add({id:cid,t:"🔒 "+c.lab,fc:c.id,fl:f.id,m:c.m,d:"Control preventivo",k:[c.lab,c.name,c.d,...c.rev,c.spro[0],c.spro[1]],p:f.id,w:165,h:36});
+        c.tabs.forEach(it=>r.push({id:cid+"|"+it[0],t:it[0],cl:true,cid:c.id,ref:it[0],fl:f.id,m:c.m,d:it[1],keys:it[2],note:it[3],k:[it[0],it[1],it[3]||""],p:cid,w:165,h:36}))}})});
   return r}
 function flowDetail(n){
   const f=FLOWS.find(x=>x.id===(n.mod?n.id:n.fl)),pn=PN[f.id];
@@ -2229,13 +2232,13 @@ function build(){
   const tx=view==="tx",ROW=tx?42:46;
   const flow=view==="flow",arq=view==="arq";
   const roots=arq?[]:flow?FLOWS:MODS;
-  const mods=roots.map(m=>({...m,mod:true,m:m.m||m.id,w:150,h:54,k:[]}));
+  const mods=roots.map(m=>({...m,mod:true,m:m.m||m.id,w:165,h:54,k:[]}));
   let rest=[];
-  if(arq)rest=[];else if(flow)rest=flowNodes();else if(!tx)rest=T.map(a=>{const r=sys==="s4"&&S4R[a[0]];return{id:a[0],m:a[1],d:r?r.d:a[2],d0:a[2],k:a[3].split(","),p:a[4],w:140,h:38,r,nw:!!a[5],note:a[5]}});
+  if(arq)rest=[];else if(flow)rest=flowNodes();else if(!tx)rest=T.map(a=>{const r=sys==="s4"&&S4R[a[0]];return{id:a[0],m:a[1],d:r?r.d:a[2],d0:a[2],k:a[3].split(","),p:a[4],w:154,h:38,r,nw:!!a[5],note:a[5]}});
   else MODS.forEach(m=>PROCS.forEach(p=>{
     const l=TX.filter(t=>t.m===m.id&&t.p===p);if(!l.length)return;
-    rest.push({id:m.id+"·"+p,t:p,pr:p,proc:true,m:m.id,d:PN[p]?PN[p][0]:l.length+" transacciones",k:[],p:m.id,w:140,h:36});
-    l.forEach(t=>rest.push({id:t.c,tx:true,m:m.id,d:t.d,k:[t.p,...t.t],p:m.id+"·"+p,w:t.m==="GRC"||t.c.length>14?190:140,h:36}))}));
+    rest.push({id:m.id+"·"+p,t:p,pr:p,proc:true,m:m.id,d:PN[p]?PN[p][0]:l.length+" transacciones",k:[],p:m.id,w:154,h:36});
+    l.forEach(t=>rest.push({id:t.c,tx:true,m:m.id,d:t.d,k:[t.p,...t.t],p:m.id+"·"+p,w:t.m==="GRC"||t.c.length>14?209:154,h:36}))}));
   N=[...mods,...rest];
   const mk=()=>{kids={};N.forEach(n=>{if(n.p)(kids[n.p]=kids[n.p]||[]).push(n)})};mk();
   hitSet=new Set();dHits=[];
@@ -2303,7 +2306,7 @@ function draw(){
     const dim=rel?!rel.includes(n.id):(soft0&&!hitSet.has(n.id));
     const y=n.cy-n.h/2,cx=n.x+n.w/2;
     const txt=n.mod?`${procIcon(n,n.x-53,n.cy-23)}<text class="t" x="${cx}" y="${y+23}" style="font-size:17px;fill:${col(n.m)}">${n.lab||n.id}</text><text class="d" x="${cx}" y="${y+40}" style="font-size:10px">${n.d}</text>`
-      :`<text class="t" x="${cx}" y="${y+16}">${n.t||n.id}</text><text class="d" x="${cx}" y="${y+30}">${n.d.length>27?n.d.slice(0,26)+"…":n.d}</text>`;
+      :`<text class="t" x="${cx}" y="${y+16}">${n.t||n.id}</text><text class="d" x="${cx}" y="${y+30}">${n.d.length>30?n.d.slice(0,29)+"…":n.d}</text>`;
     const o=off(n);return `<g class="n c${n.id===sel?" sel":""}" style="--c:${col(n.m)}" data-id="${n.id}" opacity="${dim?.15:1}"${o[0]||o[1]?` transform="translate(${o[0]},${o[1]})"`:""}><rect x="${n.x}" y="${y}" width="${n.w}" height="${n.h}" rx="${n.mod?12:8}" stroke="${col(n.m)}" stroke-width="${n.mod?1.5:1}"${n.r||n.fc?' stroke-dasharray="5 3"':""}/>${txt}</g>`}).join("");
   const nr=document.getElementById("nores");
   const sy=symOf(q),se=document.getElementById("sym");

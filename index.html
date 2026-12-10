@@ -8,21 +8,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAP CheatSheet</title>
 <style>
-/* Background of every view, with no frame around the views: the former Transacciones background, 10% darker */
-:root{--frame-bg:color-mix(in srgb,color-mix(in srgb,#fff 2%,var(--bg)) 90%,#000)}
-/* The views and the footer span the whole window width, so zoom, scrollbar and detail panel sit at the real window edges */
-.frame,#ver{width:100vw;margin-left:calc(50% - 50vw)!important}
-#ver{padding:0 8px}
+/* Background of every view, with no frame around the views: a flat dark colour */
+:root{--frame-bg:#101010}
+/* The views span the whole window width and reach its bottom edge; zoom and version float over them, above the scrollbars
+   and below the detail panel */
+.frame{width:100vw;margin-left:calc(50% - 50vw);isolation:isolate}
+#ver{position:absolute;left:8px;right:20px;bottom:14px;z-index:6;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);pointer-events:none}
+#zc{pointer-events:auto}
+#det,#sym{z-index:7}
 /* Siempre en modo oscuro */
 :root{color-scheme:dark;--bg:#090909;--fg:#e8eaed;--mut:#98a2ae;--card:#13161b;--bd:#262b33;--sb:#394049;--mm:#fbbf24;--sd:#4ade80;--fi:#60a5fa;--aa:#f87171;--co:#22d3ee;--pp:#a78bfa;--pm:#f472b6;--qm:#a3e635;--it:#5fb4d1;--grc:#2dd4bf;--hr:#818cf8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:1632px;background:var(--bg);color:var(--fg);font:15px/1.4 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:12px 24px;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
+body{margin:0 auto;max-width:1632px;background:var(--bg);color:var(--fg);font:15px/1.4 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 24px;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+html{background:#090909}
 h1{font-size:18px;margin:0}
 .sep{width:4px;height:4px;border-radius:50%;background:var(--fg);opacity:1;margin:0 6px;align-self:center;flex:none}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.bar{display:flex;flex:1 1 360px;flex-wrap:wrap;gap:8px}
+/* Menu bar: full window width, its content on the same centred column as before */
+.top{justify-content:center;width:100vw;margin-left:calc(50% - 50vw);padding:12px max(24px,calc(50vw - 792px));background:#090909;position:relative;z-index:1;border-bottom:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.bar{display:flex;flex:0 1 auto;flex-wrap:wrap;justify-content:center;gap:8px}
 .frame{position:relative;flex:1;min-height:0;display:flex;background:var(--frame-bg);overflow:hidden}
-.sw{position:relative;flex:1 1 200px}.srch{position:relative;display:block}
+.sw{position:relative;flex:1 1 460px;max-width:460px;min-width:200px}.srch{position:relative;display:block}
+/* El ejemplo del buscador se muestra solo si entra completo */
+@media (max-width:1399px){#ph .ej{display:none}}
+@media (min-width:761px){.top,.bar{flex-wrap:nowrap}.bar{min-width:0;justify-content:center}.sw{width:745px;flex:0 1 auto;min-width:150px;max-width:none}.top h1,.bar .chip,.bar .sep{flex:none;white-space:nowrap}}
 .srch>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--mut);pointer-events:none}
 #qx{display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;padding:0;align-items:center;justify-content:center}
 #qx:hover{background:var(--bd);color:var(--fg)}
@@ -38,6 +46,16 @@ input{width:100%;padding:8px 34px 8px 34px;border:1px solid var(--bd);border-rad
 button.chip{padding:6px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
 button.chip.on{background:var(--fg);color:var(--bg)}
 button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):hover{background:color-mix(in srgb,var(--fg) 8%,var(--card));border-color:var(--sb)}.map{flex:1;min-width:0;overflow:auto;display:flex;flex-direction:column;padding:var(--py,0px) calc(340px + var(--px,0px)) 0 var(--px,0px);scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+/* Sliding pill behind the active button of the menu bar and of the Arquitectura sub-navigation (slide) */
+.bar,#fignav,.figsub{position:relative;isolation:isolate}
+.pill{position:absolute;left:0;top:0;z-index:-1;border-radius:999px;background:var(--fg);pointer-events:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),width .25s cubic-bezier(.2,.8,.2,1)}
+button.chip[data-v],#fignav .tb{background:rgba(255,255,255,.045);transition:color .2s,background .15s,border-color .15s}
+button.chip[data-v]:not(.on):hover,#fignav .tb:not(.on):hover{background:rgba(255,255,255,.1)}
+#fignav .tb:not(.on){background:rgba(0,0,0,.6)}
+button.chip[data-v].on,#fignav .tb.on{background:transparent;border-color:transparent;color:var(--bg)}
+.ecc{margin:10px 0;padding:8px 12px;border:1px solid var(--bd);border-left:3px solid #fbbf24;border-radius:8px;background:rgba(251,191,36,.06);font-size:13.5px}
+.ecc b{display:block;font-size:12px;margin-bottom:2px;color:#fbbf24}
+@media (prefers-reduced-motion:reduce){.pill,button.chip[data-v],#fignav .tb{transition:none}}
 .map::-webkit-scrollbar,#det::-webkit-scrollbar{width:10px;height:10px}
 .map::-webkit-scrollbar-track,#det::-webkit-scrollbar-track,.map::-webkit-scrollbar-corner{background:transparent}
 .map::-webkit-scrollbar-thumb,#det::-webkit-scrollbar-thumb{background:var(--sb);border-radius:999px;border:3px solid transparent;background-clip:content-box}
@@ -52,7 +70,7 @@ button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):ho
 #zc button:disabled{opacity:.35;cursor:default;background:var(--card)}
 #zr{min-width:46px;font-size:12px;font-variant-numeric:tabular-nums}
 .map::after{content:"";flex:none;order:1;height:var(--py,0px)}
-.legal{flex:none;display:block;position:sticky;left:calc(var(--px,0px)*-1);order:2;margin:0 0 0 calc(var(--px,0px)*-1);padding:28px 0 12px 16px;font-size:12px;color:var(--mut)}
+.legal{flex:none;display:block;position:sticky;left:calc(var(--px,0px)*-1);order:2;margin:0 0 0 calc(var(--px,0px)*-1);padding:28px 0 40px 16px;font-size:12px;color:var(--mut)}
 .n{cursor:grab;transition:opacity .15s;user-select:none;-webkit-user-select:none}
 #s.dragging,#s.dragging .n{cursor:grabbing}
 .n rect{fill:var(--card)}
@@ -87,7 +105,7 @@ button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):ho
 .ri.more b{min-width:0;font-weight:400;color:var(--mut)}
 .re{padding:2px 14px 6px;color:var(--mut);font-size:12px;opacity:.7}
 /* Figures panel of Arquitectura: figure menu, sub-sections, caption and links to SAP documentation */
-#fignav .tb{font-size:13.5px;padding:6px 12px}#fignav .tb.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#fignav .tb{font-size:13.5px;padding:6px 12px}
 #figs .iso-caption{color:#c9d2dd}#figs .figdocs{max-width:980px;margin:12px auto 0;font-size:13px;line-height:1.7;color:var(--mut)}
 #figs .figdocs a{color:var(--fi);text-decoration:underline;text-underline-offset:2px}#figs .figdocs a:hover{color:var(--fg)}
 /* Isometric icons of the process roots, tinted with the process colour; the map never clips them at its edge */
@@ -97,8 +115,8 @@ button.chip{transition:background .15s,border-color .15s}button.chip:not(.on):ho
   --anatomy-shade-0:color-mix(in srgb,var(--c) 12%,#0b0b0b);--anatomy-shade-1:color-mix(in srgb,var(--c) 16%,#0d0d0d);--anatomy-shade-2:color-mix(in srgb,var(--c) 21%,#0f0f0f);--anatomy-shade-3:color-mix(in srgb,var(--c) 27%,#111);
   --anatomy-hi:color-mix(in srgb,var(--c) 18%,#d4d4d4);--anatomy-lit:#fff;--anatomy-mid:color-mix(in srgb,var(--c) 60%,#222);--anatomy-lo:color-mix(in srgb,var(--c) 45%,#111);--anatomy-faint:color-mix(in srgb,var(--c) 25%,#111);--anatomy-dot:color-mix(in srgb,var(--c) 70%,#fff)}
 .figsub{flex-basis:100%;display:flex;justify-content:center;gap:6px;margin-top:5px}#fignav:has(.figsub){margin-bottom:2px}#figs:has(.figsub) .iso-plate{padding-top:0}#fignav .figsub .tb{font-size:12px;padding:4px 10px}
-#figs{display:none;position:absolute;inset:0;z-index:5;overflow:auto;background:var(--frame-bg);padding:8px 28px 24px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
-.frame[data-v="arq"] #figs{display:block}
+#figs{display:none;position:absolute;inset:0 0 40px;z-index:5;overflow:auto;background:var(--frame-bg);padding:8px 28px 24px;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+.frame[data-v="arq"] #figs{display:block}.frame[data-v="arq"] .map{visibility:hidden}
 #fignav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}#figbody{max-width:1180px;margin:0 auto}
 #figs .iso-plate{position:relative;margin-right:40px;background:none;box-shadow:none;padding:12px 0 30px;--anatomy-paper:var(--card)}
 /* Progress bar of a figure: vertical, on the right of the diagram; drag it to move the run */
@@ -167,17 +185,14 @@ a.l{color:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
 <body>
 <div class="top"><h1>SAP CheatSheet</h1>
 <div class="bar">
-  <div class="sw"><label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" aria-keyshortcuts="/" placeholder=" " aria-label="Buscar tabla, transacción, campo o pregunta. Atajo: tecla /"><button id="qx" type="button" aria-label="Borrar búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="ph" aria-hidden="true">Presioná <kbd>/</kbd> para buscar tabla, transacción, campo o pregunta (ej: ME21N, quién cambió un proveedor)</span><span class="kh" id="ke"><kbd>Esc</kbd> para borrar</span></label><div id="res" role="listbox" aria-label="Resultados en todas las vistas"></div></div>
+  <div class="sw"><label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" aria-keyshortcuts="/" placeholder=" " aria-label="Buscar tabla, transacción, campo o pregunta. Atajo: tecla /"><button id="qx" type="button" aria-label="Borrar búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="ph" aria-hidden="true">Presioná <kbd>/</kbd> para buscar tabla, transacción, campo o pregunta<span class="ej"> (ej: ME21N, quién cambió un proveedor)</span></span><span class="kh" id="ke"><kbd>Esc</kbd> para borrar</span></label><div id="res" role="listbox" aria-label="Resultados en todas las vistas"></div></div>
   <span class="sep"></span>
-  <button class="chip on" data-v="flow">Procesos</button>
+  <span class="pill" aria-hidden="true"></span><button class="chip on" data-v="flow">Procesos</button>
   <button class="chip" data-v="tab">Tablas</button>
   <button class="chip" data-v="tx">Transacciones</button>
   <button class="chip" data-v="arq">Arquitectura</button>
-  <span class="sep"></span>
-  <button class="chip on" data-s="s4">S/4HANA</button>
-  <button class="chip" data-s="ecc">ECC</button></div></div>
-<div class="frame" data-v="flow"><div id="figs" class="iso"><div id="fignav"></div><div id="figbody"></div></div><div class="map"><svg id="s"></svg><div class="legal">SAP es marca registrada de SAP SE.</div></div><div id="nores"></div><div id="sym"></div><div id="det"><button id="dx" aria-label="Cerrar">×</button><div id="bc"></div><div id="dt"></div><div id="dc"></div></div></div><div id="toast" role="status"></div><div id="print"></div>
-<div class="mut" id="ver" style="font-size:12px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px"><div id="zc"><button id="zo" aria-label="Alejar" title="Alejar">−</button><button id="zr" title="Volver a 100%">100%</button><button id="zi" aria-label="Acercar" title="Acercar">+</button></div><span>v.1.5</span></div>
+</div></div>
+<div class="frame" data-v="flow"><div id="figs" class="iso"><div id="fignav"></div><div id="figbody"></div></div><div class="map"><svg id="s"></svg><div class="legal">SAP es marca registrada de SAP SE.</div></div><div id="ver"><div id="zc"><button id="zo" aria-label="Alejar" title="Alejar">−</button><button id="zr" title="Volver a 100%">100%</button><button id="zi" aria-label="Acercar" title="Acercar">+</button></div><span>v.1.5</span></div><div id="nores"></div><div id="sym"></div><div id="det"><button id="dx" aria-label="Cerrar">×</button><div id="bc"></div><div id="dt"></div><div id="dc"></div></div></div><div id="toast" role="status"></div><div id="print"></div>
 <script>
 /* Anatomy isometric kit (iso-kit.mjs, MIT license), inlined as K so the page keeps no external files */
 const K=(()=>{
@@ -1617,13 +1632,11 @@ const E0=[
 // transacción | módulo | descripción | proceso | tablas que toca
 const TX0=[
 "MM01|MM|Crear material|Maestros|MARA,MARC","MM02|MM|Modificar material|Maestros|MARA,MARC","MM03|MM|Visualizar material|Maestros|MARA,MARC",
-"XK01|MM|Crear proveedor (S/4: BP)|Maestros|LFA1","XK02|MM|Modificar proveedor (S/4: BP)|Maestros|LFA1","XK03|MM|Visualizar proveedor (S/4: BP)|Maestros|LFA1",
 "ME51N|MM|Crear solicitud de pedido|P2P|EBAN",
 "ME21N|MM|Crear pedido de compra|P2P|EKKO,EKPO,EKET","ME22N|MM|Modificar pedido de compra|P2P|EKKO,EKPO,EKET","ME23N|MM|Visualizar pedido de compra|P2P|EKKO,EKPO,EKET|Para ver la liberación (estrategia de liberación) de la OC.",
 "ME2N|MM|Pedidos por número y seguimiento|P2P|EKKO,EKPO,EKBE","ME2L|MM|Pedidos por proveedor|P2P|EKKO,EKPO,LFA1",
 "MIGO|MM|Entrada/salida de mercancías|P2P|MKPF,MSEG,EKBE","MIRO|MM|Registrar factura de proveedor|P2P|RBKP,RSEG,EKBE","MIR4|MM|Visualizar factura de proveedor|P2P|RBKP,RSEG",
 "MB51|MM|Lista de documentos de material|Inventario|MKPF,MSEG","MMBE|MM|Stock disponible por material|Inventario|MARD","MB52|MM|Stock por almacén|Inventario|MARD",
-"VD01|SD|Crear cliente (S/4: BP)|Maestros|KNA1","VD02|SD|Modificar cliente (S/4: BP)|Maestros|KNA1","VD03|SD|Visualizar cliente (S/4: BP)|Maestros|KNA1",
 "VA01|SD|Crear pedido de venta|O2C|VBAK,VBAP","VA02|SD|Modificar pedido de venta|O2C|VBAK,VBAP","VA03|SD|Visualizar pedido y flujo de documentos|O2C|VBAK,VBAP,VBFA","VA05|SD|Lista de pedidos de venta|O2C|VBAK,VBAP",
 "VL01N|SD|Crear entrega|O2C|LIKP,LIPS","VL02N|SD|Modificar entrega / salida de mercancías|O2C|LIKP,LIPS","VL03N|SD|Visualizar entrega|O2C|LIKP,LIPS",
 "VF01|SD|Crear factura de venta|O2C|VBRK,VBRP,BKPF","VF02|SD|Modificar factura de venta|O2C|VBRK,VBRP","VF03|SD|Visualizar factura de venta|O2C|VBRK,VBRP","VF04|SD|Lista de facturación pendiente|O2C|VBAK,LIKP",
@@ -1660,7 +1673,7 @@ const TX0=[
 "MI20|MM|Lista de diferencias de inventario|Inventario|IKPF,ISEG",
 "MI07|MM|Contabilizar diferencias de inventario|Inventario|IKPF,ISEG,MKPF,MSEG|Genera documento de material con movimientos 701 (sobrante) y 702 (faltante).",
 "IW41|PM|Notificar orden de mantenimiento|Mantenimiento|AFRU,AFVC",
-"FI12|FI|Bancos propios y cuentas bancarias|Tesorería|T012,T012K|S/4HANA: los bancos propios se mantienen con FI12_HBANK y las cuentas con la app Manage Bank Accounts; las cuentas pasan a la tabla FCLM_BAM_ACLINK2.",
+"FI12|FI|Bancos propios y cuentas bancarias|Tesorería|T012,T012K|Los bancos propios se mantienen con FI12_HBANK y las cuentas con la app Manage Bank Accounts; las cuentas pasan a la tabla FCLM_BAM_ACLINK2.",
 "FF_5|FI|Cargar extracto bancario electrónico|Tesorería|FEBKO,FEBEP",
 "FEBAN|FI|Tratamiento posterior del extracto bancario|Tesorería|FEBKO,FEBEP,BKPF",
 "F-03|FI|Compensar cuenta de mayor|Tesorería|BKPF,BSEG",
@@ -1806,13 +1819,13 @@ PA0008:"Retribución básica.",
 PA0105:"Comunicación: el subtipo 0001 guarda el usuario SAP del empleado (USRID).",
 T528T:"Textos de los puestos (posiciones)."
 };
-// S/4HANA: tablas nuevas [id, módulo, desc, claves, padre, nota]
+// Tablas nuevas [id, módulo, desc, claves, padre, nota]
 const S4A=[
 ["ACDOCA","FI","Universal Journal","RCLNT,RLDNR,RBUKRS,GJAHR,BELNR,DOCLN","BKPF","Tabla única de partidas: reúne FI, CO y activos fijos. Es la fuente principal para reportes."],
 ["MATDOC","MM","Documentos de material","MANDT,MBLNR,MJAHR,ZEILE","MM","Une cabecera y posición (MKPF + MSEG) en una sola tabla."],
-["BUT000","MM","Business Partner (general)","MANDT,PARTNER","MM","Maestro único de clientes y proveedores (CVI). Obligatorio en S/4HANA."]
+["BUT000","MM","Business Partner (general)","MANDT,PARTNER","MM","Maestro único de clientes y proveedores (CVI). Es obligatorio."]
 ];
-// S/4HANA: tablas reemplazadas o de compatibilidad (to = dónde pasan a leerse)
+// Tablas reemplazadas o de compatibilidad (to = dónde pasan a leerse)
 const S4R={
 MKPF:{to:["MATDOC"],d:"→ MATDOC (compatibilidad)",n:"Reemplazada por MATDOC; queda como vista de compatibilidad."},
 MSEG:{to:["MATDOC"],d:"→ MATDOC (compatibilidad)",n:"Reemplazada por MATDOC; queda como vista de compatibilidad."},
@@ -1826,13 +1839,41 @@ KNA1:{d:"Compat. · maestro: BUT000",n:"Se conserva por compatibilidad; el maest
 CSKA:{d:"Cuenta de mayor (FS00)",n:"Las clases de coste se crean como cuentas de mayor (FS00) y forman parte del plan de cuentas."}
 };
 const S4E=[["ACDOCA","BKPF","RBUKRS + BELNR + GJAHR"],["BUT000","LFA1","PARTNER (vía CVI)"],["BUT000","KNA1","PARTNER (vía CVI)"],["MATDOC","EKPO","EBELN + EBELP"],["MATDOC","MARA","MATNR"]];
-const S4OUT=["XK01","XK02","XK03","VD01","VD02","VD03"];
-/* En S/4HANA, cambia las tablas reemplazadas por las nuevas (MKPF/MSEG → MATDOC) */
-const mapT=l=>{if(sys!=="s4")return l;const o=[];l.forEach(x=>((S4R[x]&&S4R[x].to)||[x]).forEach(y=>{if(!o.includes(y))o.push(y)}));return o};
-function applySys(){
- if(sys!=="s4"){T=T0;E=E0;TX=TX0;return}
- T=[...T0,...S4A];E=[...E0,...S4E];
- TX=[...TX0.filter(t=>!S4OUT.includes(t.c)).map(t=>({...t,t:mapT(t.t)})),{c:"BP",m:"MM",d:"Business Partner: proveedor y cliente",p:"Maestros",t:["BUT000","LFA1","KNA1"]}]}
+/* Las tablas reemplazadas pasan a las nuevas (MKPF/MSEG → MATDOC) */
+const mapT=l=>{const o=[];l.forEach(x=>((S4R[x]&&S4R[x].to)||[x]).forEach(y=>{if(!o.includes(y))o.push(y)}));return o};
+/* Datos únicos: T tablas, E uniones, TX transacciones (con las tablas ya mapeadas; o = tablas originales que ya no están) */
+const T=[...T0,...S4A],E=[...E0,...S4E];
+const TX=[...TX0.map(t=>{const m=mapT(t.t),o=t.t.filter(x=>!m.includes(x));return o.length?{...t,t:m,o}:{...t,t:m}}),{c:"BP",m:"MM",d:"Business Partner: proveedor y cliente",p:"Maestros",t:["BUT000","LFA1","KNA1"]}];
+/* Búsqueda: nombres de ECC que se indexan sin mostrarse en "Campos clave" */
+const AL={BP:"XK01 XK02 XK03 VD01 VD02 VD03",ACDOCA:"FAGLFLEXA FAGLFLEXT",VBAK:"VBUK",LIKP:"VBUK",VBAP:"VBUP",LIPS:"VBUP",CSKA:"KA01 KA06"};
+/* Llamada "Cómo era en ECC" del detalle; sin texto propio, las transacciones con tablas reemplazadas (o) usan un texto automático */
+const ECC={
+ACDOCA:"No existía. Cada área guardaba sus partidas por separado: contabilidad en BKPF y BSEG (con el libro mayor en FAGLFLEXA), controlling en COEP y activos fijos en ANEP y ANLC. Había que conciliarlas entre sí.",
+BSEG:"Era la fuente principal de las partidas contables. Los índices de partidas abiertas y compensadas (BSIK, BSAK, BSID, BSAD, BSIS y BSAS) eran tablas reales; hoy son vistas.",
+ANEK:"Era la tabla real con la cabecera de los movimientos de activos fijos.",
+ANEP:"Era la tabla real con los movimientos de activos fijos, separada de contabilidad.",
+ANLC:"Era la tabla real con los valores anuales de cada activo, actualizada con cada movimiento.",
+COEP:"Guardaba todas las partidas de controlling, separadas de las de contabilidad.",
+CSKA:"Las clases de coste eran un maestro aparte de las cuentas de mayor: las primarias se creaban con KA01 y las secundarias con KA06.",
+MATDOC:"No existía. Los movimientos se guardaban en dos tablas: MKPF (cabecera) y MSEG (posiciones).",
+MKPF:"Era la tabla real con la cabecera de cada documento de material.",
+MSEG:"Era la tabla real con las posiciones de cada documento de material, y la fuente de los reportes de movimientos.",
+MARD:"El stock se guardaba como total en esta tabla y se actualizaba con cada movimiento. Hoy se calcula a partir de MATDOC.",
+BUT000:"El Business Partner era opcional. Proveedores y clientes eran maestros separados: LFA1 y KNA1.",
+LFA1:"Era el maestro principal de proveedores y se mantenía con XK01, XK02 y XK03.",
+KNA1:"Era el maestro principal de clientes y se mantenía con VD01, VD02 y VD03.",
+VBAK:"El status de cabecera estaba en una tabla aparte, VBUK. Hoy está en esta misma tabla.",
+LIKP:"El status de cabecera estaba en una tabla aparte, VBUK. Hoy está en esta misma tabla.",
+VBAP:"El status de posición estaba en una tabla aparte, VBUP. Hoy está en esta misma tabla.",
+LIPS:"El status de posición estaba en una tabla aparte, VBUP. Hoy está en esta misma tabla.",
+BP:"Había transacciones separadas: XK01, XK02 y XK03 para proveedores, y VD01, VD02 y VD03 para clientes.",
+FI12:"Con esta transacción se mantenían también las cuentas bancarias, en la tabla T012K.",
+T012K:"Era la tabla real de las cuentas bancarias y se mantenía con FI12."};
+const lstY=a=>a.length>1?a.slice(0,-1).join(", ")+" y "+a[a.length-1]:a[0];
+function eccBox(id,o){let t=ECC[id];
+  if(!t&&o&&o.length){const to=[];o.forEach(x=>((S4R[x]&&S4R[x].to)||[]).forEach(y=>{if(!o.includes(y)&&!to.includes(y))to.push(y)}));
+    t=`Trabajaba con ${o.length>1?"las tablas":"la tabla"} ${lstY(o)}.`+(to.length?` Hoy esos datos están en ${lstY(to)}.`:"")}
+  return t?`<div class="ecc"><b>Cómo era en ECC</b><div>${t}</div></div>`:""}
 /* CONTROLES estándar: se muestran dentro de su proceso (vista Procesos), entre los pasos que protegen.
    spro: [ruta del menú SPRO, transacción directa]; tabs: [código, descripción, claves (solo si la tabla no está en el mapa), nota] */
 const CTL=[
@@ -1898,8 +1939,9 @@ const ul=l=>`<ul style="margin:6px 0 0 18px;padding:0">${l.map(x=>`<li style="ma
 function ctlDetail(n){
   const c=ctlOf(n.cid),hd=`<b style="color:${col(c.m)}">🔒 ${c.lab}</b>`;
   const head=`${hd} · <b>${n.ref}</b> – ${n.d}`,note=n.note?`<div style="margin-top:8px">${n.note}</div>`:"";
-  if(T.find(r=>r[0]===n.ref))return `${head}${note}<div style="margin-top:8px"><span class="mut">Tabla:</span>${tabBlock([n.ref])}</div>`;
-  return `${head}${note}<div style="margin-top:8px"><span class="mut">Claves:</span><br>${(n.keys||"ver SE11").split(",").map(k=>`<span class="k">${k}</span>`).join("")}</div><div class="mut" style="margin-top:8px">Tabla no incluida en el mapa por módulo; verificar en SE11.</div>`}
+  const ec=eccBox(n.ref);
+  if(T.find(r=>r[0]===n.ref))return `${head}${note}${ec}<div style="margin-top:8px"><span class="mut">Tabla:</span>${tabBlock([n.ref])}</div>`;
+  return `${head}${note}${ec}<div style="margin-top:8px"><span class="mut">Claves:</span><br>${(n.keys||"ver SE11").split(",").map(k=>`<span class="k">${k}</span>`).join("")}</div><div class="mut" style="margin-top:8px">Tabla no incluida en el mapa por módulo; verificar en SE11.</div>`}
 /* PROCESOS: flujo de punta a punta = raíz → pasos en orden (con controles entre pasos) → transacción → tablas.
    m: módulo principal (da el color de la raíz). Paso: [nombre corto, descripción, módulo, transacción, control que sigue al paso] */
 const FLOWS=[
@@ -1986,7 +2028,7 @@ function flowDetail(n){
       :`<div style="margin-top:10px"><span class="mut">Dónde se configura o revisa:</span> ${sp[1].split(" / ").map(x=>`<span class="k">${x}</span>`).join("")}</div>`)+
     `<div style="margin-top:10px"><span class="mut">Tablas de configuración</span> <span class="mut">(ver en SE16N):</span>${c.tabs.map(x=>`<div style="margin:6px 0"><a class="l" data-go="${n.id}|${x[0]}">${x[0]}</a> <span class="mut">${x[1]}</span><br>${(T.find(r=>r[0]===x[0])?T.find(r=>r[0]===x[0])[3]:x[2]).split(",").map(k=>`<span class="k">${k}</span>`).join("")}${x[3]?`<div class="mut" style="font-size:13px;margin-top:2px">${x[3]}</div>`:""}</div>`).join("")}</div>`+
     `<div style="margin-top:10px"><span class="mut">Cómo analizarlo:</span>${ul(c.rev)}</div>`}
-  if(n.ft){const r=T.find(x=>x[0]===n.ft);return `<b style="color:${col(n.m)}">${f.id}</b> · <b>${n.ft}</b> – ${n.d}${r?tabBlock([n.ft]):`<div class="mut" style="margin-top:8px">Tabla no incluida en el mapa por módulo; verificar en SE11.</div>`}`}
+  if(n.ft){const r=T.find(x=>x[0]===n.ft);return `<b style="color:${col(n.m)}">${f.id}</b> · <b>${n.ft}</b> – ${n.d}${eccBox(n.ft)}${r?tabBlock([n.ft]):`<div class="mut" style="margin-top:8px">Tabla no incluida en el mapa por módulo; verificar en SE11.</div>`}`}
   return ""}
 /* Isometric icons of the process roots in Procesos, one per process, redrawn from the user's inspirations.
    Drawn with the Anatomy kit in a 44 x 42 cell (+x goes right-down, +y left-down, +z up). Each icon declares its
@@ -2144,25 +2186,25 @@ const procIcon=(n,x,y)=>{const k=PKEY[n.id]||MKEY[n.id]||"coin";if(!PICO[k]){
   PICO[k]=`<g transform="translate(${(41-b.x-b.width).toFixed(2)} ${(23-b.y-b.height/2).toFixed(2)})">${g}</g>`}return `<g class="iso picon" transform="translate(${x} ${y})">${PICO[k]}</g>`};
 /* BÚSQUEDA POR SÍNTOMA: pregunta de auditoría → pasos para responderla.
    kw: grupos de palabras sin tildes; el síntoma aparece si la búsqueda tiene al menos una de cada grupo.
-   Paso: [vista, nodo en S/4HANA, nodo en ECC, qué mirar] */
+   Paso: [vista, nodo, qué mirar] */
 const SINT=[
 {q:"¿Quién modificó un proveedor?",kw:[["cambi","modific","edit","alter"],["proveedor","acreedor","vendor","kred"]],
- steps:[["tab","CDHDR","CDHDR","Cabecera del log de cambios: filtrar OBJECTCLAS = KRED y OBJECTID = número de proveedor. Da usuario, fecha, hora y transacción."],
-  ["tab","CDPOS","CDPOS","Detalle de cada cambio: campo modificado con valor anterior y nuevo (se une con CDHDR por CHANGENR)."],
-  ["tx","BP","XK03","Vista desde la transacción: XK03 › Entorno › Modificaciones de cuenta. En S/4HANA el maestro es el Business Partner (BP)."],
-  ["tx","SM20","SM20","Security Audit Log: sesión y terminal del usuario, si el log está activado (SM19)."]]}
+ steps:[["tab","CDHDR","Cabecera del log de cambios: filtrar OBJECTCLAS = KRED y OBJECTID = número de proveedor. Da usuario, fecha, hora y transacción."],
+  ["tab","CDPOS","Detalle de cada cambio: campo modificado con valor anterior y nuevo (se une con CDHDR por CHANGENR)."],
+  ["tx","BP","El maestro del proveedor es el Business Partner (BP). En ECC se miraba en XK03 › Entorno › Modificaciones de cuenta."],
+  ["tx","SM20","Security Audit Log: sesión y terminal del usuario, si el log está activado (SM19)."]]}
 ];
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const symOf=s=>{const t=norm(s.trim());return t?SINT.find(x=>x.kw.every(g=>g.some(w=>t.includes(w)))):null};
-const symIds=sy=>sy.steps.map(s=>sys==="s4"?s[1]:s[2]);
+const symIds=sy=>sy.steps.map(s=>s[1]);
 /* BÚSQUEDA POR PALABRAS: la frase se parte en palabras (sin las de relleno) y cada una se amplía con sus sinónimos.
    Un nodo aparece si contiene todas las palabras (o un sinónimo de cada una), o si es un nodo clave de algún concepto.
    Concepto: w = palabras sin tildes (de 4 letras o más se comparan por el comienzo), ids = nodos clave */
 const STOP=["quien","quienes","que","como","donde","cual","cuales","cuando","un","una","unos","unas","el","la","los","las","de","del","al","a","en","por","para","con","sin","se","y","o","e","ver","veo","quiero","saber","hizo","hace","mi","su","sus","es","esta","hay","lo","le","les"];
 const SYN=[
 {w:["cambi","modific","edit","alter","log","historial"],ids:["CDHDR","CDPOS","DBTABLOG","SE16N_CD_KEY","SE16N_CD_DATA"]},
-{w:["proveedor","acreedor","vendor","kred"],ids:["LFA1","BUT000","XK02","XK03","BP","FBL1N"]},
-{w:["cliente","deudor","customer"],ids:["KNA1","BUT000","VD02","VD03","BP","FBL5N"]},
+{w:["proveedor","acreedor","vendor","kred"],ids:["LFA1","BUT000","BP","FBL1N"]},
+{w:["cliente","deudor","customer"],ids:["KNA1","BUT000","BP","FBL5N"]},
 {w:["usuario","user","login","logon"],ids:["USR02","USR21","SU01","SU01D","RSUSR200"]},
 {w:["rol","roles","permiso","autoriz","acceso","perfil"],ids:["AGR_USERS","AGR_1251","AGR_DEFINE","UST04","PFCG","SUIM","SU53"]},
 {w:["aprob","liber","workflow"],ids:["SWI2_FREQ","ME23N"]},
@@ -2217,8 +2259,9 @@ function renderFig(){
   if(figLive){figLive.stop();figLive=null}
   const f=FIGS.find(x=>x.id===figIds.arq)||FIGS[0];figIds.arq=f.id;
   const groups=[...new Set(FIGS.map(x=>x.nav))],gi=groups.indexOf(f.nav),sibs=FIGS.filter(x=>x.nav===f.nav),docs=FIGDOCS[f.id]||[];
-  document.getElementById("fignav").innerHTML=groups.map(g=>`<button class="tb${g===f.nav?" on":""}" data-fig="${FIGS.find(y=>y.nav===g).id}">${g}</button>`).join("")+
-    (sibs.length>1?`<div class="figsub">${sibs.map(x=>`<button class="tb${x.id===f.id?" on":""}" data-fig="${x.id}">${x.sub}</button>`).join("")}</div>`:"");
+  document.getElementById("fignav").innerHTML='<span class="pill" aria-hidden="true"></span>'+groups.map(g=>`<button class="tb${g===f.nav?" on":""}" data-fig="${FIGS.find(y=>y.nav===g).id}">${g}</button>`).join("")+
+    (sibs.length>1?`<div class="figsub"><span class="pill" aria-hidden="true"></span>${sibs.map(x=>`<button class="tb${x.id===f.id?" on":""}" data-fig="${x.id}">${x.sub}</button>`).join("")}</div>`:"");
+  slide("m",false,"m");slide("s",false,f.nav);
   const body=document.getElementById("figbody"),b=f.build();
   body.innerHTML=b.html+(docs.length?`<div class="figdocs">Documentación oficial de SAP (en inglés): ${docs.map(d=>`<a href="${d[1]}" target="_blank" rel="noopener">${d[0]}</a>`).join(" · ")}</div>`:"");
   body.querySelectorAll('[data-corner="fig"],[data-corner="title"],[data-corner="hint"]').forEach(e=>e.remove());
@@ -2226,7 +2269,7 @@ function renderFig(){
   const sv=body.querySelector("svg.td-svg");if(sv)[...sv.children].filter(t=>t.classList.contains("td-c")).forEach(t=>sv.appendChild(t));
   figLive=b.mount(body)}
 function setFig(id){figIds.arq=id;renderFig();setHash()}
-let view="tab",N,kids,cur,hitSet=new Set(),dHits=[],q="";   /* dHits: nodos que coinciden directamente con la búsqueda */
+let view="flow",N,kids,cur,hitSet=new Set(),dHits=[],q="";   /* dHits: nodos que coinciden directamente con la búsqueda */
 const by=id=>N.find(n=>n.id===id);
 function build(){
   const tx=view==="tx",ROW=tx?42:46;
@@ -2234,7 +2277,7 @@ function build(){
   const roots=arq?[]:flow?FLOWS:MODS;
   const mods=roots.map(m=>({...m,mod:true,m:m.m||m.id,w:165,h:54,k:[]}));
   let rest=[];
-  if(arq)rest=[];else if(flow)rest=flowNodes();else if(!tx)rest=T.map(a=>{const r=sys==="s4"&&S4R[a[0]];return{id:a[0],m:a[1],d:r?r.d:a[2],d0:a[2],k:a[3].split(","),p:a[4],w:154,h:38,r,nw:!!a[5],note:a[5]}});
+  if(arq)rest=[];else if(flow)rest=flowNodes();else if(!tx)rest=T.map(a=>{const r=S4R[a[0]];return{id:a[0],m:a[1],d:r?r.d:a[2],d0:a[2],k:a[3].split(","),p:a[4],w:154,h:38,r,nw:!!a[5],note:a[5]}});
   else MODS.forEach(m=>PROCS.forEach(p=>{
     const l=TX.filter(t=>t.m===m.id&&t.p===p);if(!l.length)return;
     rest.push({id:m.id+"·"+p,t:p,pr:p,proc:true,m:m.id,d:PN[p]?PN[p][0]:l.length+" transacciones",k:[],p:m.id,w:154,h:36});
@@ -2244,7 +2287,7 @@ function build(){
   hitSet=new Set();dHits=[];
   const ql=q.trim().toLowerCase();
   if(ql){
-    const txt=n=>(n.mod?n.id+" "+(n.lab||"")+" "+n.name+" "+n.d:n.ar?n.t+" "+n.d+" "+n.k.join(" "):n.proc?n.t+" "+n.id+" "+n.d:n.tx?(n.c||n.id)+" "+n.d+" "+n.k.join(" ")+" "+((TX.find(t=>t.c===(n.c||n.id))||{}).n||""):n.id+" "+(n.d0||n.d)+" "+n.k.join(" ")+" "+(NOTES[n.id]||"")+" "+txOf(n.id).map(t=>t.c+" "+t.d+" "+(t.n||"")).join(" ")).toLowerCase();
+    const txt=n=>(n.mod?n.id+" "+(n.lab||"")+" "+n.name+" "+n.d:n.ar?n.t+" "+n.d+" "+n.k.join(" "):n.proc?n.t+" "+n.id+" "+n.d:n.tx?(n.c||n.id)+" "+n.d+" "+n.k.join(" ")+" "+((TX.find(t=>t.c===(n.c||n.id))||{}).n||"")+" "+(AL[n.c||n.id]||""):n.id+" "+(n.d0||n.d)+" "+n.k.join(" ")+" "+(NOTES[n.id]||"")+" "+(AL[n.id]||"")+" "+txOf(n.id).map(t=>t.c+" "+t.d+" "+(t.n||"")).join(" ")).toLowerCase();
     const down=n=>{(kids[n.id]||[]).forEach(k=>{hitSet.add(k.id);down(k)})};
     const sy=symOf(ql),ids=sy&&symIds(sy),hit=sy?n=>ids.includes(n.c||n.id):wordHit(ql,txt);
     N.forEach(n=>{if(hit(n)){dHits.push(n);hitSet.add(n.id);down(n);let a=n.p?by(n.p):null;while(a){hitSet.add(a.id);a=a.p?by(a.p):null}}});
@@ -2256,12 +2299,10 @@ function build(){
   const order=[...roots].sort((a,b)=>(hitSet.has(a.id)?0:1)-(hitSet.has(b.id)?0:1));
   order.forEach(m=>{const mn=by(m.id);if(mn){lay(mn,0);cur+=18}});
   svg.setAttribute("viewBox",`0 0 762 ${Math.max(cur,120)}`)}
-function setView(v){if(v===view)return;view=v;sel=null;build();frameEl.dataset.v=v;if(figLive){figLive.stop();figLive=null}if(v==="arq")renderFig();document.querySelectorAll(".chip[data-v]").forEach(c=>c.classList.toggle("on",c.dataset.v===v));if(typeof zSync==="function")zSync()}
-function setSys(s){if(s===sys)return;sys=s;sel=null;applySys();build();document.querySelectorAll(".chip[data-s]").forEach(c=>c.classList.toggle("on",c.dataset.s===s))}
+function setView(v){if(v===view)return;view=v;sel=null;build();frameEl.dataset.v=v;if(figLive){figLive.stop();figLive=null}if(v==="arq")renderFig();document.querySelectorAll(".chip[data-v]").forEach(c=>c.classList.toggle("on",c.dataset.v===v));slide("bar");if(typeof zSync==="function")zSync()}
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function ensure(id){if(!by(id)){q="";document.getElementById("q").value="";build()}}
-let sys="s4",T=T0,E=E0,TX=TX0;
-applySys();build();
+build();
 const isTree=(a,b)=>by(a).p===b||by(b).p===a;
 const col=m=>`var(--${m.toLowerCase()})`;
 let sel=null,mod="ALL",proc="";
@@ -2312,7 +2353,7 @@ function draw(){
   const sy=symOf(q),se=document.getElementById("sym");
   if(soft0&&hitSet.size===0&&!sy){nr.style.display="block";nr.textContent="Sin resultados para “"+q.trim()+"”"}else nr.style.display="none";
   se.classList.toggle("on",!!sy&&!sel);
-  if(sy)se.innerHTML=`<div class="mut" style="font-size:12px">Búsqueda por síntoma</div><b>${sy.q}</b><ol>${sy.steps.map(s=>{const id=sys==="s4"?s[1]:s[2],d=s[0]==="tab"?tdesc(id):(TX.find(t=>t.c===id)||{}).d||"";return `<li><a class="l" data-sym="${s[0]}|${id}">${id}</a> <span class="mut">${d}</span><div style="margin-top:2px">${s[3]}</div></li>`}).join("")}</ol><div class="mut" style="font-size:12px">Los nodos de estos pasos quedan resaltados en el diagrama.</div>`;
+  if(sy)se.innerHTML=`<div class="mut" style="font-size:12px">Búsqueda por síntoma</div><b>${sy.q}</b><ol>${sy.steps.map(s=>{const id=s[1],d=s[0]==="tab"?tdesc(id):(TX.find(t=>t.c===id)||{}).d||"";return `<li><a class="l" data-sym="${s[0]}|${id}">${id}</a> <span class="mut">${d}</span><div style="margin-top:2px">${s[2]}</div></li>`}).join("")}</ol><div class="mut" style="font-size:12px">Los nodos de estos pasos quedan resaltados en el diagrama.</div>`;
   svg.innerHTML=h;updStick();
   const pan=document.getElementById("det"),d=document.getElementById("dc");
   pan.classList.toggle("on",!!sel);setHash();if(!sel)return;
@@ -2323,12 +2364,12 @@ function draw(){
   if(n.cl){d.innerHTML=ctlDetail(n);return}
   if(view==="flow"&&!n.tx){d.innerHTML=flowDetail(n);return}
   if(n.proc){const L=TX.filter(t=>t.m===n.m&&t.p===n.pr),tb=[...new Set(L.flatMap(t=>t.t))],pn=PN[n.pr];d.innerHTML=`<b style="color:${col(n.m)}">${n.m}</b> · <b>${n.t}</b>${pn?` · <b>${pn[0]}</b>`:""} <span class="mut">· ${L.length} transacciones</span>${pn?`<div class="mut" style="margin-top:6px">${pn[1]}</div>`:""}<div style="margin-top:8px"><span class="mut">Tablas del proceso:</span>${tabBlock(tb)}</div>`;return}
-  if(n.tx){const t=TX.find(x=>x.c===(n.c||n.id)),tb=n.tb||t.t,j=joinsOf(tb);d.innerHTML=`<b style="color:${col(n.m)}">${t.m}</b> · <b>${t.c}</b> – ${t.d} <span class="mut">· ${t.p}</span>${t.n?`<div style="margin-top:8px">${t.n}</div>`:""}<div style="margin-top:8px"><span class="mut">Tablas que usa:</span>${tabBlock(tb)}</div>${n.c?`<div style="margin-top:8px"><a class="l" data-nav="tx|${t.c}">Ver ${t.c} en Transacciones →</a></div>`:flowRefs(t.c)}${j?`<div><span class="mut">Uniones entre ellas:</span><ul style="margin:4px 0 0;padding-left:20px">${j}</ul></div>`:""}`;return}
+  if(n.tx){const t=TX.find(x=>x.c===(n.c||n.id)),tb=n.tb||t.t,j=joinsOf(tb);d.innerHTML=`<b style="color:${col(n.m)}">${t.m}</b> · <b>${t.c}</b> – ${t.d} <span class="mut">· ${t.p}</span>${t.n?`<div style="margin-top:8px">${t.n}</div>`:""}${eccBox(t.c,t.o)}<div style="margin-top:8px"><span class="mut">Tablas que usa:</span>${tabBlock(tb)}</div>${n.c?`<div style="margin-top:8px"><a class="l" data-nav="tx|${t.c}">Ver ${t.c} en Transacciones →</a></div>`:flowRefs(t.c)}${j?`<div><span class="mut">Uniones entre ellas:</span><ul style="margin:4px 0 0;padding-left:20px">${j}</ul></div>`:""}`;return}
   if(n.mod&&view==="tx"){const tb=T.filter(r=>r[1]===n.id).map(r=>r[0]);d.innerHTML=`<b style="color:${col(n.m)}">${n.id}</b> · <b>${n.name}</b> <span class="mut">– ${n.d}</span><div class="mut" style="margin-top:6px">${TX.filter(t=>t.m===n.id).length} transacciones</div><div style="margin-top:8px"><span class="mut">Tablas del módulo:</span>${tabBlock(tb)}</div>`;return}
   if(n.mod){
     d.innerHTML=`<b style="color:${col(n.m)}">${n.id}</b> · <b>${n.name}</b> <span class="mut">– ${n.d}</span><div style="margin-top:8px"><span class="mut">Tablas:</span><br>${N.filter(t=>t.m===n.id&&!t.mod).map(t=>`<a class="l" data-go="${t.id}">${t.id}</a> <span class="mut">${t.d}</span>`).join("<br>")}</div><div style="margin-top:8px"><span class="mut">Transacciones:</span><br>${txl(TX.filter(t=>t.m===n.id))}</div>`;return}
   const rl=E.filter(e=>e[0]===sel||e[1]===sel).map(e=>{const o=e[0]===sel?e[1]:e[0];return `<li><a class="l" data-go="${o}">${o}</a> <span class="mut">vía ${e[2]}</span></li>`}).join("");
-  d.innerHTML=`<a class="l" data-go="${n.m}" style="color:${col(n.m)}">${n.m}</a> · <b>${n.id}</b> – ${n.d0||n.d}${n.r?`<div class="mut" style="margin:8px 0;padding:8px 10px;border:1px dashed var(--bd);border-radius:8px">S/4HANA: ${n.r.n}</div>`:n.nw?`<div class="mut" style="margin:8px 0;padding:8px 10px;border:1px dashed var(--bd);border-radius:8px">${n.note}</div>`:""}${NOTES[n.id]?`<div style="margin:8px 0">${NOTES[n.id]}</div>`:""}<div style="margin:8px 0"><span class="mut">Campos clave:</span><br>${n.k.map(k=>`<span class="k">${k}</span>`).join("")}</div><span class="mut">Se une con:</span><ul style="margin:4px 0 0;padding-left:20px">${rl}</ul><div style="margin-top:8px"><span class="mut">Transacciones:</span><br>${txl(txOf(n.id),0)||'<span class="mut">–</span>'}<div class="mut" style="margin-top:4px">Ver datos crudos: SE16N · estructura: SE11</div></div>${flowRefs(n.id,1)}`;
+  d.innerHTML=`<a class="l" data-go="${n.m}" style="color:${col(n.m)}">${n.m}</a> · <b>${n.id}</b> – ${n.d0||n.d}${n.r?`<div class="mut" style="margin:8px 0;padding:8px 10px;border:1px dashed var(--bd);border-radius:8px">${n.r.n}</div>`:n.nw?`<div class="mut" style="margin:8px 0;padding:8px 10px;border:1px dashed var(--bd);border-radius:8px">${n.note}</div>`:""}${NOTES[n.id]?`<div style="margin:8px 0">${NOTES[n.id]}</div>`:""}${eccBox(n.id)}<div style="margin:8px 0"><span class="mut">Campos clave:</span><br>${n.k.map(k=>`<span class="k">${k}</span>`).join("")}</div><span class="mut">Se une con:</span><ul style="margin:4px 0 0;padding-left:20px">${rl}</ul><div style="margin-top:8px"><span class="mut">Transacciones:</span><br>${txl(txOf(n.id),0)||'<span class="mut">–</span>'}<div class="mut" style="margin-top:4px">Ver datos crudos: SE16N · estructura: SE11</div></div>${flowRefs(n.id,1)}`;
 }
 const mapEl=document.querySelector(".map");
 /* El nodo del módulo acompaña el scroll: queda siempre en pantalla dentro de su propio bloque */
@@ -2453,17 +2494,33 @@ document.getElementById("det").onclick=e=>{const a=e.target.closest("[data-go]")
  else if(x)go("tx",x.dataset.tx)};
 document.getElementById("sym").onclick=e=>{const a=e.target.closest("[data-sym]");if(!a)return;const[v,id]=a.dataset.sym.split("|");go(v,id)};
 /* NAVEGAR A UN NODO desde cualquier link: cambia de vista si hace falta, lo selecciona y lo centra en pantalla.
-   Si el nodo no existe en esa vista (p. ej. una transacción que no está en S/4HANA) avisa y no cambia nada. */
+   Si el nodo no existe en esa vista (p. ej. una transacción que no está disponible) avisa y no cambia nada. */
 function go(v,id){
   const v0=view;setView(v);ensure(id);
-  if(!by(id)){setView(v0);draw();toast(id+" no está disponible en "+(sys==="s4"?"S/4HANA":"ECC"));return}
+  if(!by(id)){setView(v0);draw();toast(id+" no está disponible");return}
   sel=id;draw();focusNode(id)}
 document.getElementById("dx").onclick=()=>{sel=null;draw()};
 document.getElementById("fignav").onclick=e=>{const b=e.target.closest("[data-fig]");if(b)setFig(b.dataset.fig)};
 document.getElementById("q").oninput=e=>{q=e.target.value;build();document.querySelector(".map").scrollTop=0;draw();renderRes()};
 document.getElementById("qx").onclick=()=>{q="";const i=document.getElementById("q");i.value="";build();document.querySelector(".map").scrollTop=0;draw();i.focus();renderRes()};
 document.querySelectorAll(".chip[data-v]").forEach(b=>b.onclick=()=>{setView(b.dataset.v);draw()});
-document.querySelectorAll(".chip[data-s]").forEach(b=>b.onclick=()=>{setSys(b.dataset.s);draw()});
+/* Pastilla deslizante bajo el botón activo de un grupo (barra, fila principal y fila .figsub de #fignav).
+   slot: qué grupo; key: mientras no cambie, la pastilla recién creada (renderFig reescribe #fignav) arranca donde estaba y se desliza.
+   still: coloca sin animar (redimensionado). Si el grupo está oculto no mide; el ResizeObserver lo coloca al mostrarse. */
+const SL={bar:()=>document.querySelector(".bar"),m:()=>document.getElementById("fignav"),s:()=>document.querySelector("#fignav>.figsub")},slS={};
+const slRO=new ResizeObserver(()=>{for(const k in SL)slide(k,true)});
+function slide(slot,still,key){const box=SL[slot](),o=slS[slot];if(!box)return;
+  if(key===undefined)key=o?o.key:0;
+  slRO.observe(box);box.querySelectorAll(":scope>button").forEach(e=>slRO.observe(e));
+  const b=box.querySelector(":scope>.on"),p=box.querySelector(":scope>.pill");if(!b||!p||!box.offsetWidth)return;
+  const r=[b.offsetLeft,b.offsetTop,b.offsetWidth,b.offsetHeight],fresh=!p.style.width;
+  if(!fresh&&o&&o.key===key&&o.r+""===r+"")return;
+  const put=v=>{p.style.transform=`translate(${v[0]}px,${v[1]}px)`;p.style.width=v[2]+"px";p.style.height=v[3]+"px"};
+  if(fresh&&o&&o.key===key&&!still){p.style.transition="none";put(o.r);p.offsetWidth;p.style.transition="";put(r)}
+  else if(still||fresh){p.style.transition="none";put(r);p.offsetWidth;p.style.transition=""}
+  else put(r);
+  slS[slot]={r,key}}
+slide("bar",true);
 /* RESULTADOS EN TODAS LAS VISTAS: corre la búsqueda en Tablas, Transacciones y Procesos (sin cambiar la vista actual)
    y los lista agrupados debajo de la búsqueda; un click o Enter lleva al nodo */
 const RV_ORDER=["tab","tx","flow","arq"],RV_NAME={tab:"Tablas",tx:"Transacciones",flow:"Procesos",arq:"Arquitectura"},RES_MAX=8;
@@ -2501,13 +2558,13 @@ qIn.addEventListener("blur",()=>setTimeout(closeRes,100));
 qIn.addEventListener("keydown",e=>{if(!resEl.classList.contains("on"))return;
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();moveRes(e.key==="ArrowDown"?1:-1)}
   else if(e.key==="Enter"){const it=resEl.querySelectorAll(".ri")[Math.max(resAct,0)];if(it){e.preventDefault();goRes(it)}}});
-/* LINKS DIRECTOS: la URL refleja vista y nodo (#procesos/P2P·CT·REL; con ECC: #ecc/procesos/...) */
+/* LINKS DIRECTOS: la URL refleja vista y nodo (#procesos/P2P·CT·REL; los links viejos #ecc/... se siguen aceptando) */
 const VN={tab:"tablas",tx:"transacciones",flow:"procesos",arq:"arquitectura"},RV={tablas:"tab",transacciones:"tx",procesos:"flow",arquitectura:"arq"};
-function setHash(){const h="#"+(sys==="ecc"?"ecc/":"")+VN[view]+(view==="arq"?"/"+figIds.arq:sel?"/"+encodeURIComponent(sel):"");
+function setHash(){const h="#"+VN[view]+(view==="arq"?"/"+figIds.arq:sel?"/"+encodeURIComponent(sel):"");
   if(location.hash!==h)history.replaceState(null,"",h)}
 function fromHash(){
   const p=location.hash.slice(1).split("/").filter(Boolean);
-  setSys(p[0]==="ecc"?(p.shift(),"ecc"):"s4");setView(RV[p[0]]||"flow");
+  if(p[0]==="ecc")p.shift();setView(RV[p[0]]||"flow");
   if(view==="arq"){const f=p[1]==="figuras"?p[2]:p[1];sel=null;draw();if(f&&FIGS.find(x=>x.id===f)&&f!==figIds.arq)setFig(f);return}
   const id=p.slice(1).map(decodeURIComponent).join("/");
   if(id)ensure(id);sel=id&&by(id)?id:null;
@@ -2546,7 +2603,7 @@ function printFlow(fid){
     return `<section class="pc"><h3>🔒 ${c.lab} <span>${c.name}</span></h3><p><b>${sp[0]?"Dónde se configura (SPRO)":"Dónde se configura o revisa"}:</b> ${sp[0]?"SPRO › "+sp[0]+(sp[1]?" ("+sp[1]+")":""):sp[1]}</p>`+
       `<p><b>Tablas de configuración:</b></p>${c.tabs.map(t=>`<div class="pt"><b>${t[0]}</b> ${t[1]}${kl(keys(t[0])||t[2])}${t[3]?`<br>${t[3]}`:""}</div>`).join("")}`+
       `<p><b>Cómo analizarlo:</b></p><ul>${c.rev.map(r=>`<li>${r}</li>`).join("")}</ul></section>`};
-  document.getElementById("print").innerHTML=`<h1>${fid} · ${pn[0]}</h1><p>${pn[1]}</p><p class="pm">SAP CheatSheet · ${sys==="s4"?"S/4HANA":"ECC"} · ${new Date().toLocaleDateString("es-AR")} · ${location.origin+location.pathname}#${sys==="ecc"?"ecc/":""}procesos/${fid}</p>`+
+  document.getElementById("print").innerHTML=`<h1>${fid} · ${pn[0]}</h1><p>${pn[1]}</p><p class="pm">SAP CheatSheet · ${new Date().toLocaleDateString("es-AR")} · ${location.origin+location.pathname}#procesos/${fid}</p>`+
     items.map(x=>x.fc?ctl(x):step(x)).join("")+`<p class="pm">SAP es marca registrada de SAP SE.</p>`;
   const t0=document.title;document.title="SAP CheatSheet - "+fid+" "+pn[0];
   window.addEventListener("afterprint",()=>{document.title=t0},{once:true});window.print()}
